@@ -51,6 +51,7 @@ export const CORE_CONTENT_INDEX_FIELDS = new Set([
   "links",
   "tags",
   "content",
+  "searchHeadings",
   "richContent",
   "date",
   "dateFromFrontmatter",
@@ -198,6 +199,10 @@ export function buildContentIndex(
     if (!(options.includeEmptyFiles ?? true) && !(text && text !== "")) continue
     const slug = data.slug as FullSlug
     const frontmatter = (data.frontmatter ?? {}) as Record<string, unknown>
+    const searchHeadings =
+      data.encrypted !== true && Array.isArray(data.toc)
+        ? data.toc.flatMap((heading) => (typeof heading?.text === "string" ? [heading.text] : []))
+        : []
     const entry: ContentDetails = {
       slug,
       filePath: data.relativePath as FilePath,
@@ -205,6 +210,7 @@ export function buildContentIndex(
       links: (data.links as SimpleSlug[] | undefined) ?? [],
       tags: (frontmatter.tags as string[] | undefined) ?? [],
       content: text ?? "",
+      ...(searchHeadings.length > 0 && { searchHeadings }),
       richContent:
         options.rssFullHtml && data.encrypted !== true
           ? escapeHTML(toHtml(tree as Root, { allowDangerousHtml: true }))

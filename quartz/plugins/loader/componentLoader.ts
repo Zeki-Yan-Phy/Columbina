@@ -3,6 +3,7 @@ import { ComponentManifest, PluginManifest } from "./types"
 import { QuartzComponentConstructor } from "../../components/types"
 import { getPluginSubpathEntry, toFileUrl } from "./gitLoader"
 import { attributeComponentExport, shortPluginName } from "../../components/attribution"
+import { withCastoriceSearchRanking } from "../../components/scripts/castoriceSearch"
 
 export async function loadComponentsFromPackage(
   pluginName: string,
@@ -27,7 +28,21 @@ export async function loadComponentsFromPackage(
     const attributed = new Map<string, unknown>()
     const resolveExport = (exportName: string): unknown => {
       if (!attributed.has(exportName)) {
-        const raw = componentsModule[exportName]
+        let raw = componentsModule[exportName]
+        if (
+          pluginName === "@quartz-community/search" &&
+          exportName === "Search" &&
+          typeof raw === "function"
+        ) {
+          const createSearch = raw as QuartzComponentConstructor
+          raw = ((options) => {
+            const search = createSearch(options)
+            if (typeof search.afterDOMLoaded === "string") {
+              search.afterDOMLoaded = withCastoriceSearchRanking(search.afterDOMLoaded)
+            }
+            return search
+          }) satisfies QuartzComponentConstructor
+        }
         attributed.set(
           exportName,
           raw

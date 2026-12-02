@@ -127,7 +127,7 @@ $P$ 的列必须是特征向量，且与 $\Lambda$ 的对角元一一对应；$P
 
 ## Schmidt 正交化
 
-把一组线性无关向量 $\boldsymbol{\alpha}_1,\dots,\boldsymbol{\alpha}_r$ 改造为标准正交组：
+施密特正交化（Schmidt 正交化）把一组线性无关向量 $\boldsymbol{\alpha}_1,\dots,\boldsymbol{\alpha}_r$ 改造为标准正交组：
 
 $$
 \boldsymbol{\beta}_1=\boldsymbol{\alpha}_1,\quad

@@ -12,3 +12,13 @@ replit.nix
 .quartz/
 quartz/cli/tui/dist/
 .turbo/
+
+# Castorice local files
+/.castorice-*/
+/.castorice-maintainer/
+/launcher/
+/content.zip
+/npx
+*.log
+.env
+.env.*

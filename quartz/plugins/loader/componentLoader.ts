@@ -3,7 +3,13 @@ import { ComponentManifest, PluginManifest } from "./types"
 import { QuartzComponentConstructor } from "../../components/types"
 import { getPluginSubpathEntry, toFileUrl } from "./gitLoader"
 import { attributeComponentExport, shortPluginName } from "../../components/attribution"
+import { hideCastoriceGraphIsolates } from "../../components/scripts/castoriceGraph"
 import { withCastoriceSearchRanking } from "../../components/scripts/castoriceSearch"
+
+const castoriceComponentScripts = new Map([
+  ["@quartz-community/graph/Graph", hideCastoriceGraphIsolates],
+  ["@quartz-community/search/Search", withCastoriceSearchRanking],
+])
 
 export async function loadComponentsFromPackage(
   pluginName: string,
@@ -29,18 +35,15 @@ export async function loadComponentsFromPackage(
     const resolveExport = (exportName: string): unknown => {
       if (!attributed.has(exportName)) {
         let raw = componentsModule[exportName]
-        if (
-          pluginName === "@quartz-community/search" &&
-          exportName === "Search" &&
-          typeof raw === "function"
-        ) {
-          const createSearch = raw as QuartzComponentConstructor
+        const transformScript = castoriceComponentScripts.get(`${pluginName}/${exportName}`)
+        if (transformScript && typeof raw === "function") {
+          const createComponent = raw as QuartzComponentConstructor
           raw = ((options) => {
-            const search = createSearch(options)
-            if (typeof search.afterDOMLoaded === "string") {
-              search.afterDOMLoaded = withCastoriceSearchRanking(search.afterDOMLoaded)
+            const component = createComponent(options)
+            if (typeof component.afterDOMLoaded === "string") {
+              component.afterDOMLoaded = transformScript(component.afterDOMLoaded)
             }
-            return search
+            return component
           }) satisfies QuartzComponentConstructor
         }
         attributed.set(

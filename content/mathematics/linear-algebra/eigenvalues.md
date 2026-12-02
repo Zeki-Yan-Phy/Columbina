@@ -2,11 +2,11 @@
 title: "特征值与特征向量"
 cssclasses:
   - castorice-note
-modified: 2026-12-01
+modified: 2026-12-02
 tags:
   - 数学/线性代数
 source: linear_algebra_notes.tex
-source_start_line: 701
+source_start_line: 751
 ---
 
 本节默认允许在复数域中求全部特征值（包括实矩阵的复特征值）；讨论实数域上的对角化时，会明确要求实特征值和实基。实矩阵不一定有实特征值。
@@ -125,17 +125,47 @@ $$
 
 $P$ 的列必须是特征向量，且与 $\Lambda$ 的对角元一一对应；$P$ 不唯一（特征向量可任意倍乘、重特征值的基础解系可换）。此即第二版块“求 $A^n$ 的对角化法”的依据。
 
+## Schmidt 正交化
+
+把一组线性无关向量 $\boldsymbol{\alpha}_1,\dots,\boldsymbol{\alpha}_r$ 改造为标准正交组：
+
+$$
+\boldsymbol{\beta}_1=\boldsymbol{\alpha}_1,\quad
+\boldsymbol{\beta}_k=\boldsymbol{\alpha}_k-\sum_{i=1}^{k-1}\frac{(\boldsymbol{\alpha}_k,\boldsymbol{\beta}_i)}{(\boldsymbol{\beta}_i,\boldsymbol{\beta}_i)}\boldsymbol{\beta}_i
+$$
+
+再单位化 $\boldsymbol{e}_i=\boldsymbol{\beta}_i/\|\boldsymbol{\beta}_i\|$。
+
+Schmidt 正交化的第 $k$ 步，是从原向量中减去它在前 $k-1$ 个已正交化方向上的[正交投影](./vector-spaces.md#正交投影与正交补)。减去的部分属于前 $k-1$ 个向量张成的空间，所以新向量组与原向量组张成同一空间，同时新得到的向量与前面各向量正交。
+
 ## 实对称矩阵的对角化
 
-若 $A^T=A$，则
+**正交换基**：设正交矩阵 $Q=[e_1\ \cdots\ e_n]$ 的列向量是新基。若向量 $v$ 在新基下的坐标为 $c$，则 $v=Qc$。由于 $Q^{-1}=Q^T$，所以 $c=Q^Tv$。对线性变换 $v\mapsto Av$，其在新基下的矩阵就是 $Q^TAQ$。
 
-1. 特征值全为实数，特征向量可取实向量；
-1. 属于不同特征值的特征向量必正交；
-1. 必可正交对角化：存在正交阵 $Q$ 使
+**正交对角化**：若能选取一组标准正交特征向量，使它们排成的矩阵 $Q$ 满足 $Q^TAQ=\Lambda$，其中 $\Lambda$ 为对角矩阵且 $Q^TQ=I$，就称 $A$ 可以正交对角化。普通对角化只要求有一组特征向量构成的基，正交对角化还要求这组基标准正交。
 
-   $$
-   \boxed{Q^{T}AQ=Q^{-1}AQ=\Lambda,\qquad Q^{T}Q=I.}
-   $$
+$$
+\boxed{\text{实方阵 }A\text{ 可正交对角化}\iff A^T=A}.
+$$
+
+**必要性**：若 $Q^TAQ=\Lambda$，则 $A=Q\Lambda Q^T$。因为 $\Lambda^T=\Lambda$，转置后仍得 $A^T=Q\Lambda Q^T=A$。
+
+**充分性**：实对称矩阵的特征值为实数。取一个单位特征向量 $e$，满足 $Ae=\lambda e$。对任意 $v\perp e$，有
+
+$$
+\langle Av,e\rangle=\langle v,Ae\rangle
+=\lambda\langle v,e\rangle=0.
+$$
+
+所以 $A$ 把 $e^\perp$ 中的向量仍映到 $e^\perp$，而且限制在这个子空间上的变换仍然对称。以同样的方式在维数更低的子空间中继续选取单位特征向量，就得到一组标准正交特征基。
+
+**重特征值的处理**：不同特征值对应的特征向量已正交。若 $Au=\lambda u,\ Av=\mu v$，则由对称性得
+
+$$
+(\lambda-\mu)\langle u,v\rangle=0.
+$$
+
+当 $\lambda\ne\mu$ 时，必有 $\langle u,v\rangle=0$。因此，做 Schmidt 正交化时只需在同一个特征子空间内进行。该子空间内的线性组合仍属于同一特征子空间，所以正交化后仍是对应的特征向量。
 
 步骤：求特征值 $\to$ 求各特征子空间的基础解系 $\to$ 重特征值的那组先用 Schmidt 正交化 $\to$ 全部单位化 $\to$ 按列拼 $Q$。
 

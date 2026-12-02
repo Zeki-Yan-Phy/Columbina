@@ -19,8 +19,9 @@ modified: 2026-12-01
 ## 原始讲义
 
 - [PDF 讲义](https://chatgpt.com/library?file_id=libfile_be6ecee701748191b6cff84f5e82d610&account_id=personal)
-- [LaTeX 源文件](https://chatgpt.com/library?file_id=libfile_a8ffe190bc3881919381c32a18002de5&account_id=personal)
+- [LaTeX 源文件](https://chatgpt.com/library?file_id=libfile_40432f0ba4048191855f6d5af821e9a8&account_id=personal)
 
 ## 版本
 
 - 2026-12-01 · 首次按原稿章节转换为 Markdown。
+- 2026-12-02 · 补充广义坐标、运动学约束与定轴冲量矩定理。

@@ -2,7 +2,7 @@
 title: "向量空间"
 cssclasses:
   - castorice-note
-modified: 2026-12-01
+modified: 2026-12-02
 tags:
   - 数学/线性代数
 source: linear_algebra_notes.tex
@@ -167,29 +167,95 @@ $$
 
 且 $\mathrm{Row}(A)$ 与 $\mathrm{Null}(A)$ 在 $\mathbb{R}^n$ 中互为正交补；$\mathrm{Col}(A)$ 与 $\mathrm{Null}(A^T)$ 在 $\mathbb{R}^m$ 中互为正交补。
 
-### 内积与正交化
+### 内积与正交
 
-## 内积、长度与正交
+## 内积与欧几里得空间
 
-$\mathbb{R}^n$ 中
+设 $V$ 是实向量空间。内积是把两个向量 $u,v$ 对应到一个实数 $\langle u,v\rangle$ 的运算，满足
 
-$$
-(\boldsymbol{\alpha},\boldsymbol{\beta})=\boldsymbol{\alpha}^T\boldsymbol{\beta}=\sum_{i=1}^n a_i b_i
-$$
+1. **线性**：$\langle au+bv,w\rangle=a\langle u,w\rangle+b\langle v,w\rangle$。
+1. **对称性**：$\langle u,v\rangle=\langle v,u\rangle$。由此和线性可知，内积对第二个变量也线性。
+1. **正定性**：$\langle u,u\rangle\ge0$，且等号当且仅当 $u=0$ 时成立。
 
-长度 $\|\boldsymbol{\alpha}\|=\sqrt{(\boldsymbol{\alpha},\boldsymbol{\alpha})}$；$(\boldsymbol{\alpha},\boldsymbol{\beta})=0$ 时称两向量正交。
-
-## 正交向量组与标准正交基
-
-两两正交且均为单位向量的向量组称为**标准正交组**；若它构成空间的基，则称**标准正交基**。
-
-## Schmidt 正交化
-
-把一组线性无关向量 $\boldsymbol{\alpha}_1,\dots,\boldsymbol{\alpha}_r$ 改造为标准正交组：
+配备内积的有限维实向量空间称为**欧几里得空间**。在 $\mathbb R^n$ 上，标准内积为
 
 $$
-\boldsymbol{\beta}_1=\boldsymbol{\alpha}_1,\quad
-\boldsymbol{\beta}_k=\boldsymbol{\alpha}_k-\sum_{i=1}^{k-1}\frac{(\boldsymbol{\alpha}_k,\boldsymbol{\beta}_i)}{(\boldsymbol{\beta}_i,\boldsymbol{\beta}_i)}\boldsymbol{\beta}_i
+\langle u,v\rangle=u^Tv=\sum_{i=1}^n u_iv_i.
 $$
 
-再单位化 $\boldsymbol{e}_i=\boldsymbol{\beta}_i/\|\boldsymbol{\beta}_i\|$。
+## 长度、距离与夹角
+
+向量的长度和两向量端点之间的距离定义为
+
+$$
+\|u\|=\sqrt{\langle u,u\rangle},\qquad d(u,v)=\|u-v\|.
+$$
+
+当 $v\ne0$ 时，由 $\|u-tv\|^2\ge0$，取 $t=\langle u,v\rangle/\|v\|^2$，得
+
+$$
+0\le\|u\|^2-\frac{\langle u,v\rangle^2}{\|v\|^2},
+\qquad \boxed{|\langle u,v\rangle|\le\|u\|\,\|v\|}.
+$$
+
+这就是**柯西–施瓦茨不等式**。当 $v=0$ 时它也成立。等号成立当且仅当 $u,v$ 线性相关。因此对两个非零向量，下面的比值属于 $[-1,1]$，可用它定义夹角 $\theta\in[0,\pi]$：
+
+$$
+\boxed{\cos\theta=\frac{\langle u,v\rangle}{\|u\|\,\|v\|}}.
+$$
+
+若 $\langle u,v\rangle=0$，称两向量正交。对两个非零向量，这等价于夹角为 $\pi/2$。
+
+## 三维向量的叉积与混合积
+
+本条的叉积与标量混合积均在三维右手直角坐标系中定义。
+
+**叉积（向量积）**：设 $\mathbf a=(a_1,a_2,a_3)$、$\mathbf b=(b_1,b_2,b_3)$，它们的叉积定义为
+
+$$
+\boxed{\mathbf a\times\mathbf b
+=(a_2b_3-a_3b_2,\ a_3b_1-a_1b_3,\ a_1b_2-a_2b_1)}.
+$$
+
+对非零向量 $\mathbf a,\mathbf b$，设夹角为 $\theta$，则 $\|\mathbf a\times\mathbf b\|=\|\mathbf a\|\,\|\mathbf b\|\sin\theta$，等于两向量张成的平行四边形面积。叉积非零时，它垂直于两向量，方向由右手定则确定：右手四指从 $\mathbf a$ 转向 $\mathbf b$，拇指指向 $\mathbf a\times\mathbf b$。交换两向量，叉积变号。叉积为零当且仅当两向量线性相关。
+
+**混合积**：三维向量 $\mathbf a,\mathbf b,\mathbf c$ 的标量混合积为
+
+$$
+\boxed{\mathbf a\cdot(\mathbf b\times\mathbf c)
+=\det[\mathbf a\ \mathbf b\ \mathbf c]}.
+$$
+
+把三个向量作为列写入行列式，按第一列展开即可得到左式。由行列式的性质，**循环换位不变，交换任意两个向量变号**。混合积等于三向量张成的平行六面体的有向体积，绝对值等于体积。混合积为零当且仅当三个向量线性相关，即把它们的起点放在一起时，三个向量共面。
+
+## 正交向量组与正交基
+
+由非零向量组成、且两两正交的向量组称为正交向量组。若 $\sum_i c_i u_i=0$，两边与 $u_j$ 取内积，得 $c_j\|u_j\|^2=0$，因此每个 $c_j=0$。所以正交向量组必线性无关。
+
+由正交向量组构成的基称为**正交基**。将各基向量除以各自的长度，就得到**标准正交基**。若 $e_1,\ldots,e_n$ 是标准正交基，对 $v=\sum_i c_i e_i$ 两边与 $e_j$ 取内积，得 $c_j=\langle v,e_j\rangle$。因此
+
+$$
+\boxed{v=\sum_{i=1}^n\langle v,e_i\rangle e_i}.
+$$
+
+## 正交投影与正交补
+
+设 $W$ 是欧几里得空间的子空间。所有与 $W$ 中每个向量都正交的向量组成 $W$ 的**正交补** $W^\perp$。若 $p\in W$ 且 $v-p\in W^\perp$，则称 $p$ 为 $v$ 在 $W$ 上的**正交投影**。
+
+投影到由非零向量 $u$ 张成的直线时，设 $p=tu$，由 $\langle v-tu,u\rangle=0$ 解得
+
+$$
+\boxed{\operatorname{proj}_{\operatorname{span}(u)}v
+=\frac{\langle v,u\rangle}{\langle u,u\rangle}u}.
+$$
+
+若 $e_1,\ldots,e_k$ 是 $W$ 的标准正交基，则
+
+$$
+\boxed{\operatorname{proj}_W v
+=\sum_{i=1}^k\langle v,e_i\rangle e_i}.
+$$
+
+从 $v$ 中减去右式后，余下的向量与每个 $e_i$ 正交，因此与整个 $W$ 正交。
+
+参见[施密特正交化](./eigenvalues.md#schmidt-正交化)，了解怎样用正交投影把一组线性无关向量变成标准正交组。

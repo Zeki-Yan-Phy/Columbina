@@ -17,8 +17,9 @@ modified: 2026-12-01
 ## 原始讲义
 
 - [PDF 讲义](https://chatgpt.com/library?file_id=libfile_74c723329ac88191bd35aa89c1712856&account_id=personal)
-- [LaTeX 源文件](https://chatgpt.com/library?file_id=libfile_35fba16da01081918fdc3652d9efd5a6&account_id=personal)
+- [LaTeX 源文件](https://chatgpt.com/library?file_id=libfile_9884654419088191a3f17ccdba483394&account_id=personal)
 
 ## 版本
 
 - 2026-12-01 · 首次按原稿章节转换为 Markdown。
+- 2026-12-02 · 扩充内积、叉积与混合积、正交投影和正交对角化，并将施密特正交化移至特征值一章。

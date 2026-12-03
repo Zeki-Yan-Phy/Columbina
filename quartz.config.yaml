@@ -156,8 +156,10 @@ plugins:
     options:
       localGraph:
         showTags: false
+        opacityScale: 0
       globalGraph:
         showTags: false
+        opacityScale: 0
     layout:
       position: right
       priority: 10

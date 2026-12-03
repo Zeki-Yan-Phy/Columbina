@@ -3,11 +3,11 @@ import { ComponentManifest, PluginManifest } from "./types"
 import { QuartzComponentConstructor } from "../../components/types"
 import { getPluginSubpathEntry, toFileUrl } from "./gitLoader"
 import { attributeComponentExport, shortPluginName } from "../../components/attribution"
-import { hideColumbinaGraphIsolates } from "../../components/scripts/columbinaGraph"
+import { configureColumbinaGraph } from "../../components/scripts/columbinaGraph"
 import { withColumbinaSearchRanking } from "../../components/scripts/columbinaSearch"
 
 const columbinaComponentScripts = new Map([
-  ["@quartz-community/graph/Graph", hideColumbinaGraphIsolates],
+  ["@quartz-community/graph/Graph", configureColumbinaGraph],
   ["@quartz-community/search/Search", withColumbinaSearchRanking],
 ])
 

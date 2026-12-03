@@ -12,18 +12,69 @@ body {
   display: none;
 }
 
+.page:has(.columbina-hero) > #quartz-body {
+  min-height: 100svh;
+  grid-template-columns: 20rem minmax(0, 1fr) 20rem;
+  grid-template-rows: minmax(min-content, 1fr);
+  grid-template-areas: "grid-sidebar-left grid-center grid-sidebar-right";
+
+  @media (800px < width < 1200px) {
+    grid-template-columns: 20rem minmax(0, 1fr);
+    grid-template-rows: minmax(min-content, 1fr) auto;
+    grid-template-areas: "grid-sidebar-left grid-center" "grid-sidebar-left grid-sidebar-right";
+  }
+
+  @media (max-width: 800px) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(min-content, 1fr) auto;
+    grid-template-areas: "grid-sidebar-left" "grid-center" "grid-sidebar-right";
+  }
+
+  & > .center {
+    grid-area: grid-center;
+    display: grid;
+  }
+
+  & > .center > article:has(.columbina-hero) {
+    grid-area: auto;
+    display: grid;
+    align-items: center;
+    justify-items: stretch;
+    padding-block: 1.5rem;
+  }
+}
+
 /* ------- Home hero: light-blue rounded card ------- */
 .columbina-hero {
   position: relative;
-  max-width: 42rem;
-  margin: clamp(1.5rem, 6vw, 4rem) auto clamp(1.5rem, 5vw, 3rem);
-  padding: clamp(2rem, 6vw, 4rem) clamp(1.25rem, 5vw, 3.5rem);
-  background: #E4EFF8;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1.618 / 1;
+  --hero-inline-padding: clamp(1.25rem, 5vw, 3.5rem);
+  max-width: calc(42rem + 2 * var(--hero-inline-padding) + 2px);
+  margin-inline: auto;
+  padding: clamp(2rem, 6vw, 4rem) var(--hero-inline-padding);
+  background-color: #E4EFF8;
   border: 1px solid #CFE2F0;
   border-radius: 1.75rem;
   box-shadow: 0 24px 60px rgba(48, 112, 160, 0.10);
   color: var(--dark);
   text-align: center;
+  @media (max-width: 540px) {
+    padding-block: 0.75rem;
+
+    & > .columbina-emblem {
+      width: clamp(2.25rem, 13vw, 4rem);
+      margin-bottom: 0.6rem;
+    }
+
+    & > h1 {
+      margin-bottom: 0.75rem;
+    }
+  }
 }
 
 .columbina-emblem {
@@ -59,21 +110,13 @@ body {
 }
 
 .columbina-hero h1 {
-  margin: 0;
+  margin: 0 0 1.65rem;
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(2.75rem, 8vw, 5rem);
   font-weight: 400;
   letter-spacing: -0.01em;
   line-height: 1.04;
   color: var(--dark);
-}
-
-.columbina-tagline {
-  margin: 1rem 0 2.25rem;
-  color: var(--gray);
-  font-family: var(--headerFont);
-  font-size: clamp(0.88rem, 3vw, 1rem);
-  letter-spacing: 0.1em;
 }
 
 /* Subtle staggered entrance (respects reduced-motion) */
@@ -90,6 +133,53 @@ body {
 @keyframes columbina-rise {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+/* ------- Search ------- */
+.sidebar .search > .search-button {
+  justify-content: flex-start;
+  background: #edf4fb;
+  border-color: #d1e3f2;
+  border-radius: 0.9rem;
+}
+
+.sidebar .search > .search-button > p {
+  display: none;
+}
+
+.sidebar .search > .search-button svg .search-path {
+  stroke: #fff;
+  stroke-width: 2.25px;
+}
+
+.sidebar .search > .search-button svg .search-path path {
+  stroke-linecap: round;
+}
+
+.sidebar .search > .search-button:focus-visible {
+  outline: 2px solid #3a6688;
+  outline-offset: 2px;
+}
+
+.sidebar .search > .search-container > .search-space > .search-prompt > .search-bar,
+.sidebar .search .search-prompt > .ghost-text {
+  font-family: "Fandol Song", var(--bodyFont);
+}
+
+.sidebar .search > .search-container > .search-space > .search-prompt > .search-bar {
+  color: #253952;
+  background: #edf4fb;
+  border: 1px solid #d1e3f2;
+  border-radius: 0.9rem;
+}
+
+.sidebar .search > .search-container > .search-space > .search-prompt > .search-bar:focus {
+  border-color: #3a6688;
+  box-shadow: 0 0 0 3px rgba(58, 102, 136, 0.16);
+}
+
+.sidebar .search .search-prompt > .search-bar::placeholder {
+  color: transparent;
 }
 
 /* ------- Inline home search (replaces the sidebar modal) ------- */
@@ -215,6 +305,13 @@ li.section-li > .section {
 
 @media (max-width: 600px) {
   li.section-li > .section { grid-template-columns: minmax(0, 1fr); }
+}
+
+@font-face {
+  font-family: "Columbina Graph Sans";
+  src: url("./static/fonts/noto-sans-sc/NotoSansSC-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
 }
 
 /* Knowledge pages */

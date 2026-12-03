@@ -9,8 +9,6 @@ source: linear_algebra_notes.tex
 source_start_line: 545
 ---
 
-### 线性表示与线性相关
-
 ## $n$ 维向量
 
 $n$ 个数 $a_1,\dots,a_n$ 组成的有序数组，记为列向量
@@ -66,8 +64,6 @@ $$
 1. 部分相关 $\Rightarrow$ 整体相关；整体无关 $\Rightarrow$ 部分无关；
 1. 无关组延长分量仍无关；相关组缩短分量仍相关；
 1. $\boldsymbol{\alpha}_1,\dots,\boldsymbol{\alpha}_m$ 相关 $\Longleftrightarrow$ 其中至少一个可由其余线性表示。
-
-### 向量空间、基与坐标
 
 ## 向量空间（线性空间）
 
@@ -146,8 +142,6 @@ $$
 
 **例**：$A=\begin{bmatrix}1&2\\1&2\end{bmatrix}$ 经行变换得到 $R=\begin{bmatrix}1&2\\0&0\end{bmatrix}$。两矩阵都满足“第二列等于第一列的两倍”，但 $A$ 的列空间在 $\mathbb R^2$ 中由 $(1,1)^T$ 张成，而 $R$ 的列空间由 $(1,0)^T$ 张成。因此求原矩阵列空间的基，应取 $A$ 的第一列，而不是 $R$ 的第一列。
 
-### 四个基本子空间
-
 ## 矩阵的四个基本子空间
 
 设 $A$ 为实 $m\times n$ 矩阵：
@@ -166,8 +160,6 @@ $$
 $$
 
 且 $\mathrm{Row}(A)$ 与 $\mathrm{Null}(A)$ 在 $\mathbb{R}^n$ 中互为正交补；$\mathrm{Col}(A)$ 与 $\mathrm{Null}(A^T)$ 在 $\mathbb{R}^m$ 中互为正交补。
-
-### 内积与正交
 
 ## 内积与欧几里得空间
 

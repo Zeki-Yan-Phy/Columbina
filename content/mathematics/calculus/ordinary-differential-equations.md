@@ -1,5 +1,5 @@
 ---
-title: "微分方程"
+title: 常微分方程
 cssclasses:
   - columbina-note
 modified: 2026-12-01
@@ -396,5 +396,6 @@ $$
 ## 相关知识
 
 - [一元微分学](./differential-calculus.md)
-- [一元积分学](./integral-calculus.md)
+- [不定积分](./indefinite-integral.md)
+- [定积分](./integral-calculus.md)
 - [向量空间](../linear-algebra/vector-spaces.md)

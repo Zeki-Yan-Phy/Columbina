@@ -94,4 +94,5 @@ $$
 ## 相关知识
 
 - [一元微分学](./differential-calculus.md)
-- [一元积分学](./integral-calculus.md)
+- [不定积分](./indefinite-integral.md)
+- [定积分](./integral-calculus.md)

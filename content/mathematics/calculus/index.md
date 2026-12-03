@@ -9,7 +9,8 @@ modified: 2026-12-01
 
 1. [函数、极限与连续](./functions-limits-continuity.md)
 1. [一元微分学](./differential-calculus.md)
-1. [一元积分学](./integral-calculus.md)
+1. [不定积分](./indefinite-integral.md)
+1. [定积分](./integral-calculus.md)
 1. [概念关系总览：连续、可导、可积、光滑、原函数](./concept-relations.md)
 1. [微分方程](./ordinary-differential-equations.md)
 

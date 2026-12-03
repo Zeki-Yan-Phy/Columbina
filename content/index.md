@@ -27,7 +27,6 @@ links:
     </svg>
   </button>
   <h1 id="columbina-title">Columbina</h1>
-  <p class="columbina-tagline">于理性之中，寻觅浪漫。</p>
   <div class="search">
     <button class="search-button" aria-label="搜索" aria-expanded="false">
       <svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg>
@@ -38,7 +37,7 @@ links:
         <div class="search-preview popover hover-popover"></div>
         <div class="search-prompt prompt">
           <svg class="columbina-search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg>
-          <input autocomplete="off" class="search-bar prompt-input" name="search" type="text" aria-label="搜索内容..." placeholder="搜索内容...">
+          <input autocomplete="off" class="search-bar prompt-input" name="search" type="text" aria-label="搜索内容" placeholder="于理性之中，寻觅浪漫。">
           <div class="search-layout" data-preview="true" data-field-priority='["title","content","tags"]'></div>
         </div>
       </div>

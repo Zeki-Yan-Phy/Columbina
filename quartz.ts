@@ -8,6 +8,7 @@ const studySequence = [
   "mathematics/calculus/index",
   "mathematics/calculus/functions-limits-continuity",
   "mathematics/calculus/differential-calculus",
+  "mathematics/calculus/indefinite-integral",
   "mathematics/calculus/integral-calculus",
   "mathematics/calculus/concept-relations",
   "mathematics/calculus/ordinary-differential-equations",

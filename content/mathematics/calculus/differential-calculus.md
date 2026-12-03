@@ -81,7 +81,7 @@ $$
 \frac{d^2y}{dx^2}=\frac{d}{dx}\left(\frac{dy}{dx}\right)=\frac{\frac{d}{dt}\left(\frac{dy}{dx}\right)}{\frac{dx}{dt}}
 $$
 
-### 基本求导公式表
+## 基本求导公式表
 
 各公式在相应函数可导的区间使用；特别地，$\arcsin,\arccos$ 的导数公式要求 $|x|<1$，$\operatorname{arcosh}$ 要求 $x>1$，$\operatorname{artanh}$ 要求 $|x|<1$。
 

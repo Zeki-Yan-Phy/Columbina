@@ -37,15 +37,15 @@ export function rankChineseSearch(
   return [...titles, ...headings, ...bodies]
 }
 
-export function withCastoriceSearchRanking(script: string): string {
+export function withColumbinaSearchRanking(script: string): string {
   // Search 1.1.5 bundles its client code as a string and exposes no ranking hook.
   // Keep its rendering, preview, tag filtering and keyboard handling around this result list.
   const candidateList = "[...new Set(du(Y,a))].filter"
   if (!script.includes(candidateList)) {
-    console.warn("Castorice search ranking was skipped: the Quartz Search bundle has changed.")
+    console.warn("Columbina search ranking was skipped: the Quartz Search bundle has changed.")
     return script
   }
 
-  const rankedList = "castoriceRankSearch(P.query,Ge,le,du(Y,a)).filter"
-  return `const castoriceRankSearch = ${rankChineseSearch.toString()};\n${script.replace(candidateList, rankedList)}`
+  const rankedList = "columbinaRankSearch(P.query,Ge,le,du(Y,a)).filter"
+  return `const columbinaRankSearch = ${rankChineseSearch.toString()};\n${script.replace(candidateList, rankedList)}`
 }

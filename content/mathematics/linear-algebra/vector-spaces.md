@@ -1,7 +1,7 @@
 ---
 title: "向量空间"
 cssclasses:
-  - castorice-note
+  - columbina-note
 modified: 2026-12-02
 tags:
   - 数学/线性代数

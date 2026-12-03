@@ -1,7 +1,7 @@
 ---
 title: "微积分"
 cssclasses:
-  - castorice-note
+  - columbina-note
 modified: 2026-12-01
 ---
 

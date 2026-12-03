@@ -1,7 +1,7 @@
 ---
 title: "万有引力与开普勒定律"
 cssclasses:
-  - castorice-note
+  - columbina-note
 modified: 2026-12-01
 tags:
   - 物理/力学

@@ -105,6 +105,61 @@ function addGlobalPageResources(ctx: BuildCtx, componentResources: ComponentReso
     componentResources.css.push(popoverStyle)
   }
 
+  // Columbina: box each heading's content in a light-blue rounded card.
+  // Headings and their content are flat siblings in the rendered markdown, so we
+  // group the content under each heading into .note-section divs here. We group on
+  // `nav` and ungroup on `prenav` so the SPA micromorph morpher always sees the
+  // original flat structure (which matches the freshly-parsed HTML it diffs against).
+  componentResources.afterDOMLoaded.push(`
+    (function () {
+      const HEADING_SEL = ".el-h1, .el-h2, .el-h3, .el-h4, .el-h5, .el-h6";
+      const WRAP_CLASS = "note-section";
+
+      function wrapView(view) {
+        if (!view || view.dataset.columbinaSections === "1") return;
+        view.dataset.columbinaSections = "1";
+        let box = null;
+        let seen = false;
+        for (const node of Array.from(view.children)) {
+          if (node.matches && node.matches(HEADING_SEL)) {
+            seen = true;
+            box = null;
+          } else if (seen && node.nodeType === 1) {
+            if (!box) {
+              box = document.createElement("div");
+              box.className = WRAP_CLASS;
+              view.insertBefore(box, node);
+            }
+            box.appendChild(node);
+          }
+        }
+      }
+
+      function unwrapView(view) {
+        const sections = [];
+        for (const child of Array.from(view.children)) {
+          if (child.classList && child.classList.contains(WRAP_CLASS)) sections.push(child);
+        }
+        for (const section of sections) {
+          while (section.firstChild) view.insertBefore(section.firstChild, section);
+          section.remove();
+        }
+        delete view.dataset.columbinaSections;
+      }
+
+      const wrapAll = () => {
+        for (const view of document.querySelectorAll("article .markdown-preview-view.markdown-rendered")) wrapView(view);
+      };
+      const unwrapAll = () => {
+        for (const view of document.querySelectorAll("article .markdown-preview-view.markdown-rendered")) unwrapView(view);
+      };
+
+      wrapAll();
+      document.addEventListener("prenav", unwrapAll);
+      document.addEventListener("nav", wrapAll);
+    })();
+  `)
+
   // Config values are written into the generated scripts as JSON string literals (`<` escaped),
   // never spliced into code or nested string templates (#2571).
   const js = (value: unknown) => JSON.stringify(String(value)).replace(/</g, "\\u003c")

@@ -3,12 +3,12 @@ import { ComponentManifest, PluginManifest } from "./types"
 import { QuartzComponentConstructor } from "../../components/types"
 import { getPluginSubpathEntry, toFileUrl } from "./gitLoader"
 import { attributeComponentExport, shortPluginName } from "../../components/attribution"
-import { hideCastoriceGraphIsolates } from "../../components/scripts/castoriceGraph"
-import { withCastoriceSearchRanking } from "../../components/scripts/castoriceSearch"
+import { hideColumbinaGraphIsolates } from "../../components/scripts/columbinaGraph"
+import { withColumbinaSearchRanking } from "../../components/scripts/columbinaSearch"
 
-const castoriceComponentScripts = new Map([
-  ["@quartz-community/graph/Graph", hideCastoriceGraphIsolates],
-  ["@quartz-community/search/Search", withCastoriceSearchRanking],
+const columbinaComponentScripts = new Map([
+  ["@quartz-community/graph/Graph", hideColumbinaGraphIsolates],
+  ["@quartz-community/search/Search", withColumbinaSearchRanking],
 ])
 
 export async function loadComponentsFromPackage(
@@ -35,7 +35,7 @@ export async function loadComponentsFromPackage(
     const resolveExport = (exportName: string): unknown => {
       if (!attributed.has(exportName)) {
         let raw = componentsModule[exportName]
-        const transformScript = castoriceComponentScripts.get(`${pluginName}/${exportName}`)
+        const transformScript = columbinaComponentScripts.get(`${pluginName}/${exportName}`)
         if (transformScript && typeof raw === "function") {
           const createComponent = raw as QuartzComponentConstructor
           raw = ((options) => {

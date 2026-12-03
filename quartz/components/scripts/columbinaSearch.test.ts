@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 import { Search } from "@quartz-community/search/components"
-import { rankChineseSearch, withCastoriceSearchRanking } from "./castoriceSearch"
+import { rankChineseSearch, withColumbinaSearchRanking } from "./columbinaSearch"
 
 const slugs = ["unrelated", "mention", "title", "chapter"]
 const entries = {
@@ -34,5 +34,5 @@ test("keeps Quartz results for English and tag-only queries", () => {
 test("the installed Quartz search script uses the enhanced result list", () => {
   const script = Search({}).afterDOMLoaded
   assert.equal(typeof script, "string")
-  assert.match(withCastoriceSearchRanking(script as string), /castoriceRankSearch\(P\.query/)
+  assert.match(withColumbinaSearchRanking(script as string), /columbinaRankSearch\(P\.query/)
 })

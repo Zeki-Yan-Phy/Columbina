@@ -1,7 +1,7 @@
 ---
 title: 数学
 cssclasses:
-  - castorice-note
+  - columbina-note
 ---
 
 - [微积分](./calculus/index.md)

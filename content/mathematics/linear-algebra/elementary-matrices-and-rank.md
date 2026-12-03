@@ -1,7 +1,7 @@
 ---
 title: "初等矩阵与矩阵的秩"
 cssclasses:
-  - castorice-note
+  - columbina-note
 modified: 2026-12-01
 tags:
   - 数学/线性代数

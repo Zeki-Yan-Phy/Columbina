@@ -13,9 +13,9 @@ replit.nix
 quartz/cli/tui/dist/
 .turbo/
 
-# Castorice local files
+# Local previews and maintenance files
 /.castorice-*/
-/.castorice-maintainer/
+/.columbina-*/
 /launcher/
 /content.zip
 /npx

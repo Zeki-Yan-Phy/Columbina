@@ -1,7 +1,7 @@
 ---
 title: "特征值与特征向量"
 cssclasses:
-  - castorice-note
+  - columbina-note
 modified: 2026-12-02
 tags:
   - 数学/线性代数

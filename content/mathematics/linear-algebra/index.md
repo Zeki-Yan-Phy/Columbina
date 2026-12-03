@@ -1,7 +1,7 @@
 ---
 title: "线性代数"
 cssclasses:
-  - castorice-note
+  - columbina-note
 modified: 2026-12-01
 ---
 

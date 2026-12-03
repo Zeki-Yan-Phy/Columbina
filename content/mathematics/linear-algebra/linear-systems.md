@@ -1,7 +1,7 @@
 ---
 title: "线性方程组与高斯消元"
 cssclasses:
-  - castorice-note
+  - columbina-note
 modified: 2026-12-01
 tags:
   - 数学/线性代数

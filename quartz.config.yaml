@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
 configuration:
-  pageTitle: Castorice
+  pageTitle: Columbina
   pageTitleSuffix: ""
   enableSPA: true
   enablePopovers: true
@@ -13,33 +13,33 @@ configuration:
     - templates
     - .obsidian
   theme:
-    fontOrigin: googleFonts
-    cdnCaching: true
+    fontOrigin: local
     typography:
+      title: Georgia
       header: Noto Serif SC
       body: Noto Sans SC
       code: IBM Plex Mono
     colors:
       lightMode:
-        light: "#F8F7FC"
-        lightgray: "#E3DCEC"
-        gray: "#81758F"
-        darkgray: "#51465F"
-        dark: "#30283D"
-        secondary: "#7962A3"
-        tertiary: "#9278BA"
-        highlight: "rgba(178, 155, 216, 0.16)"
-        textHighlight: "#DCCBF380"
+        light: "#FFFFFF"
+        lightgray: "#E7E5DF"
+        gray: "#8E8A81"
+        darkgray: "#47443D"
+        dark: "#201E1A"
+        secondary: "#3A6688"
+        tertiary: "#274A63"
+        highlight: "rgba(58, 102, 136, 0.08)"
+        textHighlight: "#E6EEF4"
       darkMode:
-        light: "#18151F"
-        lightgray: "#393046"
-        gray: "#A196B1"
-        darkgray: "#CFC5DE"
-        dark: "#E8E1F2"
-        secondary: "#BCA4E5"
-        tertiary: "#D4C1F0"
-        highlight: "rgba(188, 164, 229, 0.12)"
-        textHighlight: "#7962A366"
+        light: "#17191D"
+        lightgray: "#2A2D33"
+        gray: "#7C8289"
+        darkgray: "#B4BAC1"
+        dark: "#E7EAEE"
+        secondary: "#8FB6D4"
+        tertiary: "#B7D2E6"
+        highlight: "rgba(143, 182, 212, 0.12)"
+        textHighlight: "#2E3A47"
   links:
     markdownLinkResolution: shortest
   contentIndex:
@@ -153,6 +153,11 @@ plugins:
       priority: 50
   - source: "@quartz-community/graph"
     enabled: true
+    options:
+      localGraph:
+        showTags: false
+      globalGraph:
+        showTags: false
     layout:
       position: right
       priority: 10

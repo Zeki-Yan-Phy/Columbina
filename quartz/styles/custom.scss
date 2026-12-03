@@ -1,74 +1,207 @@
-@use "./variables.scss" as *;
-
 :root { color-scheme: light; }
 
-// Castorice: a quiet, moonlit home page. The site's palette remains defined in quartz.config.yaml.
-.page:has(.castorice-hero) .page-header { display: none; }
-
-.castorice-hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  margin: -1.5rem -1rem 2.75rem;
-  padding: clamp(3.5rem, 10vw, 6.5rem) 1.5rem clamp(3rem, 8vw, 5rem);
-  text-align: center;
-  border: 1px solid var(--lightgray);
-  border-radius: 1.25rem;
-  background: radial-gradient(circle at 50% 22%, color-mix(in srgb, var(--tertiary) 22%, transparent), transparent 25rem), linear-gradient(150deg, color-mix(in srgb, var(--light) 96%, #fff), var(--light));
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-.castorice-hero > * { position: relative; z-index: 1; }
-.castorice-mark { display: block; width: min(31rem, 100%); height: auto; margin: 0 auto -1.1rem; filter: drop-shadow(0 .4rem 1rem color-mix(in srgb, var(--tertiary) 22%, transparent)); }
-.butterfly-curve { stroke-dasharray: none; stroke-dashoffset: 0; }
-.curve-inner { animation-delay: .8s; }
-.orbit { opacity: .6; animation: castorice-breathe 6s ease-in-out infinite; }
-.orbit-two { animation-delay: -2s; }
-.axis { opacity: .8; }
-.star { fill: var(--tertiary); animation: castorice-twinkle 3s ease-in-out infinite; transform-origin: center; }
-.star-center { fill: var(--secondary); animation-delay: -1.4s; }
+.page:has(.columbina-hero) .page-header,
+.page:has(.columbina-hero) footer,
+.page:has(.columbina-hero) .page-footer,
+.page:has(.columbina-hero) .center > hr {
+  display: none;
+}
 
-.castorice-kicker { margin: .25rem 0 .5rem; color: var(--gray); font: 600 .68rem/1.5 var(--codeFont); letter-spacing: .19em; }
-.castorice-hero h1 { margin: 0; color: var(--dark); font-size: clamp(2.55rem, 8vw, 4.75rem); font-weight: 600; letter-spacing: .04em; }
-.castorice-tagline { margin: .75rem 0 .85rem; color: var(--darkgray); font-family: var(--headerFont); font-size: clamp(1rem, 2.8vw, 1.28rem); letter-spacing: .12em; }
-.castorice-equation { margin: 0; color: var(--gray); font-family: var(--codeFont); font-size: clamp(.68rem, 2vw, .82rem); opacity: .84; }
+/* ------- Home hero: light-blue rounded card ------- */
+.columbina-hero {
+  position: relative;
+  max-width: 42rem;
+  margin: clamp(1.5rem, 6vw, 4rem) auto clamp(1.5rem, 5vw, 3rem);
+  padding: clamp(2rem, 6vw, 4rem) clamp(1.25rem, 5vw, 3.5rem);
+  background: #E4EFF8;
+  border: 1px solid #CFE2F0;
+  border-radius: 1.75rem;
+  box-shadow: 0 24px 60px rgba(48, 112, 160, 0.10);
+  color: var(--dark);
+  text-align: center;
+}
 
-.castorice-moon { position: absolute; z-index: 0; top: 2rem; right: clamp(1rem, 7vw, 5rem); width: 3rem; aspect-ratio: 1; border-radius: 50%; background: color-mix(in srgb, var(--tertiary) 35%, var(--light)); box-shadow: 0 0 2.4rem color-mix(in srgb, var(--tertiary) 28%, transparent); }
-.castorice-moon::after { content: ""; position: absolute; inset: -.3rem -.6rem .3rem .6rem; border-radius: 50%; background: var(--light); }
-.castorice-constellation i { position: absolute; width: .23rem; height: .23rem; border-radius: 50%; background: var(--tertiary); opacity: .55; animation: castorice-twinkle 3.4s ease-in-out infinite; }
-.castorice-constellation i:nth-child(1) { top: 15%; left: 15%; }
-.castorice-constellation i:nth-child(2) { top: 29%; left: 8%; animation-delay: -1s; }
-.castorice-constellation i:nth-child(3) { top: 66%; left: 12%; animation-delay: -2.4s; }
-.castorice-constellation i:nth-child(4) { top: 18%; right: 19%; animation-delay: -.5s; }
-.castorice-constellation i:nth-child(5) { top: 48%; right: 8%; animation-delay: -1.8s; }
-.castorice-constellation i:nth-child(6) { bottom: 16%; right: 18%; animation-delay: -2.9s; }
-.castorice-constellation i:nth-child(7) { bottom: 10%; left: 34%; animation-delay: -.9s; }
+.columbina-emblem {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(4.75rem, 15vw, 6.75rem);
+  aspect-ratio: 1;
+  margin: 0 auto 1.5rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
 
-@keyframes castorice-draw { to { stroke-dashoffset: 0; } }
-@keyframes castorice-flap { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(.78); } }
-@keyframes castorice-breathe { 50% { opacity: .25; transform: scale(1.025); transform-origin: center; } }
-@keyframes castorice-twinkle { 50% { opacity: .2; transform: scale(.65); } }
-@media (prefers-reduced-motion: reduce) { .castorice-hero *, .castorice-hero *::after { animation: none !important; } .butterfly-curve { stroke-dashoffset: 0; } }
-@media (max-width: 800px) { .castorice-hero { margin-inline: 0; border-radius: .85rem; } .castorice-moon { top: 1rem; right: 1rem; width: 2.25rem; } }
+.columbina-emblem:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 4px;
+  border-radius: 50%;
+}
 
-.page-title a::before { content: ""; display: inline-block; width: 1.4em; height: 1.4em; margin-right: .4em; vertical-align: middle; background: url("./static/icon-light.svg") center / contain no-repeat; }
+.columbina-flight {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+}
 
-/* Quiet entrance; the sampled curve stays geometrically unchanged. */
-.castorice-hero { transition: background-color .3s, border-color .3s, color .3s; }
-.castorice-hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--tertiary) 12%, transparent), transparent 55%); animation: halo-breathe 14s ease-in-out infinite; }
-.orbit, .star { animation: none; }
-.castorice-constellation i { animation-name: starlight; animation-duration: 7s; box-shadow: 0 0 .45rem color-mix(in srgb, var(--tertiary) 50%, transparent); }
-.castorice-constellation i:nth-child(2n) { animation-duration: 9s; }
-.castorice-constellation i:nth-child(3n) { animation-duration: 5.5s; }
-.butterfly-curve { stroke-dasharray: 1500; stroke-dashoffset: 0; }
-.motion-entrance .orbit, .motion-entrance .axis { animation: entrance-fade .9s ease-out .3s both; }
-.motion-entrance h1 { animation: entrance-rise 1s ease-out 1.5s both; }
-.motion-entrance .castorice-tagline, .motion-entrance .castorice-equation { animation: entrance-rise 1s ease-out 2.2s both; }
-.motion-entrance .castorice-constellation { animation: entrance-fade .8s ease-out both; }
-@keyframes entrance-fade { from { opacity: 0; } }
-@keyframes entrance-rise { from { opacity: 0; transform: translateY(7px); } }
-@keyframes halo-breathe { 0%, 100% { opacity: .93; } 50% { opacity: 1; } }
-@keyframes starlight { 0%, 100% { opacity: .25; } 50% { opacity: .8; } }
-@media (prefers-reduced-motion: reduce) { .castorice-hero::before { animation: none; } .butterfly-curve { stroke-dashoffset: 0 !important; } }
+.columbina-flight-dove {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+}
+
+.columbina-hero h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.75rem, 8vw, 5rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.04;
+  color: var(--dark);
+}
+
+.columbina-tagline {
+  margin: 1rem 0 2.25rem;
+  color: var(--gray);
+  font-family: var(--headerFont);
+  font-size: clamp(0.88rem, 3vw, 1rem);
+  letter-spacing: 0.1em;
+}
+
+/* Subtle staggered entrance (respects reduced-motion) */
+@media (prefers-reduced-motion: no-preference) {
+  .columbina-hero > * {
+    animation: columbina-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .columbina-hero > *:nth-child(1) { animation-delay: 0.06s; }
+  .columbina-hero > *:nth-child(2) { animation-delay: 0.16s; }
+  .columbina-hero > *:nth-child(3) { animation-delay: 0.26s; }
+  .columbina-hero > *:nth-child(4) { animation-delay: 0.36s; }
+}
+
+@keyframes columbina-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ------- Inline home search (replaces the sidebar modal) ------- */
+.columbina-hero .search {
+  position: relative;
+  width: 100%;
+  max-width: 26rem;
+  margin: 0 auto;
+}
+
+.columbina-hero .search > .search-button {
+  display: none;
+}
+
+.columbina-hero .search > .search-container,
+.columbina-hero .search > .search-container.active {
+  position: relative;
+  z-index: auto;
+  contain: none;
+  display: block;
+  left: auto;
+  top: auto;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  backdrop-filter: none;
+}
+
+.columbina-hero .search > .search-container > .search-space {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0;
+}
+
+.columbina-hero .search > .search-container > .search-space > .search-preview {
+  display: none !important;
+}
+
+.columbina-hero .search .search-prompt {
+  position: relative;
+}
+
+.columbina-hero .search .search-prompt > .columbina-search-icon {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1.05rem;
+  height: 1.05rem;
+  color: var(--gray);
+  pointer-events: none;
+}
+
+.columbina-hero .search > .search-container > .search-space > .search-prompt > input {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0.72rem 1.1rem 0.72rem 2.6rem;
+  font-family: var(--bodyFont);
+  font-size: 1rem;
+  color: var(--dark);
+  background: #FFFFFF;
+  border: 1px solid var(--lightgray);
+  border-radius: 0.9rem;
+  box-shadow: 0 1px 2px rgba(27, 33, 48, 0.05);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.columbina-hero .search > .search-container > .search-space > .search-prompt > input:focus {
+  outline: none;
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 3px rgba(58, 102, 136, 0.12);
+}
+
+.columbina-hero .search > .search-container > .search-space > .search-prompt > .search-layout {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  right: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  max-height: 60vh;
+  margin: 0;
+  border: 1px solid var(--lightgray);
+  border-radius: 0.9rem;
+  background: #FFFFFF;
+  box-shadow: 0 16px 40px rgba(27, 33, 48, 0.12), 0 4px 16px rgba(27, 33, 48, 0.08);
+}
+
+.columbina-hero .search .search-prompt > .ghost-text {
+  top: 0;
+  padding: 0.72rem 1.1rem 0.72rem 2.6rem;
+  font-size: 1rem;
+}
+
+.columbina-hero .search .search-prompt > .tag-suggestions {
+  top: calc(100% + 0.5rem);
+  border-radius: 0.9rem;
+  box-shadow: 0 16px 40px rgba(27, 33, 48, 0.12), 0 4px 16px rgba(27, 33, 48, 0.08);
+}
+
+.page-title a::before {
+  content: "";
+  display: inline-block;
+  width: 1.35em;
+  height: 1.35em;
+  margin-inline-end: 0.35em;
+  vertical-align: -0.23em;
+  background: url("./static/icon.png") center / contain no-repeat;
+}
 
 li.section-li > .section {
   grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
@@ -84,11 +217,29 @@ li.section-li > .section {
   li.section-li > .section { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Castorice knowledge pages */
-article.castorice-note {
-  line-height: 1.8;
+/* Knowledge pages */
+@font-face {
+  font-family: "Fandol Song";
+  src: url("./static/fonts/fandol/FandolSong-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fandol Song";
+  src: url("./static/fonts/fandol/FandolSong-Bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+article.columbina-note {
+  font-family: "Fandol Song", var(--bodyFont);
+  line-height: 1.85;
   overflow-wrap: break-word;
 
+  :is(p, li, td) { line-height: inherit; }
   h2 { border-bottom: 1px solid var(--lightgray); padding-bottom: 0.35rem; margin-top: 2.3rem; }
   h3 { color: var(--secondary); margin-top: 1.6rem; }
   .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.35rem 0; }
@@ -98,4 +249,14 @@ article.castorice-note {
   .callout[data-callout="warning"] { --color: var(--dark); --border: var(--secondary); --bg: var(--highlight); }
 }
 
+/* Columbina: light-blue rounded card around each heading's content */
+.markdown-preview-view .note-section {
+  background: #edf4fb;
+  border: 1px solid #d9e7f2;
+  border-radius: 1rem;
+  padding: 0.9rem 1.15rem;
+  margin: 0.55rem 0 1.4rem;
 
+  > :first-child { margin-top: 0; }
+  > :last-child { margin-bottom: 0; }
+}

@@ -1,7 +1,7 @@
 ---
 title: "质点动力学与非惯性系"
 cssclasses:
-  - castorice-note
+  - columbina-note
 modified: 2026-12-01
 tags:
   - 物理/力学

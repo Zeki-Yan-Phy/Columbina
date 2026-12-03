@@ -1,7 +1,7 @@
 ---
 title: "概念关系总览：连续、可导、可积、光滑、原函数"
 cssclasses:
-  - castorice-note
+  - columbina-note
 modified: 2026-12-01
 tags:
   - 数学/微积分

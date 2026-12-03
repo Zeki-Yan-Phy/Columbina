@@ -1,7 +1,7 @@
 ---
 title: "质点运动学"
 cssclasses:
-  - castorice-note
+  - columbina-note
 modified: 2026-12-01
 tags:
   - 物理/力学

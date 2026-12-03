@@ -1,7 +1,7 @@
 ---
 title: "变质量系统与连续体"
 cssclasses:
-  - castorice-note
+  - columbina-note
 modified: 2026-12-01
 tags:
   - 物理/力学

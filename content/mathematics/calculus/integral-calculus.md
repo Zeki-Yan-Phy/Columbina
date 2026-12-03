@@ -1,7 +1,7 @@
 ---
 title: "一元积分学"
 cssclasses:
-  - castorice-note
+  - columbina-note
 modified: 2026-12-01
 tags:
   - 数学/微积分

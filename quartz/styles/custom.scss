@@ -12,6 +12,29 @@ body {
   display: none;
 }
 
+.page:has(.columbina-hero) {
+  --home-portrait-size: clamp(4rem, 9vw, 7rem);
+  --home-portrait-inset: 0.75rem;
+  position: relative;
+
+  // Leave the lower-right corner clear on layouts with a bottom sidebar.
+  @media (width < 1200px), (height <= 640px) {
+    --home-portrait-size: min(18vw, 5rem);
+    padding-block-end: calc(var(--home-portrait-size) + 2 * var(--home-portrait-inset));
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline-end: clamp(0.75rem, 2.5vw, 2rem);
+    inset-block-end: var(--home-portrait-inset);
+    width: var(--home-portrait-size);
+    aspect-ratio: 1;
+    background: url("./static/columbina/portrait-moon.png") center / contain no-repeat;
+    pointer-events: none;
+  }
+}
+
 .page:has(.columbina-hero) > #quartz-body {
   min-height: 100svh;
   grid-template-columns: 20rem minmax(0, 1fr) 20rem;
@@ -46,6 +69,7 @@ body {
 
 /* ------- Home hero: light-blue rounded card ------- */
 .columbina-hero {
+  --columbina-hero-surface: #E4EFF8;
   position: relative;
   box-sizing: border-box;
   display: flex;
@@ -57,10 +81,10 @@ body {
   max-width: calc(42rem + 2 * var(--hero-inline-padding) + 2px);
   margin-inline: auto;
   padding: clamp(2rem, 6vw, 4rem) var(--hero-inline-padding);
-  background-color: #E4EFF8;
+  background-color: var(--columbina-hero-surface);
   border: 1px solid #CFE2F0;
   border-radius: 1.75rem;
-  box-shadow: 0 24px 60px rgba(48, 112, 160, 0.10);
+  box-shadow: 0 18px 48px rgba(48, 112, 160, 0.08);
   color: var(--dark);
   text-align: center;
   @media (max-width: 540px) {
@@ -119,6 +143,25 @@ body {
   color: var(--dark);
 }
 
+.columbina-wordmark {
+  position: relative;
+  display: inline-block;
+}
+
+.columbina-wordmark::after {
+  content: "";
+  position: absolute;
+  top: 0.07em;
+  left: calc(100% - 0.08em);
+  width: clamp(1.15rem, 0.49em, 2.45rem);
+  aspect-ratio: 480 / 310;
+  background: url("./static/columbina/wings-source.png") 17.7% 16.4% / 320% 330.3% no-repeat;
+  // Mask the neutral paper by the difference between the blue and red channels.
+  filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='wings' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix type='matrix' values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 -14 0 14 0 -0.15'/%3E%3C/filter%3E%3C/svg%3E#wings") saturate(1.35) brightness(0.96);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
 /* Subtle staggered entrance (respects reduced-motion) */
 @media (prefers-reduced-motion: no-preference) {
   .columbina-hero > * {
@@ -138,6 +181,8 @@ body {
 /* ------- Search ------- */
 .sidebar .search > .search-button {
   justify-content: flex-start;
+  min-height: 44px;
+  color: #3a6688;
   background: #edf4fb;
   border-color: #d1e3f2;
   border-radius: 0.9rem;
@@ -147,9 +192,14 @@ body {
   display: none;
 }
 
+.sidebar .search > .search-button:hover {
+  background: #e4eff8;
+  border-color: #b7d2e6;
+}
+
 .sidebar .search > .search-button svg .search-path {
-  stroke: #fff;
-  stroke-width: 2.25px;
+  stroke: #3a6688;
+  stroke-width: 1.8px;
 }
 
 .sidebar .search > .search-button svg .search-path path {
@@ -230,7 +280,7 @@ body {
   transform: translateY(-50%);
   width: 1.05rem;
   height: 1.05rem;
-  color: var(--gray);
+  color: #3a6688;
   pointer-events: none;
 }
 
@@ -243,7 +293,7 @@ body {
   font-size: 1rem;
   color: var(--dark);
   background: #FFFFFF;
-  border: 1px solid var(--lightgray);
+  border: 1px solid #b7d2e6;
   border-radius: 0.9rem;
   box-shadow: 0 1px 2px rgba(27, 33, 48, 0.05);
   transition: border-color 160ms ease, box-shadow 160ms ease;
@@ -253,6 +303,10 @@ body {
   outline: none;
   border-color: var(--secondary);
   box-shadow: 0 0 0 3px rgba(58, 102, 136, 0.12);
+}
+
+.columbina-hero .search .search-prompt > input:hover:not(:focus) {
+  border-color: #3a6688;
 }
 
 .columbina-hero .search > .search-container > .search-space > .search-prompt > .search-layout {
@@ -281,6 +335,42 @@ body {
   top: calc(100% + 0.5rem);
   border-radius: 0.9rem;
   box-shadow: 0 16px 40px rgba(27, 33, 48, 0.12), 0 4px 16px rgba(27, 33, 48, 0.08);
+}
+
+/* Use the same navigation states when moving between home and notes. */
+.explorer .explorer-content a {
+  border-radius: 0.5rem;
+  padding: 0.3rem 0.45rem;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.explorer .explorer-content > ul > li > .folder-container {
+  min-height: 2.25rem;
+  padding-inline-start: 0.25rem;
+}
+
+.explorer .explorer-content a:hover,
+.explorer .explorer-content a:focus-visible {
+  background: #edf4fb;
+  color: #274a63;
+}
+
+.explorer .explorer-content a:is(.active, [aria-current="page"]) {
+  background: #e4eff8;
+  color: #274a63;
+  box-shadow: inset 2px 0 #3a6688;
+}
+
+.explorer .explorer-content a:focus-visible {
+  outline: 2px solid #3a6688;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .explorer .explorer-content a,
+  .columbina-hero .search .search-prompt > input {
+    transition: none;
+  }
 }
 
 .page-title a::before {

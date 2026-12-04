@@ -26,7 +26,7 @@ links:
       </g>
     </svg>
   </button>
-  <h1 id="columbina-title">Columbina</h1>
+  <h1 id="columbina-title"><span class="columbina-wordmark">Columbina</span></h1>
   <div class="search">
     <button class="search-button" aria-label="搜索" aria-expanded="false">
       <svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg>

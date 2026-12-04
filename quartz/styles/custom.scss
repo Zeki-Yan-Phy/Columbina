@@ -11,7 +11,11 @@
 .page-title,
 .page-title a,
 .columbina-hero h1 {
-  font-family: Georgia, Gelasio, "Times New Roman", serif;
+  font-family: Gelasio, Georgia, "Times New Roman", serif;
+}
+
+.page-title a {
+  font-weight: 600;
 }
 
 body {

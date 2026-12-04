@@ -1,5 +1,19 @@
 :root { color-scheme: light; }
 
+@font-face {
+  font-family: Gelasio;
+  src: url("./static/fonts/Gelasio.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+.page-title,
+.page-title a,
+.columbina-hero h1 {
+  font-family: Georgia, Gelasio, "Times New Roman", serif;
+}
+
 body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -135,7 +149,6 @@ body {
 
 .columbina-hero h1 {
   margin: 0 0 1.65rem;
-  font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(2.75rem, 8vw, 5rem);
   font-weight: 400;
   letter-spacing: -0.01em;
@@ -155,9 +168,8 @@ body {
   left: calc(100% - 0.08em);
   width: clamp(1.15rem, 0.49em, 2.45rem);
   aspect-ratio: 480 / 310;
-  background: url("./static/columbina/wings-source.png") 17.7% 16.4% / 320% 330.3% no-repeat;
-  // Mask the neutral paper by the difference between the blue and red channels.
-  filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='wings' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix type='matrix' values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 -14 0 14 0 -0.15'/%3E%3C/filter%3E%3C/svg%3E#wings") saturate(1.35) brightness(0.96);
+  background: url("./static/columbina/wings.png") center / contain no-repeat;
+  filter: saturate(1.35) brightness(0.96);
   transform: rotate(45deg);
   pointer-events: none;
 }

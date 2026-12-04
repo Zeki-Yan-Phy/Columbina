@@ -105,6 +105,16 @@ body {
   box-shadow: 0 18px 48px rgba(48, 112, 160, 0.08);
   color: var(--dark);
   text-align: center;
+
+  @media (800px < width <= 1024px) {
+    padding-block: 1rem;
+
+    & > .columbina-emblem {
+      width: 4.75rem;
+      margin-bottom: 1rem;
+    }
+  }
+
   @media (max-width: 540px) {
     padding-block: 0.75rem;
 
@@ -115,6 +125,18 @@ body {
 
     & > h1 {
       margin-bottom: 0.75rem;
+    }
+  }
+
+  @media (max-width: 360px) {
+    padding-block: 0.5rem;
+
+    & > .columbina-emblem {
+      width: 2.25rem;
+    }
+
+    & > h1 {
+      margin-bottom: 0.4rem;
     }
   }
 }
@@ -399,6 +421,13 @@ body {
   background: url("./static/icon.png") center / contain no-repeat;
 }
 
+@media (max-width: 360px) {
+  .left.sidebar .page-title a {
+    font-size: 1.35rem;
+    white-space: nowrap;
+  }
+}
+
 li.section-li > .section {
   grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
 
@@ -414,10 +443,19 @@ li.section-li > .section {
 }
 
 @font-face {
-  font-family: "Columbina Graph Sans";
-  src: url("./static/fonts/noto-sans-sc/NotoSansSC-Regular.woff2") format("woff2");
+  font-family: "Noto Sans SC";
+  src: url("./static/fonts/noto-sans-sc/NotoSansSC-Site.woff2") format("woff2");
   font-style: normal;
-  font-weight: 400;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Serif SC";
+  src: url("./static/fonts/noto-serif-sc/NotoSerifSC-Site.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
 }
 
 /* Knowledge pages */
@@ -462,4 +500,40 @@ article.columbina-note {
 
   > :first-child { margin-top: 0; }
   > :last-child { margin-bottom: 0; }
+}
+
+@media (max-width: 600px) {
+  article.columbina-note {
+    h2 {
+      margin-top: 1.65rem;
+    }
+
+    .markdown-preview-view .note-section {
+      padding: 0.8rem 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    :is(ol, ul) {
+      padding-inline-start: 1.25rem;
+    }
+
+    .math-inline {
+      display: inline-block;
+      max-inline-size: 100%;
+      overflow-x: auto;
+      vertical-align: middle;
+    }
+
+    .katex-display > .katex {
+      font-size: 1.1em;
+    }
+
+    .table-container > table {
+      margin-inline: 0;
+
+      :is(th, td) {
+        padding-inline: 0.45rem;
+      }
+    }
+  }
 }

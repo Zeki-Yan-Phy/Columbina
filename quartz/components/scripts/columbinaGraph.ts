@@ -34,11 +34,11 @@ export function configureColumbinaGraph(script: string): string {
   return script
     .replace(
       labelStyle,
-      'fontSize:parseFloat(explorerLabelStyle.fontSize),fontWeight:explorerLabelStyle.fontWeight,fill:Z.getPropertyValue("--darkgray").trim()||ot.color,fontFamily:\'"Columbina Graph Sans",\'+et',
+      'fontSize:parseFloat(explorerLabelStyle.fontSize),fontWeight:explorerLabelStyle.fontWeight,fill:Z.getPropertyValue("--darkgray").trim()||ot.color,fontFamily:et',
     )
     .replace(
       graphInit,
-      'const explorerLabelStyle=getComputedStyle(document.querySelector(".explorer-content li > a")??document.body);await document.fonts?.load(\'16px "Columbina Graph Sans"\').catch(()=>{});await I.init({',
+      'const explorerLabelStyle=getComputedStyle(document.querySelector(".explorer-content li > a")??document.body);await document.fonts?.load(\'16px "Noto Sans SC"\').catch(()=>{});await I.init({',
     )
     .replace(labelScale, "xe.scale.set(1/G)")
 }

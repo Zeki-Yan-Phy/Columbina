@@ -29,6 +29,7 @@ const studySequence = [
   "physics/mechanics/collisions",
   "physics/mechanics/gravitation",
   "physics/mechanics/rigid-body-dynamics",
+  "physics/mechanics/oscillations-and-waves",
 ]
 
 const studyOrder = new Map(studySequence.map((slug, index) => [slug, index]))

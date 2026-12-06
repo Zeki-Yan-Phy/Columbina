@@ -15,6 +15,7 @@ modified: 2026-12-01
 1. [碰撞理论](./collisions.md)
 1. [万有引力与开普勒定律](./gravitation.md)
 1. [刚体力学](./rigid-body-dynamics.md)
+1. [振动与波](./oscillations-and-waves.md)
 
 ## 原始讲义
 
@@ -25,3 +26,4 @@ modified: 2026-12-01
 
 - 2026-12-01 · 首次按原稿章节转换为 Markdown。
 - 2026-12-02 · 补充广义坐标、运动学约束与定轴冲量矩定理。
+- 2026-12-06 · 新增振动与波。

@@ -180,7 +180,7 @@ $$
 1. **副对角行列式**：
 
    $$
-   \boxed{\begin{vmatrix}&&\lambda_1\\[-2pt]&\begin{smallmatrix}&&\cdot\\&\cdot&\\\cdot&&\end{smallmatrix}&\\\lambda_n&&\end{vmatrix}=(-1)^{\frac{n(n-1)}{2}}\lambda_1\lambda_2\cdots\lambda_n}
+   \boxed{\begin{vmatrix}&&\lambda_1\\&\mathinner{\mkern1mu\raisebox{0.1em}{$.$}\mkern2mu\raisebox{0.4em}{$.$}\mkern2mu\raisebox{0.7em}{$.$}\mkern1mu}&\\\lambda_n&&\end{vmatrix}=(-1)^{\frac{n(n-1)}{2}}\lambda_1\lambda_2\cdots\lambda_n}
    $$
 
    （推导：将副对角线逐行交换至主对角线，共需 $\frac{n(n-1)}2$ 次交换。）

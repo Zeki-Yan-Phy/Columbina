@@ -2,11 +2,11 @@
 title: "行列式"
 cssclasses:
   - columbina-note
-modified: 2026-12-01
+modified: 2026-12-08
 tags:
   - 数学/线性代数
 source: linear_algebra_notes.tex
-source_start_line: 348
+source_start_line: 371
 ---
 
 ## 逆序数与行列式定义
@@ -27,7 +27,7 @@ $$
 
 ## 伴随矩阵
 
-本笔记中 $A^*$ 表示代数余子式组成的伴随矩阵；其他教材中星号也可能表示共轭转置，须按上下文区分。
+本笔记中 $A^*$ 表示代数余子式组成的伴随矩阵；共轭转置记作 $A^H$。
 
 $$
 \boxed{A^*=(A_{ji})_{n\times n}}

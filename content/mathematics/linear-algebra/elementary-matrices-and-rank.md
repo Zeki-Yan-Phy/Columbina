@@ -2,11 +2,11 @@
 title: "初等矩阵与矩阵的秩"
 cssclasses:
   - columbina-note
-modified: 2026-12-01
+modified: 2026-12-08
 tags:
   - 数学/线性代数
 source: linear_algebra_notes.tex
-source_start_line: 242
+source_start_line: 265
 ---
 
 ## 初等矩阵

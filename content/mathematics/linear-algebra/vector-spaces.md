@@ -2,11 +2,11 @@
 title: "向量空间"
 cssclasses:
   - columbina-note
-modified: 2026-12-02
+modified: 2026-12-08
 tags:
   - 数学/线性代数
 source: linear_algebra_notes.tex
-source_start_line: 545
+source_start_line: 568
 ---
 
 ## $n$ 维向量
@@ -159,8 +159,6 @@ $$
 \dim\mathrm{Null}(A^T)=m-r(A)}
 $$
 
-且 $\mathrm{Row}(A)$ 与 $\mathrm{Null}(A)$ 在 $\mathbb{R}^n$ 中互为正交补；$\mathrm{Col}(A)$ 与 $\mathrm{Null}(A^T)$ 在 $\mathbb{R}^m$ 中互为正交补。
-
 ## 内积与欧几里得空间
 
 设 $V$ 是实向量空间。内积是把两个向量 $u,v$ 对应到一个实数 $\langle u,v\rangle$ 的运算，满足
@@ -190,7 +188,7 @@ $$
 \qquad \boxed{|\langle u,v\rangle|\le\|u\|\,\|v\|}.
 $$
 
-这就是**柯西–施瓦茨不等式**。当 $v=0$ 时它也成立。等号成立当且仅当 $u,v$ 线性相关。因此对两个非零向量，下面的比值属于 $[-1,1]$，可用它定义夹角 $\theta\in[0,\pi]$：
+这就是**柯西--施瓦茨不等式**。当 $v=0$ 时它也成立。等号成立当且仅当 $u,v$ 线性相关。因此对两个非零向量，下面的比值属于 $[-1,1]$，可用它定义夹角 $\theta\in[0,\pi]$：
 
 $$
 \boxed{\cos\theta=\frac{\langle u,v\rangle}{\|u\|\,\|v\|}}.
@@ -198,11 +196,55 @@ $$
 
 若 $\langle u,v\rangle=0$，称两向量正交。对两个非零向量，这等价于夹角为 $\pi/2$。
 
+## 复内积空间
+
+**（一）复内积** 设 $V$ 为复向量空间。满足下列性质的映射 $\langle\cdot,\cdot\rangle:V\times V\to\mathbb C$ 称为复内积。配备了复内积的复向量空间称为复内积空间。
+
+1. 正定性：$\langle x,x\rangle\ge0$，且等号当且仅当 $x=0$。
+1. 共轭对称性：$\langle x,y\rangle=\overline{\langle y,x\rangle}$。
+1. 第一变量共轭线性：$\langle \alpha x+\beta y,z\rangle=\overline\alpha\langle x,z\rangle+\overline\beta\langle y,z\rangle$。
+1. 第二变量线性：$\langle x,\alpha y+\beta z\rangle=\alpha\langle x,y\rangle+\beta\langle x,z\rangle$。
+
+在 $\mathbb C^n$ 中，标准复内积定义为
+
+$$
+\boxed{\langle x,y\rangle=x^Hy=\sum_{j=1}^{n}\overline{x_j}y_j}.
+$$
+
+若直接使用 $z^Tz$，其中的平方项 $z_j^2$ 可能为负数或带虚部。引入共轭后，$z^Hz=\sum_{j=1}^{n}|z_j|^2$ 是非负实数，且只有所有分量都为零时才等于零。
+
+**（二）模长、距离与正交** 复内积诱导的范数定义为 $\|z\|=\sqrt{\langle z,z\rangle}$。在标准复内积下，
+
+$$
+\boxed{\|z\|=\sqrt{z^Hz}=\sqrt{\sum_{j=1}^{n}|z_j|^2}}.
+$$
+
+令 $z=x+iy$，其中 $x,y\in\mathbb R^n$，则
+
+$$
+\|z\|^2=\sum_{j=1}^{n}(x_j-iy_j)(x_j+iy_j)
+=\sum_{j=1}^{n}(x_j^2+y_j^2)=\|x\|^2+\|y\|^2.
+$$
+
+向量 $z,w$ 的距离定义为 $d(z,w)=\|z-w\|$。若 $\langle z,w\rangle=0$，就称 $z,w$ 正交。
+
+**（三）从实数域到复数域**
+
+| 实数域 | 复数域 |
+| --- | --- |
+| 实向量空间 | 复向量空间 |
+| 普通转置 $A^T$ | 共轭转置 $A^H$ |
+| 标准实内积 $x^Ty$ | 标准复内积 $x^Hy$ |
+| 实对称矩阵 | 厄米矩阵 |
+| 正交矩阵 | 酉矩阵 |
+
+对于酉矩阵 $U$，$U^HU$ 的第 $(i,j)$ 个元素是 $U$ 的第 $i$ 列与第 $j$ 列的标准复内积，因此 $U$ 的列向量构成一组标准正交基。
+
 ## 三维向量的叉积与混合积
 
 本条的叉积与标量混合积均在三维右手直角坐标系中定义。
 
-**叉积（向量积）**：设 $\mathbf a=(a_1,a_2,a_3)$、$\mathbf b=(b_1,b_2,b_3)$，它们的叉积定义为
+**叉积（向量积）** 设 $\mathbf a=(a_1,a_2,a_3)$、$\mathbf b=(b_1,b_2,b_3)$，它们的叉积定义为
 
 $$
 \boxed{\mathbf a\times\mathbf b
@@ -211,7 +253,7 @@ $$
 
 对非零向量 $\mathbf a,\mathbf b$，设夹角为 $\theta$，则 $\|\mathbf a\times\mathbf b\|=\|\mathbf a\|\,\|\mathbf b\|\sin\theta$，等于两向量张成的平行四边形面积。叉积非零时，它垂直于两向量，方向由右手定则确定：右手四指从 $\mathbf a$ 转向 $\mathbf b$，拇指指向 $\mathbf a\times\mathbf b$。交换两向量，叉积变号。叉积为零当且仅当两向量线性相关。
 
-**混合积**：三维向量 $\mathbf a,\mathbf b,\mathbf c$ 的标量混合积为
+**混合积** 三维向量 $\mathbf a,\mathbf b,\mathbf c$ 的标量混合积为
 
 $$
 \boxed{\mathbf a\cdot(\mathbf b\times\mathbf c)
@@ -232,22 +274,78 @@ $$
 
 ## 正交投影与正交补
 
-设 $W$ 是欧几里得空间的子空间。所有与 $W$ 中每个向量都正交的向量组成 $W$ 的**正交补** $W^\perp$。若 $p\in W$ 且 $v-p\in W^\perp$，则称 $p$ 为 $v$ 在 $W$ 上的**正交投影**。
-
-投影到由非零向量 $u$ 张成的直线时，设 $p=tu$，由 $\langle v-tu,u\rangle=0$ 解得
+**正交补** 设 $V$ 是有限维内积空间，$W$ 是 $V$ 的子空间。$V$ 中与 $W$ 内所有向量均正交的向量构成 $W$ 的正交补，记为
 
 $$
-\boxed{\operatorname{proj}_{\operatorname{span}(u)}v
-=\frac{\langle v,u\rangle}{\langle u,u\rangle}u}.
+W^\perp=\{q\in V:\langle w,q\rangle=0,\ \forall w\in W\}.
 $$
 
-若 $e_1,\ldots,e_k$ 是 $W$ 的标准正交基，则
+下面计算投影系数时，将基向量写在内积的左边，使实内积与前面定义的复内积可以使用同一公式。
+
+**正交投影** 若 $p\in W$ 且 $x-p\in W^\perp$，就称 $p$ 为 $x$ 在 $W$ 上的正交投影，记为 $\operatorname{proj}_W x$，其中 $\operatorname{proj}$ 是 projection 的缩写。
+
+**正交投影定理** 任意 $x\in V$ 都可以唯一分解为
 
 $$
-\boxed{\operatorname{proj}_W v
-=\sum_{i=1}^k\langle v,e_i\rangle e_i}.
+\boxed{x=p+q,\qquad p\in W,\quad q\in W^\perp}.
 $$
 
-从 $v$ 中减去右式后，余下的向量与每个 $e_i$ 正交，因此与整个 $W$ 正交。
+因此 $\operatorname{proj}_W x=p$。若有两组分解 $x=p+q=p'+q'$，则 $p-p'=q'-q$ 同时属于 $W$ 和 $W^\perp$，因而与自身正交，只能为零。这就证明了唯一性。下面的投影公式构造出满足条件的 $p$，证明了存在性。
+
+**投影到一维子空间** 记 $\mathbb F$ 为实数域 $\mathbb R$ 或复数域 $\mathbb C$，$\operatorname{span}$ 表示向量组张成的子空间。对非零向量 $\beta$，令 $W=\operatorname{span}\{\beta\}=\{k\beta:k\in\mathbb F\}$。将投影向量写作 $p=k\beta$，其中标量 $k$ 称为相对于 $\beta$ 的投影系数。由 $\langle\beta,x-k\beta\rangle=0$，得
+
+$$
+\boxed{k=\frac{\langle\beta,x\rangle}{\langle\beta,\beta\rangle}},
+\qquad
+\boxed{\operatorname{proj}_W x=\frac{\langle\beta,x\rangle}{\langle\beta,\beta\rangle}\beta}.
+$$
+
+在标准实内积下，$k=\beta^Tx/\beta^T\beta$。在标准复内积下，$k=\beta^Hx/\beta^H\beta$，其中上标 $H$ 表示共轭转置。
+
+**投影到一般子空间** 设 $\beta_1,\ldots,\beta_m$ 是 $W$ 的一组正交基。令 $p=\sum_{i=1}^m k_i\beta_i$。由基向量两两正交，对每个 $j$ 有
+
+$$
+\langle\beta_j,x-p\rangle
+=\langle\beta_j,x\rangle-k_j\langle\beta_j,\beta_j\rangle.
+$$
+
+令上式为零，即可确定各 $k_j$。此时 $x-p$ 与每个基向量都正交，因而 $x-p\in W^\perp$。故
+
+$$
+\boxed{\operatorname{proj}_W x=\sum_{i=1}^m
+\frac{\langle\beta_i,x\rangle}{\langle\beta_i,\beta_i\rangle}\beta_i}.
+$$
+
+若 $e_1,\ldots,e_m$ 是 $W$ 的一组标准正交基，各分母均为 $1$，于是
+
+$$
+\boxed{\operatorname{proj}_W x=\sum_{i=1}^m\langle e_i,x\rangle e_i}.
+$$
+
+若 $W=\{0\}$，则取 $p=0$、$q=x$。
+
+**四个基本子空间的正交关系** 对实矩阵 $A$，$\mathrm{Row}(A)$ 与 $\mathrm{Null}(A)$ 在 $\mathbb{R}^n$ 中互为正交补；$\mathrm{Col}(A)$ 与 $\mathrm{Null}(A^T)$ 在 $\mathbb{R}^m$ 中互为正交补。
+
+**瑞利商** 设 $A$ 是 $n$ 阶矩阵，$x$ 是 $n$ 维非零列向量。定义 $A$ 关于 $x$ 的瑞利商（Rayleigh quotient）为
+
+$$
+\boxed{R_A(x)=\frac{x^HAx}{x^Hx}}.
+$$
+
+当 $A,x$ 都是实的，公式写为 $R_A(x)=x^TAx/(x^Tx)$。若 $A$ 是厄米矩阵，则 $\overline{x^HAx}=x^HA^Hx=x^HAx$，因此 $R_A(x)$ 是实数。
+
+**瑞利商的几何意义** 设 $W=\operatorname{span}\{x\}$。应用一维子空间上的正交投影公式，得
+
+$$
+\operatorname{proj}_W(Ax)=\frac{x^HAx}{x^Hx}x=R_A(x)x.
+$$
+
+因此，$R_A(x)$ 是 $Ax$ 在 $W$ 上相对于基向量 $x$ 的投影系数，$R_A(x)x$ 是对应的投影向量。由正交投影定理，
+
+$$
+\boxed{Ax=R_A(x)x+y,\qquad y\perp x},
+$$
+
+其中 $y=Ax-R_A(x)x$ 是唯一确定的正交余量。
 
 参见[施密特正交化](./eigenvalues.md#schmidt-正交化)，了解怎样用正交投影把一组线性无关向量变成标准正交组。

@@ -2,7 +2,7 @@
 title: "振动与波"
 cssclasses:
   - columbina-note
-modified: 2026-12-06
+modified: 2026-12-08
 tags:
   - 物理/力学
 source: mechanics_notes.tex
@@ -309,7 +309,15 @@ $$
 
 ## 波的能量密度与能流
 
-**能量密度**是单位长度（弦波）或单位体积（空间波）所含的机械能，单位分别为 $\mathrm{J/m}$ 和 $\mathrm{J/m^3}$。**能流**是单位时间内通过指定位置或截面的能量。**波强**是垂直于传播方向的单位面积上通过的时间平均功率。
+**能量密度**描述能量在空间中的分布。空间波的体积能量密度 $u$ 是单位体积所含的机械能，单位为 $\mathrm{J/m^3}$。一维弦波使用能量线密度 $e$，即单位长度的机械能，单位为 $\mathrm{J/m}$。
+
+**能流与能流密度** 能流 $P$ 是单位时间内通过指定截面的净能量，单位为 $\mathrm W$。瞬时能流密度 $\mathbf J$ 是矢量，方向为该处能量传输的方向，大小等于单位时间内通过与该方向垂直的单位面积的能量，单位为 $\mathrm{W/m^2}$。若面积微元 $\mathrm dS$ 的单位法向量为 $\hat{\mathbf n}$，则把 $\mathbf J$ 投影到法线方向，再乘面积并求和，得通过截面 $S$ 的瞬时功率
+
+$$
+\boxed{P=\int_S \mathbf J\cdot\hat{\mathbf n}\,\mathrm dS}.
+$$
+
+点积大于零表示能量沿所选法向穿过截面。对单一行波，**波强** $\mathcal I$ 是沿传播方向的瞬时能流密度分量的时间平均值。
 
 对线密度为 $\mu$、预张力为 $\mathcal T$ 的细弦，记弦元的平衡长度为 $\mathrm dx$，变形后的长度为 $\mathrm ds$。小斜率下有
 
@@ -331,7 +339,15 @@ $$
 \boxed{P=-\mathcal T(\partial_x y)(\partial_t y).}
 $$
 
-对振幅为 $A$ 的简谐右行波，$\partial_t y=-c\partial_x y$、$\mathcal T=\mu c^2$，故 $e_k=e_p$，$P=c(e_k+e_p)$。代入 $y=A\cos(\omega t-kx)$，得 $e_k+e_p=\mu\omega^2A^2\sin^2(\omega t-kx)$。正弦平方在一周期内的平均值是 $1/2$，故 $\overline e=\mu\omega^2A^2/2$、$\overline P=c\,\overline e$。均匀、无耗散介质中的单一平面行波，记体积能量密度为 $u$，则波强满足 $\mathcal I=c\,\overline u$。
+对振幅为 $A$ 的简谐右行波，$\partial_t y=-c\partial_x y$、$\mathcal T=\mu c^2$，故 $e_k=e_p$，$P=c(e_k+e_p)$。代入 $y=A\cos(\omega t-kx)$，得 $e_k+e_p=\mu\omega^2A^2\sin^2(\omega t-kx)$。正弦平方在一周期内的平均值是 $1/2$，故 $\overline e=\mu\omega^2A^2/2$、$\overline P=c\,\overline e$。这里 $P$ 是整根弦通过该位置传输的功率，右端的 $ce$ 的单位也是 $\mathrm W$。
+
+**平面行波的能流密度** 对均匀、无耗散、无色散介质中的单一平面行波，能量随波沿单位方向 $\hat{\mathbf s}$ 以速率 $c$ 传输。取垂直于 $\hat{\mathbf s}$ 的面积微元 $\mathrm dS$。短时间 $\mathrm dt$ 内通过它的能量，等于其上游长度为 $c\,\mathrm dt$ 的薄层所含的能量，近似为 $u\,c\,\mathrm dt\,\mathrm dS$。除以时间和面积，取极限得瞬时能流密度。对周期波再取一周期的时间平均，得
+
+$$
+\boxed{\mathbf J=uc\,\hat{\mathbf s}},\qquad
+\boxed{\mathcal I=\overline{\mathbf J\cdot\hat{\mathbf s}}
+=c\,\overline u}.
+$$
 
 ## 波在空间中的传播
 

@@ -257,6 +257,24 @@ body {
   }
 }
 
+@media (width < 420px) {
+  .sidebar .search {
+    width: 36px;
+  }
+
+  .sidebar .search > .search-button {
+    height: 36px;
+    aspect-ratio: 1;
+    border-radius: 0.55rem;
+
+    > svg {
+      inset-inline-start: 50%;
+      width: 18px;
+      height: 18px;
+    }
+  }
+}
+
 .sidebar .search > .search-button:hover {
   background: #e4eff8;
   border-color: #b7d2e6;
@@ -521,7 +539,6 @@ body {
     font-size: clamp(0.75rem, 5.6vw, 1.35rem);
   }
 
-  .sidebar .search { width: 23vw; }
 }
 
 li.section-li > .section {

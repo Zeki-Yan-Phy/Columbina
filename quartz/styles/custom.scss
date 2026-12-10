@@ -403,6 +403,17 @@ body {
   outline-offset: 2px;
 }
 
+.toc ul.toc-content.overflow > li > a[aria-current="location"] {
+  color: var(--secondary);
+  background-color: #e4eff8;
+  border-radius: 0.45rem;
+  display: block;
+  padding-inline: 0.35rem;
+  opacity: 1;
+  font-weight: 700;
+  text-decoration: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .explorer .explorer-content a,
   .columbina-hero .search .search-prompt > input {

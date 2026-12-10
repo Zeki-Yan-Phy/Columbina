@@ -20,6 +20,7 @@ const studySequence = [
   "mathematics/linear-algebra/vector-spaces",
   "mathematics/linear-algebra/eigenvalues",
   "mathematics/linear-algebra/linear-geometry",
+  "mathematics/linear-algebra/quadratic-forms",
   "physics/index",
   "physics/mechanics/index",
   "physics/mechanics/kinematics",

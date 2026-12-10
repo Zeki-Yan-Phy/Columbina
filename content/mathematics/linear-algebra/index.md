@@ -14,6 +14,7 @@ modified: 2026-12-01
 1. [向量空间](./vector-spaces.md)
 1. [特征值与特征向量](./eigenvalues.md)
 1. [线性变换与矩阵分解的几何意义](./linear-geometry.md)
+1. [二次型](./quadratic-forms.md)
 
 ## 版本
 

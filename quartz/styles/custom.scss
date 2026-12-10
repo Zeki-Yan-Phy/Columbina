@@ -376,10 +376,14 @@ body {
 }
 
 /* Use the same navigation states when moving between home and notes. */
-.explorer .explorer-content a {
+.explorer .explorer-content a,
+.toc ul.toc-content.overflow > li > a {
   border-radius: 0.5rem;
-  padding: 0.3rem 0.45rem;
   transition: background-color 160ms ease, color 160ms ease;
+}
+
+.explorer .explorer-content a {
+  padding: 1.3px 0.45rem;
 }
 
 .explorer .explorer-content > ul > li > .folder-container {
@@ -387,10 +391,8 @@ body {
   padding-inline-start: 0.25rem;
 }
 
-.explorer .explorer-content a:hover,
 .explorer .explorer-content a:focus-visible {
   background: #edf4fb;
-  color: #274a63;
 }
 
 .explorer .explorer-content a:is(.active, [aria-current="page"]) {
@@ -403,19 +405,47 @@ body {
   outline-offset: 2px;
 }
 
+.toc ul.toc-content.overflow > li > a {
+  display: block;
+  padding-inline: 0.35rem;
+}
+
+@media (hover: hover) {
+  .explorer .explorer-content a:hover:not(.active, [aria-current="page"]),
+  .toc ul.toc-content.overflow > li > a:hover:not([aria-current="location"]) {
+    background-color: #edf4fb;
+  }
+}
+
 .toc ul.toc-content.overflow > li > a[aria-current="location"] {
   color: var(--secondary);
   background-color: #e4eff8;
   border-radius: 0.45rem;
-  display: block;
-  padding-inline: 0.35rem;
   opacity: 1;
   font-weight: 700;
   text-decoration: none;
 }
 
+.page #quartz-body main.center > .columbina-inline-toc {
+  grid-area: auto;
+  min-width: 0;
+  padding: 0.7rem 0.9rem;
+  margin-block: 0.75rem;
+  background: var(--light);
+  border: 1px solid #d9e7f2;
+  border-radius: 0.9rem;
+
+  > .toc-header { min-height: 2.75rem; }
+  > .toc-content:not(.collapsed) {
+    max-height: min(38dvh, 15rem);
+    overflow-y: auto;
+    padding-inline-end: 0.35rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .explorer .explorer-content a,
+  .toc ul.toc-content.overflow > li > a,
   .columbina-hero .search .search-prompt > input {
     transition: none;
   }
@@ -535,7 +565,7 @@ article.columbina-note {
     }
 
     .katex-display > .katex {
-      font-size: 1.1em;
+      font-size: 1em;
     }
 
     .table-container > table {

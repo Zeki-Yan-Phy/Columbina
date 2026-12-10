@@ -581,6 +581,7 @@ article.columbina-note {
   h3 { color: var(--secondary); margin-top: 1.6rem; }
   .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.35rem 0; }
   .katex-display > .katex { min-width: max-content; }
+  .katex .fbox { border-width: 0.7px !important; }
   .table-container { overflow-x: auto; }
   .callout { border-inline-start: 3px solid var(--secondary); }
   .callout[data-callout="warning"] { --color: var(--dark); --border: var(--secondary); --bg: var(--highlight); }

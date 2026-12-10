@@ -613,13 +613,6 @@ article.columbina-note {
       padding-inline-start: 1.25rem;
     }
 
-    .math-inline {
-      display: inline-block;
-      max-inline-size: 100%;
-      overflow-x: auto;
-      vertical-align: middle;
-    }
-
     .katex-display > .katex {
       font-size: 1em;
     }
@@ -630,6 +623,20 @@ article.columbina-note {
       :is(th, td) {
         padding-inline: 0.45rem;
       }
+    }
+  }
+}
+
+@media (width < 1200px) {
+  article.columbina-note .math-inline {
+    display: inline-block;
+    max-inline-size: 100%;
+    vertical-align: middle;
+
+    &.is-scrollable {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding-block: 0.2em;
     }
   }
 }

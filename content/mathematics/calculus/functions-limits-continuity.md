@@ -265,3 +265,176 @@ $$
 $$
 
 介值定理：闭区间连续函数可取到介于最大值与最小值之间的一切值。
+
+## 一致连续
+
+**定义** 设 $f:D\to\mathbb R$，其中 $D\subseteq\mathbb R$。若对任意 $\varepsilon>0$，都存在一个 $\delta>0$，使得对任意 $x,y\in D$，
+
+$$
+\boxed{|x-y|<\delta\quad\Longrightarrow\quad |f(x)-f(y)|<\varepsilon,}
+$$
+
+则称 $f$ 在 $D$ 上**一致连续**。其中 $\delta$ 可以依赖 $\varepsilon$，但不能依赖点 $x,y$：它要对整个 $D$ 中的点对共同有效。
+
+**与连续的区别** 在每一点连续时，可以对不同的点分别选择 $\delta$；一致连续要求同一个 $\delta$ 适用于整个集合。因此一致连续蕴含处处连续，反之一般不成立。
+
+**极限式** 定义
+
+$$
+\omega_f(\delta)=\sup_{\substack{x,y\in D\\|x-y|<\delta}}|f(x)-f(y)|.
+$$
+
+它表示整个 $D$ 中距离小于 $\delta$ 的点对所产生的函数值差的上界。若这些差值无界，约定 $\omega_f(\delta)=+\infty$。则
+
+$$
+\boxed{f\text{ 在 }D\text{ 上一致连续}\quad\Longleftrightarrow\quad
+\lim_{\delta\to0^+}\omega_f(\delta)=0.}
+$$
+
+**推导** 若一致连续，对任意 $\varepsilon>0$，用 $\varepsilon/2$ 作允许误差，可找到 $\delta_0>0$。当 $0<\delta\leq\delta_0$ 时，所有参与上确界的差值均小于 $\varepsilon/2$，故 $\omega_f(\delta)\leq\varepsilon/2<\varepsilon$。反过来，若 $\omega_f(\delta)\to0$，取足够小的 $\delta$ 使 $\omega_f(\delta)<\varepsilon$，则对所有 $|x-y|<\delta$ 的点对，$|f(x)-f(y)|\leq\omega_f(\delta)<\varepsilon$。
+
+**例：$f(x)=x^2$** 它在 $\mathbb R$ 上连续，但不一致连续。取 $x_n=n$、$y_n=n+1/n$，则
+
+$$
+|x_n-y_n|=\frac1n\to0,\qquad
+|f(y_n)-f(x_n)|=2+\frac1{n^2}\to2.
+$$
+
+因此点对的距离可以任意小，函数值之差却始终大于 $2$。若限制在 $[-M,M]$（$M>0$），则
+
+$$
+|x^2-y^2|=|x-y||x+y|\leq2M|x-y|.
+$$
+
+对任意 $\varepsilon>0$ 取 $\delta=\varepsilon/(2M)$，即可对整个区间保证函数值之差小于 $\varepsilon$。所以 $x^2$ 在每个有界区间上一致连续。
+
+**闭区间上的一致连续定理** 若 $f$ 在闭有界区间 $[a,b]$ 上连续，则 $f$ 在该区间上一致连续。这称为 **Heine–Cantor 定理**。
+
+**推导** 若结论不成立，则存在 $\varepsilon_0>0$，对每个正整数 $n$ 都能找到 $x_n,y_n\in[a,b]$，使
+
+$$
+|x_n-y_n|<\frac1n,\qquad |f(x_n)-f(y_n)|\geq\varepsilon_0.
+$$
+
+由有界数列的聚点定理，可取子列 $x_{n_k}\to c\in[a,b]$。又因
+
+$$
+|y_{n_k}-c|\leq|y_{n_k}-x_{n_k}|+|x_{n_k}-c|\longrightarrow0,
+$$
+
+故 $y_{n_k}\to c$。由 $f$ 在 $c$ 处连续，两列函数值都趋于 $f(c)$，因而函数值之差趋于零，与它始终不小于 $\varepsilon_0$ 矛盾。
+
+**常用充分条件** 若存在 $L\geq0$，使任意 $x,y\in D$ 满足 $|f(x)-f(y)|\leq L|x-y|$，则 $f$ 一致连续。这称为 **Lipschitz 条件**，它不是必要条件。若 $f$ 在区间上连续、在其内部可导且导数有界，可用拉格朗日中值定理得到该条件。
+
+## 函数列与逐点收敛
+
+**函数列的定义** 设 $D\subseteq\mathbb R$。对每个正整数 $n$，都有一个定义在 $D$ 上的函数 $f_n:D\to\mathbb R$。这些函数按下标排列，构成一个**函数列**：
+
+$$
+\boxed{\{f_n\}_{n=1}^{\infty}=f_1,f_2,\ldots,f_n,\ldots.}
+$$
+
+其中 $n$ 是函数序号，$x$ 是自变量。例如 $f_n(x)=x^n$（$x\in[0,1]$）确定函数列 $x,x^2,x^3,\ldots$。固定一个 $x\in D$ 后，函数值 $f_1(x),f_2(x),\ldots$ 构成一个普通数列。
+
+**逐点收敛的定义** 如果对每个固定的 $x\in D$，数列 $\{f_n(x)\}$ 都收敛，其极限记为 $f(x)$，则称 $\{f_n\}$ 在 $D$ 上**逐点收敛**于 $f$，$f$ 称为**逐点极限函数**：
+
+$$
+\boxed{\lim_{n\to\infty}f_n(x)=f(x)\qquad\text{对每个 }x\in D.}
+$$
+
+等价地，
+
+$$
+\boxed{\forall x\in D,\ \forall\varepsilon>0,\ \exists N=N(x,\varepsilon),\
+\ \forall n\geq N:\quad |f_n(x)-f(x)|<\varepsilon.}
+$$
+
+这里 $N$ 是项数门槛；对不同的固定点 $x$，允许选择不同的 $N$。
+
+## 函数列的一致收敛
+
+**定义** 若对任意 $\varepsilon>0$，都存在正整数 $N$，使当 $n\geq N$ 时，所有 $x\in D$ 同时满足 $|f_n(x)-f(x)|<\varepsilon$，则称 $\{f_n\}$ 在 $D$ 上**一致收敛**于 $f$，记作 $f_n\rightrightarrows f$。即
+
+$$
+\boxed{\forall\varepsilon>0,\ \exists N=N(\varepsilon),\
+\ \forall n\geq N,\ \forall x\in D:\quad |f_n(x)-f(x)|<\varepsilon.}
+$$
+
+与逐点收敛不同，这里的 $N$ 不能依赖 $x$，必须对整个 $D$ 同时有效。一致收敛蕴含逐点收敛，反之一般不成立。
+
+**极限式** 定义第 $n$ 项在整个 $D$ 上的误差上界 $E_n=\sup_{x\in D}|f_n(x)-f(x)|$；若误差无界，约定 $E_n=+\infty$。则
+
+$$
+\boxed{f_n\rightrightarrows f\text{ 在 }D\text{ 上}
+\quad\Longleftrightarrow\quad
+\lim_{n\to\infty}\sup_{x\in D}|f_n(x)-f(x)|=0.}
+$$
+
+**推导** 若一致收敛，对任意 $\varepsilon>0$，先以 $\varepsilon/2$ 为允许误差，取对所有 $x$ 有效的 $N$。则 $n\geq N$ 时 $E_n\leq\varepsilon/2<\varepsilon$，故 $E_n\to0$。反过来，若 $E_n\to0$，从某一项起 $E_n<\varepsilon$，对所有 $x\in D$ 都有 $|f_n(x)-f(x)|\leq E_n<\varepsilon$。
+
+**例：逐点收敛但不一致收敛** 在 $[0,1]$ 上令 $f_n(x)=x^n$。固定 $x$ 后，
+
+$$
+f_n(x)\longrightarrow f(x)=
+\begin{cases}0,&0\leq x<1,\\1,&x=1.\end{cases}
+$$
+
+对 $x<1$，误差为 $x^n$；对 $x=1$，误差为零。所以
+
+$$
+\sup_{x\in[0,1]}|f_n(x)-f(x)|=\sup_{0\leq x<1}x^n=1.
+$$
+
+上确界 $1$ 没有在 $x<1$ 的范围内取到，但 $x$ 越接近 $1$，误差就越接近 $1$。误差上界不趋于零，故不一致收敛。若将定义域缩小为 $[0,q]$（$0<q<1$），则
+
+$$
+\sup_{x\in[0,q]}|x^n|=q^n\longrightarrow0,
+$$
+
+所以函数列在 $[0,q]$ 上一致收敛于零。一致收敛性依赖所讨论的集合。
+
+## 一致收敛与连续、积分、求导
+
+**连续性** 若 $f_n$ 在 $D$ 上一致收敛于 $f$，且每个 $f_n$ 在 $x_0\in D$ 处连续，则 $f$ 在 $x_0$ 处连续。
+
+**推导** 插入 $f_n(x)$ 和 $f_n(x_0)$，由三角不等式，
+
+$$
+|f(x)-f(x_0)|\leq |f(x)-f_n(x)|
++|f_n(x)-f_n(x_0)|+|f_n(x_0)-f(x_0)|.
+$$
+
+给定 $\varepsilon>0$，先由一致收敛固定充分大的 $n$，使首尾两项都小于 $\varepsilon/3$；再由这个固定的 $f_n$ 在 $x_0$ 连续，令 $x$ 足够接近 $x_0$，使中间一项小于 $\varepsilon/3$。因此总差小于 $\varepsilon$。
+
+**定积分** 若每个 $f_n$ 在 $[a,b]$ 上黎曼可积，且 $f_n$ 一致收敛于 $f$，则 $f$ 也黎曼可积，且
+
+$$
+\boxed{\lim_{n\to\infty}\int_a^b f_n(x)\,dx=\int_a^b f(x)\,dx.}
+$$
+
+记 $E_n=\sup_{[a,b]}|f_n-f|\to0$，则
+
+$$
+\left|\int_a^b f_n-\int_a^b f\right|
+\leq\int_a^b|f_n-f|\leq(b-a)E_n\longrightarrow0.
+$$
+
+这解释了积分值为何收敛；定理中的可积性结论也需要一致收敛。对于反常积分，须另行检查条件。
+
+**求导** 一致收敛本身不能保证极限函数可导。令 $f_n(x)=\sqrt{x^2+1/n}$，则
+
+$$
+0\leq f_n(x)-|x|=\frac{1/n}{\sqrt{x^2+1/n}+|x|}\leq\frac1{\sqrt n}.
+$$
+
+所以 $f_n$ 在 $\mathbb R$ 上一致收敛于 $|x|$。每个 $f_n$ 均可导，但 $|x|$ 在 $0$ 处不可导。
+
+**逐项求导的一个充分条件** 若 $f_n$ 在 $[a,b]$ 上连续可导，导数列 $f_n'$ 在 $[a,b]$ 上一致收敛于 $g$，且存在 $x_0\in[a,b]$ 使 $\{f_n(x_0)\}$ 收敛，则 $f_n$ 一致收敛于某个 $f$，并在区间内部有
+
+$$
+\boxed{f'(x)=g(x)=\lim_{n\to\infty}f_n'(x).}
+$$
+
+端点处按相应的单侧导数理解。某一点函数值收敛的条件用于控制整体平移：例如 $f_n(x)=x+n$ 的导数恒为 $1$，但函数列本身不收敛。
+
+**两种“一致”的区别** 一致连续研究一个函数能否用同一个 $\delta$ 控制整个定义域中点对的函数值差；一致收敛研究一列函数能否用同一个 $N$ 控制整个定义域上的误差。

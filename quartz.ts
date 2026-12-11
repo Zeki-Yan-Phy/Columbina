@@ -18,6 +18,7 @@ const studySequence = [
   "mathematics/linear-algebra/elementary-matrices-and-rank",
   "mathematics/linear-algebra/determinants",
   "mathematics/linear-algebra/vector-spaces",
+  "mathematics/linear-algebra/mappings",
   "mathematics/linear-algebra/eigenvalues",
   "mathematics/linear-algebra/linear-geometry",
   "mathematics/linear-algebra/quadratic-forms",

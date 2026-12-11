@@ -12,6 +12,7 @@ modified: 2026-12-01
 1. [初等矩阵与矩阵的秩](./elementary-matrices-and-rank.md)
 1. [行列式](./determinants.md)
 1. [向量空间](./vector-spaces.md)
+1. [映射与线性映射](./mappings.md)
 1. [特征值与特征向量](./eigenvalues.md)
 1. [线性变换与矩阵分解的几何意义](./linear-geometry.md)
 1. [二次型](./quadratic-forms.md)

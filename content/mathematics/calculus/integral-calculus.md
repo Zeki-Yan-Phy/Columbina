@@ -40,7 +40,7 @@ $$
 
 **常用充分条件**：有界函数满足下列任一条即黎曼可积：
 
-1. **连续**：$f$ 在 $[a,b]$ 上一致连续，振幅大的小区间总长度可压小，故 $\sum\omega_i\Delta x_i<\varepsilon$。
+1. **连续**：$f$ 在 $[a,b]$ 上[一致连续](./functions-limits-continuity.md#一致连续)，振幅大的小区间总长度可压小，故 $\sum\omega_i\Delta x_i<\varepsilon$。
 1. **单调**：取等分分法，$\sum\omega_i\Delta x_i=\dfrac{b-a}{n}\bigl|f(b)-f(a)\bigr|\to0$。
 1. **只有有限个间断点**：含间断点的小区间单独取出，其余区间上连续；各部分的振幅和与含间断点部分的总长度都可压小。
 

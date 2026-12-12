@@ -1,5 +1,5 @@
 ---
-title: 常微分方程（2）
+title: 常微分方程Ⅱ
 cssclasses:
   - columbina-note
 modified: 2026-12-12

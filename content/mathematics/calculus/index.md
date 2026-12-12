@@ -12,7 +12,8 @@ modified: 2026-12-01
 1. [不定积分](./indefinite-integral.md)
 1. [定积分](./integral-calculus.md)
 1. [概念关系总览：连续、可导、可积、光滑、原函数](./concept-relations.md)
-1. [微分方程](./ordinary-differential-equations.md)
+1. [常微分方程（1）](./ordinary-differential-equations.md)
+1. [常微分方程（2）](./ordinary-differential-equations-2.md)
 
 ## 版本
 

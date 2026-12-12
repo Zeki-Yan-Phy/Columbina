@@ -12,6 +12,7 @@ const studySequence = [
   "mathematics/calculus/integral-calculus",
   "mathematics/calculus/concept-relations",
   "mathematics/calculus/ordinary-differential-equations",
+  "mathematics/calculus/ordinary-differential-equations-2",
   "mathematics/linear-algebra/index",
   "mathematics/linear-algebra/linear-systems",
   "mathematics/linear-algebra/matrix-operations",

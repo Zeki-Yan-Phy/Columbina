@@ -1,5 +1,5 @@
 ---
-title: 常微分方程
+title: 常微分方程（1）
 cssclasses:
   - columbina-note
 modified: 2026-12-01

@@ -341,46 +341,41 @@ $$
 
 **重特征值**　若特征多项式含有因子 $(r-\lambda)^m$，且除去这个因子后所得多项式在 $\lambda$ 处不为零，就称 $m$ 为该特征值的**代数重数**。当 $m>1$ 时，称 $\lambda$ 为重特征值。对应特征向量中最多能选出的线性无关向量个数，称为**几何重数**。
 
-若能为这个根选出 $m$ 个独立特征向量，就能照常构造 $m$ 条指数解。若只能选出较少的向量，就需要补充新的解。
+**矩阵不能对角化时，怎样补足独立解？**　求 $n$ 维系统 $\mathbf x'=A\mathbf x$ 的通解，需要 $n$ 条线性无关的解。用特征向量法求解时，每个特征向量 $\mathbf v$ 给出一条指数解 $e^{\lambda t}\mathbf v$。要靠这种形式凑齐一组基本解，就需要 $n$ 个线性无关的特征向量，恰好可以将它们排成可逆矩阵 $P$，使 $P^{-1}AP$ 成为对角矩阵。
 
-**广义特征向量**　若非零向量 $\mathbf v$ 满足 $(A-\lambda I)^k\mathbf v=\mathbf0$，其中 $k$ 为某个正整数，就称它为广义特征向量。取 $k=1$ 得到普通特征向量。最简单的补充方法是先取特征向量 $\mathbf v_1$，再寻找满足下式的 $\mathbf v_2$：
+在复数范围内，若每个特征值的几何重数都等于代数重数，即使有重根，矩阵也能对角化。若某个特征值的几何重数小于代数重数，就找不齐 $n$ 个独立特征向量，矩阵无法对角化。此时解空间仍有 $n$ 维，缺少的是特征向量法尚未构造出的那些解。
 
-$$
-(A-\lambda I)\mathbf v_1=\mathbf0,\qquad
-(A-\lambda I)\mathbf v_2=\mathbf v_1.
-$$
+**从缺少一条解的情形入手**　设二阶矩阵 $A$ 有二重实特征值 $\lambda$，但只有一个独立的特征方向。取对应的特征向量 $\mathbf v_1$，已得到第一条解 $\mathbf u_1=e^{\lambda t}\mathbf v_1$。同一方向上的其他特征向量只会给出它的常数倍。
 
-此时 $A\mathbf v_2=\lambda\mathbf v_2+\mathbf v_1$，直接使用 $e^{\lambda t}\mathbf v_2$ 时，求导结果比方程右边少了 $e^{\lambda t}\mathbf v_1$。在括号内加上 $t\mathbf v_1$ 就能补出这一项。由乘积求导法则，
+为了找第二条解，保留指数因子，允许乘在它后面的向量随时间变化。令 $\mathbf x=e^{\lambda t}\mathbf z(t)$，代入原方程并约去指数因子，得到
 
 $$
-\begin{aligned}
-\frac{\mathrm d}{\mathrm dt}
-\bigl[e^{\lambda t}(\mathbf v_2+t\mathbf v_1)\bigr]
-&=e^{\lambda t}\bigl[\lambda(\mathbf v_2+t\mathbf v_1)+\mathbf v_1\bigr]\\
-&=A e^{\lambda t}(\mathbf v_2+t\mathbf v_1).
-\end{aligned}
-$$
-
-**Jordan 链**　从普通特征向量 $\mathbf v_1$ 出发，若后续向量依次满足 $(A-\lambda I)\mathbf v_j=\mathbf v_{j-1}$，就称这组向量为一条 Jordan 链。若当前链的末向量是 $\mathbf v_j$，只需检验 $(A-\lambda I)\mathbf w=\mathbf v_j$ 是否有解。有解时可取 $\mathbf v_{j+1}=\mathbf w$。若无解，说明当前选取的链到此为止。
-
-**Jordan 块**　以一条 Jordan 链为基，矩阵在这条链张成的子空间上的表示称为 Jordan 块。它的主对角线全是 $\lambda$，紧邻主对角线上方的一排元素为 $1$，其余位置为 $0$。对长度为二的链，比较
-
-$$
-\lambda I=\begin{bmatrix}\lambda&0\\0&\lambda\end{bmatrix},
+\lambda\mathbf z+\mathbf z'=A\mathbf z,
 \qquad
-J_2(\lambda)=\begin{bmatrix}\lambda&1\\0&\lambda\end{bmatrix}.
+\mathbf z'=(A-\lambda I)\mathbf z.
 $$
 
-两者的特征值都只有 $\lambda$，代数重数都是 $2$。矩阵 $\lambda I$ 有两个线性无关的特征向量，两个分量分别为 $c_1e^{\lambda t},c_2e^{\lambda t}$。矩阵 $J_2(\lambda)$ 只有一个独立特征方向。取 $\mathbf v_1=(1,0)^{\mathsf T}$、$\mathbf v_2=(0,1)^{\mathsf T}$，将 $e^{\lambda t}\mathbf v_1$ 与 $e^{\lambda t}(\mathbf v_2+t\mathbf v_1)$ 分别乘以 $c_1,c_2$ 再相加，得到
+常向量只能给出原来的特征向量解。再试最简单的非常值形式 $\mathbf z(t)=\mathbf v_2+t\mathbf v_1$。左边求导得到 $\mathbf v_1$，右边含 $t$ 的项因 $(A-\lambda I)\mathbf v_1=\mathbf0$ 而消失。因此只需求解
 
 $$
-\boxed{x_1(t)=(c_1+c_2t)e^{\lambda t},\qquad
-x_2(t)=c_2e^{\lambda t}.}
+\boxed{(A-\lambda I)\mathbf v_2=\mathbf v_1.}
 $$
 
-这里的 $t$ 来自第一条方程中多出的 $x_2$ 项。两次出现同一个特征值，并不足以断定解中一定有 $te^{\lambda t}$。
+**广义特征向量与 Jordan 链**　对刚求得的 $\mathbf v_2$ 再作用一次 $A-\lambda I$，便有 $(A-\lambda I)^2\mathbf v_2=(A-\lambda I)\mathbf v_1=\mathbf0$。一般地，若非零向量 $\mathbf v$ 满足 $(A-\lambda I)^k\mathbf v=\mathbf0$，其中 $k$ 为某个正整数，就称它为 $\lambda$ 对应的广义特征向量。取 $k=1$ 时得到普通特征向量。
 
-**更长的向量链**　先看链中第三个向量。由 $(A-\lambda I)\mathbf v_3=\mathbf v_2$，我们需要在 $\mathbf v_3$ 后加上 $t\mathbf v_2$。但 $A$ 作用在 $t\mathbf v_2$ 上又会多出 $t\mathbf v_1$，所以还要补上一个求导后等于 $t\mathbf v_1$ 的项，即 $\tfrac12t^2\mathbf v_1$。于是第三条解为
+由构造可知，第二条解为 $\mathbf u_2=e^{\lambda t}(\mathbf v_2+t\mathbf v_1)$。若 $\mathbf v_2$ 是 $\mathbf v_1$ 的常数倍，则 $(A-\lambda I)\mathbf v_2$ 应为零，与它等于非零向量 $\mathbf v_1$ 矛盾。因此两条解在 $t=0$ 时的取值 $\mathbf v_1,\mathbf v_2$ 线性无关，正好组成一组基本解。通解为
+
+$$
+\boxed{\mathbf x(t)=c_1e^{\lambda t}\mathbf v_1+
+c_2e^{\lambda t}(\mathbf v_2+t\mathbf v_1).}
+$$
+
+高维系统可能还缺少更多独立解。为此，可以把求 $\mathbf v_2$ 的步骤继续下去，逐次寻找能被 $A-\lambda I$ 映到前一个向量的广义特征向量。
+
+
+从普通特征向量 $\mathbf v_1$ 出发，若后续向量依次满足 $(A-\lambda I)\mathbf v_j=\mathbf v_{j-1}$，就称这组向量为一条 **Jordan 链**。若当前链的末向量是 $\mathbf v_j$，只需检验 $(A-\lambda I)\mathbf w=\mathbf v_j$ 是否有解。有解时可取 $\mathbf v_{j+1}=\mathbf w$。若无解，说明当前选取的链到此为止。
+
+沿着这条链，怎样继续构造独立解？先看链中第三个向量。由 $(A-\lambda I)\mathbf v_3=\mathbf v_2$，我们需要在 $\mathbf v_3$ 后加上 $t\mathbf v_2$。但 $A$ 作用在 $t\mathbf v_2$ 上又会多出 $t\mathbf v_1$，所以还要补上一个求导后等于 $t\mathbf v_1$ 的项，即 $\tfrac12t^2\mathbf v_1$。于是第三条解为
 
 $$
 \mathbf u_3(t)=e^{\lambda t}
@@ -393,8 +388,92 @@ $$
 \mathbf u_j(t)=e^{\lambda t}\sum_{k=0}^{j-1}\frac{t^k}{k!}\mathbf v_{j-k}.
 $$
 
-逐项求导时，$t^k/k!$ 的导数为 $t^{k-1}/(k-1)!$（$k\ge1$），恰好对应链中向前移动一位。Jordan 标准形定理保证，在复数范围内，总能用若干条 Jordan 链组成一组基。若一条链不够，就选取多条链，使所有链向量合在一起线性无关并构成一组基。对非实特征值的链，仍按共轭配对取实部和虚部，最终得到 $n$ 条线性无关的实解。
+逐项求导时，$t^k/k!$ 的导数为 $t^{k-1}/(k-1)!$（$k\ge1$），恰好对应链中向前移动一位。下文介绍的 Jordan 标准型定理保证，在复数范围内，总能用若干条 Jordan 链组成一组基。若一条链不够，就选取多条链，使所有链向量合在一起线性无关并构成一组基。对非实特征值的链，仍按共轭配对取实部和虚部，最终得到 $n$ 条线性无关的实解。
 
+**重根次数与链长**　链长是指一条 Jordan 链中的向量个数。把矩阵化为下文介绍的 Jordan 标准型后，每个 Jordan 块对应一条链。设特征值 $\lambda$ 对应的各条链长为 $k_1,\ldots,k_g$。每个 $k_j$ 阶块给特征多项式贡献因子 $(r-\lambda)^{k_j}$，又各自提供一个独立的普通特征向量。因此
+
+$$
+\boxed{\text{代数重数}=k_1+\cdots+k_g,\qquad
+\text{几何重数}=g.}
+$$
+
+例如，三重根可以对应一条长度为 $3$ 的链，也可以对应长度为 $2$ 和 $1$ 的两条链，或三条长度为 $1$ 的链。只有几何重数为 $1$ 时，全部三个向量才在同一条链上。
+
+
+**Jordan 标准型**　在复数范围内，对任意 $n$ 阶矩阵 $A$，都可以找到一个可逆矩阵 $P$，使得
+
+$$
+\boxed{P^{-1}AP=J=
+\begin{bmatrix}
+J_{m_1}(\lambda_1)&&0\\
+&\ddots&\\
+0&&J_{m_s}(\lambda_s)
+\end{bmatrix}.}
+$$
+
+这里 $J$ 称为 $A$ 的 Jordan 标准型。它由 $s$ 个小方阵沿主对角线排列而成，各块以外的元素都是零。第 $k$ 块的阶数是 $m_k$，各块阶数之和为 $n$。不同块可以对应同一个特征值。
+
+从换基的角度来看，矩阵 $P$ 的各列构成一组新基。当 $A$ 可以对角化时，可以选取普通特征向量构成一组基。当线性无关的普通特征向量不足 $n$ 个时，就需要借助广义特征向量。此时可以选取若干条 Jordan 链，使它们的全部向量恰好构成一组基。把各条链依次排好，每条链内的向量按链的顺序排列，就得到矩阵 $P$ 的各列。
+
+**Jordan 块**　每个小方阵 $J_m(\lambda)$ 的主对角线都是 $\lambda$，紧邻主对角线上方的一排元素都是 $1$，其余元素为 $0$。例如
+
+$$
+J_1(\lambda)=[\lambda],\qquad
+J_3(\lambda)=
+\begin{bmatrix}
+\lambda&1&0\\
+0&\lambda&1\\
+0&0&\lambda
+\end{bmatrix}.
+$$
+
+当每个块都只有一阶时，$J$ 就是对角矩阵。
+
+**为什么一条链对应一个块**　为了说明 Jordan 链如何决定矩阵 $J$ 的结构，先考察换基后矩阵的每一列表示什么。由 $P^{-1}AP=J$ 可得 $AP=PJ$。左边是把 $A$ 分别作用到每个基向量上。右边是用 $J$ 的各列作为系数，对 $P$ 的列向量作线性组合。因此，**新矩阵的第 $j$ 列就是第 $j$ 个基向量经过 $A$ 作用后，在新基下的坐标**。
+
+取一条长度为 $m$ 的Jordan 链 $\mathbf v_1,\ldots,\mathbf v_m$，把它们按链的顺序放在 $P$ 的前 $m$ 列。由链的定义，
+
+$$
+\begin{aligned}
+(A-\lambda I)\mathbf v_1&=\mathbf0,\\
+(A-\lambda I)\mathbf v_j&=\mathbf v_{j-1},\qquad 2\le j\le m.
+\end{aligned}
+$$
+
+第一式给出 $A\mathbf v_1=\lambda\mathbf v_1$，所以第一列只有第一行的系数为 $\lambda$，其余系数都为零。第二式移项得到
+
+$$
+\boxed{A\mathbf v_j=1\cdot\mathbf v_{j-1}+\lambda\mathbf v_j.}
+$$
+
+按基向量的排列顺序读出系数，$\mathbf v_{j-1}$ 的系数 $1$ 填在第 $j$ 列的第 $j-1$ 行，$\mathbf v_j$ 的系数 $\lambda$ 填在第 $j$ 行。其余基向量都没有出现，对应位置填 $0$。由于第 $j-1$ 行恰好在第 $j$ 行上方，这些 $1$ 就排在主对角线的正上方。
+
+以长度为三的链为例，在这三个向量张成的空间中，依次写出三个像的坐标：
+
+$$
+\begin{aligned}
+A\mathbf v_1&=\lambda\mathbf v_1
+&&\longrightarrow \begin{bmatrix}\lambda\\0\\0\end{bmatrix},\\
+A\mathbf v_2&=\mathbf v_1+\lambda\mathbf v_2
+&&\longrightarrow \begin{bmatrix}1\\\lambda\\0\end{bmatrix},\\
+A\mathbf v_3&=\mathbf v_2+\lambda\mathbf v_3
+&&\longrightarrow \begin{bmatrix}0\\1\\\lambda\end{bmatrix}.
+\end{aligned}
+$$
+
+把这三列并排，就得到 $J_3(\lambda)$。每条链中的向量经过 $A$ 作用后，只用本链的向量就能表示，所以不同链之间的系数都是零。把各条链依次排成一组基，就得到由各个Jordan 块组成的 $J$。
+
+**换基与分块求解**　令 $\mathbf x=P\mathbf z$，则 $\mathbf x'=A\mathbf x$ 化为 $\mathbf z'=J\mathbf z$。不同块之间的系数为零，因此可以分块求解。例如对三阶块 $J_3(\lambda)$，方程组为
+
+$$
+\begin{cases}
+z_1'=\lambda z_1+z_2,\\
+z_2'=\lambda z_2+z_3,\\
+z_3'=\lambda z_3.
+\end{cases}
+$$
+
+从最后一式解出 $z_3$，再依次代回求 $z_2$ 和 $z_1$。主对角线上方的两个 $1$，正好对应前两条方程中多出的 $z_2$ 和 $z_3$。
 
 ## 矩阵指数
 

@@ -14,6 +14,7 @@ modified: 2026-12-01
 1. [概念关系总览：连续、可导、可积、光滑、原函数](./concept-relations.md)
 1. [常微分方程Ⅰ](./ordinary-differential-equations.md)
 1. [常微分方程Ⅱ](./ordinary-differential-equations-2.md)
+1. [空间解析几何与矢量代数](./space-geometry.md)
 
 ## 版本
 

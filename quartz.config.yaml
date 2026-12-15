@@ -7,7 +7,7 @@ configuration:
   analytics:
     provider: plausible
   locale: zh-CN
-  baseUrl: localhost:8080
+  baseUrl: columbina.yzq20080630.workers.dev
   ignorePatterns:
     - private
     - templates

@@ -9,7 +9,9 @@ source: calculus_notes.tex
 source_start_line: 254
 ---
 
-## 导数定义
+## 导数的定义与求导法则
+
+**导数定义**
 
 $$
 \boxed{f'(x_0)=\lim_{\Delta x\to0}\frac{f(x_0+\Delta x)-f(x_0)}{\Delta x}}
@@ -17,7 +19,7 @@ $$
 
 几何意义：曲线 $y=f(x)$ 在点 $(x_0,f(x_0))$ 处切线的斜率。$f$ 在 $x_0$ 可导 $\Rightarrow$ 连续，反之不然。
 
-## 求导法则
+**求导法则**
 
 设 $u=u(x)$、$v=v(x)$ 在 $x$ 处可导，则
 
@@ -57,7 +59,7 @@ $$
    \frac{d^2x}{dy^2}=\frac{d}{dy}\left(\frac{1}{f'(x)}\right)=-\frac{f''(x)}{\bigl[f'(x)\bigr]^{3}}.
    $$
 
-## 隐函数求导
+**隐函数求导**
 
 局部唯一性本身不保证隐函数可导。常用充分条件是 $F(x_0,y_0)=0$，$F$ 在该点附近具有连续偏导数且 $F_y(x_0,y_0)\ne0$；此时附近存在可导的隐函数，对恒等式 $F(x,y(x))=0$ 求导可得
 
@@ -67,7 +69,7 @@ $$
 
 其中偏导数在 $(x,y(x))$ 处计算。
 
-## 参数方程求导
+**参数方程求导**
 
 参数方程 $\begin{cases}x=\varphi(t)\\y=\psi(t)\end{cases}$，若两函数在所考察点可导且 $\varphi'(t)\ne0$，则
 
@@ -101,39 +103,372 @@ $$
 
 ## 高阶导数
 
-$f^{(n)}(x)=(f^{(n-1)}(x))'$。常用：$(e^x)^{(n)}=e^x$，$(\sin x)^{(n)}=\sin(x+\frac{n\pi}{2})$，莱布尼茨公式 $(uv)^{(n)}=\sum_{k=0}^n\binom{n}{k}u^{(k)}v^{(n-k)}$。
+**定义**　若函数 $y=f(x)$ 的导函数 $f'(x)$ 仍可导，则称 $f'(x)$ 的导数为 $f(x)$ 的二阶导数，记为
+
+$$
+y''=f''(x)=\frac{d^2y}{dx^2}.
+$$
+
+依次类推，若 $n-1$ 阶导数仍可导，则定义 $n$ 阶导数为
+
+$$
+\boxed{f^{(n)}(x)=\left(f^{(n-1)}(x)\right)'}
+$$
+
+约定 $f^{(0)}(x)=f(x)$。二阶及以上的导数统称为高阶导数。
+
+**常用高阶导数公式**　设 $n$ 为正整数。对幂函数和指数函数，有
+
+$$
+\begin{aligned}
+(x^\alpha)^{(n)}
+&=\alpha(\alpha-1)\cdots(\alpha-n+1)x^{\alpha-n},\\
+(e^{ax})^{(n)}&=a^ne^{ax},\\
+(a^x)^{(n)}&=a^x(\ln a)^n.
+\end{aligned}
+$$
+
+一般实指数幂取 $x>0$，指数函数 $a^x$ 取 $a>0$。特别地，$m$ 次多项式的 $m$ 阶导数为常数，超过 $m$ 阶的导数恒为零。
+
+对对数函数和三角函数，有
+
+$$
+\begin{aligned}
+(\ln x)^{(n)}&=(-1)^{n-1}\frac{(n-1)!}{x^n},\quad x>0,\\
+(\sin ax)^{(n)}&=a^n\sin\left(ax+\frac{n\pi}{2}\right),\\
+(\cos ax)^{(n)}&=a^n\cos\left(ax+\frac{n\pi}{2}\right).
+\end{aligned}
+$$
+
+**莱布尼茨公式**　若 $u,v$ 均具有 $n$ 阶导数，则
+
+$$
+\boxed{(uv)^{(n)}=\sum_{k=0}^{n}\binom nk u^{(k)}v^{(n-k)}}
+$$
+
+其展开形式与二项式定理类似。连续求导可得
+
+$$
+\begin{aligned}
+(uv)'&=u'v+uv',\\
+(uv)''&=u''v+2u'v'+uv'',\\
+(uv)'''&=u'''v+3u''v'+3u'v''+uv'''.
+\end{aligned}
+$$
+
+每次对乘积求导时，分别对两个因子中的一个求导，另一个保持不变。在 $n$ 次求导中，选出 $k$ 次对 $u$ 求导，其余 $n-k$ 次对 $v$ 求导，共有 $\binom nk$ 种选法。合并同类项便得到上式。
 
 ## 微分
 
-若 $\Delta y=f(x_0+\Delta x)-f(x_0)$ 可表示为 $\Delta y=A\Delta x+o(\Delta x)$，则称 $f$ 在 $x_0$ 可微，$dy=A\Delta x=f'(x_0)dx$。
+**微分的定义**　设函数 $y=f(x)$ 在 $x_0$ 的某邻域内有定义。自变量取得增量 $\Delta x$ 时，函数的增量为
+
+$$
+\Delta y=f(x_0+\Delta x)-f(x_0).
+$$
+
+若存在与 $\Delta x$ 无关的常数 $A$，使得
+
+$$
+\boxed{\Delta y=A\Delta x+o(\Delta x)}
+$$
+
+则称 $f$ 在 $x_0$ 处可微，并称其中的线性部分 $A\Delta x$ 为函数在该点的微分，记为 $dy$。
+
+其中 $o(\Delta x)$ 表示比 $\Delta x$ 高阶的无穷小，即当 $\Delta x\to0$ 时，余项与 $\Delta x$ 的比值趋于零。
+
+**可微与可导的关系**　对于一元函数，可微与可导等价。
+
+若 $f$ 在 $x_0$ 处可微，将增量表达式两边同除以 $\Delta x\ne0$，得
+
+$$
+\frac{\Delta y}{\Delta x}=A+\frac{o(\Delta x)}{\Delta x}.
+$$
+
+令 $\Delta x\to0$，得到 $f'(x_0)=A$。
+
+反之，若 $f'(x_0)$ 存在，则 $\frac{\Delta y}{\Delta x}-f'(x_0)\to0$。将这个差记为 $\varepsilon(\Delta x)$，便有
+
+$$
+\begin{aligned}
+\Delta y&=f'(x_0)\Delta x+\varepsilon(\Delta x)\Delta x\\
+&=f'(x_0)\Delta x+o(\Delta x).
+\end{aligned}
+$$
+
+因此 $f$ 在 $x_0$ 处可微。规定自变量的微分 $dx=\Delta x$，于是
+
+$$
+\boxed{dy=f'(x_0)\,dx}
+$$
+
+**几何意义**　当自变量从 $x_0$ 变化到 $x_0+\Delta x$ 时，$\Delta y$ 是曲线上纵坐标的增量，$dy$ 是曲线在 $x_0$ 处的切线上纵坐标的增量。
+
+<div style="text-align:center"><img src="./differential-calculus-images/differential.svg" alt="从切点出发，横坐标增加 Δx，曲线上升 Δy，切线上升 dy，两者的高度差是线性近似的误差。" width="480" style="display:block;max-width:100%;height:auto;margin-inline:auto"></div>
+
+当 $\Delta x$ 充分小时，可以用切线近似曲线，从而得到
+
+$$
+\boxed{f(x_0+\Delta x)\approx f(x_0)+f'(x_0)\Delta x}
+$$
+
+**微分运算法则**　设 $u,v$ 可微，$C$ 为常数，则
+
+$$
+\begin{aligned}
+d(C)&=0,\\
+d(u\pm v)&=du\pm dv,\\
+d(Cu)&=C\,du,\\
+d(uv)&=v\,du+u\,dv,\\
+d\left(\frac uv\right)&=\frac{v\,du-u\,dv}{v^2},\quad v\ne0.
+\end{aligned}
+$$
+
+**一阶微分形式不变性**　设 $y=f(u)$，$u=g(x)$，且 $f,g$ 在相应点可导。由复合函数求导法则，
+
+$$
+dy=f'(u)g'(x)\,dx.
+$$
+
+又因为 $du=g'(x)\,dx$，所以
+
+$$
+\boxed{dy=f'(u)\,du}
+$$
+
+无论 $u$ 是自变量还是中间变量，一阶微分的表达形式均保持不变。
 
 ## 微分中值定理
 
-（条件：闭区间 $[a,b]$ 上连续，开区间 $(a,b)$ 内可导）：
+微分中值定理建立了函数在一个区间上的整体变化与区间内部某点的瞬时变化率之间的联系。以下设 $a<b$。
 
-1. **罗尔定理**：额外要求 $f(a)=f(b)$，则 $\exists\xi\in(a,b)$ 使 $f'(\xi)=0$。
-1. **拉格朗日中值定理**：
+**罗尔定理**　若函数 $f(x)$ 满足
 
-   $$
-   \boxed{f(b)-f(a)=f'(\xi)(b-a),\quad \xi\in(a,b)}
-   $$
+1. 在闭区间 $[a,b]$ 上连续；
+2. 在开区间 $(a,b)$ 内可导；
+3. $f(a)=f(b)$；
 
-1. **柯西中值定理**：$g$ 同样在 $[a,b]$ 上连续、在 $(a,b)$ 内可导，且 $g'(x)\ne0$，则
+则至少存在一点 $\xi\in(a,b)$，使得
 
-   $$
-   \frac{f(b)-f(a)}{g(b)-g(a)}=\frac{f'(\xi)}{g'(\xi)},\quad \xi\in(a,b)
-   $$
+$$
+\boxed{f'(\xi)=0}
+$$
+
+<div style="text-align:center"><img src="./differential-calculus-images/mvt0.svg" alt="罗尔定理，点 P 处的切线水平" width="420" style="display:block;max-width:100%;height:auto;margin-inline:auto"></div>
+
+**几何意义**　当曲线两端点 $A,B$ 的高度相同时，曲线内部至少存在一点 $P$，其切线平行于 $x$ 轴。
+
+**证明**　由闭区间连续函数的最值定理，$f(x)$ 在 $[a,b]$ 上必能取得最大值和最小值。
+
+若最大值等于最小值，则函数为常数，区间内部任意一点的导数均为零。
+
+若最大值与最小值不同，由于两端点函数值相同，至少有一个最值在区间内部取得。设该点为 $\xi$。
+
+以取得最大值为例，当 $h$ 充分接近零时，$f(\xi+h)-f(\xi)\le0$。因此
+
+$$
+\begin{cases}
+\dfrac{f(\xi+h)-f(\xi)}h\le0,&h>0,\\[6pt]
+\dfrac{f(\xi+h)-f(\xi)}h\ge0,&h<0.
+\end{cases}
+$$
+
+由于 $f$ 在 $\xi$ 处可导，左右导数相等，只能有 $f'(\xi)=0$。取得最小值时同理。
+
+**拉格朗日中值定理**　若函数 $f(x)$ 在闭区间 $[a,b]$ 上连续，在开区间 $(a,b)$ 内可导，则至少存在一点 $\xi\in(a,b)$，使得
+
+$$
+\boxed{f'(\xi)=\frac{f(b)-f(a)}{b-a}}
+$$
+
+等价地，
+
+$$
+\boxed{f(b)-f(a)=f'(\xi)(b-a)}
+$$
+
+<div style="text-align:center"><img src="./differential-calculus-images/mvt1.svg" alt="拉格朗日中值定理，点 P 处的切线与割线 AB 平行" width="420" style="display:block;max-width:100%;height:auto;margin-inline:auto"></div>
+
+**几何意义**　曲线内部至少存在一点 $P$，其切线与连接两端点的割线 $AB$ 平行。即函数在某点的瞬时变化率等于整个区间上的平均变化率。
+
+**证明**　连接曲线两端点的直线方程为
+
+$$
+l(x)=f(a)+\frac{f(b)-f(a)}{b-a}(x-a).
+$$
+
+构造辅助函数
+
+$$
+F(x)=f(x)-l(x).
+$$
+
+它表示曲线与割线在相同横坐标处的纵坐标之差。因为 $F(a)=F(b)=0$，且 $F$ 在 $[a,b]$ 上连续、在 $(a,b)$ 内可导，由罗尔定理，存在 $\xi\in(a,b)$，使得
+
+$$
+F'(\xi)=f'(\xi)-\frac{f(b)-f(a)}{b-a}=0.
+$$
+
+整理即得结论。
+
+**常用推论**　在相应函数满足拉格朗日中值定理条件的前提下，有以下结论。
+
+1. 若区间内部 $f'(x)=0$，则 $f(x)$ 在该区间上为常数。
+2. 若 $f'(x)=g'(x)$，则 $f(x)-g(x)=C$，其中 $C$ 为常数。
+3. 若 $|f'(x)|\le M$，则区间内任意两点满足 $|f(x_1)-f(x_2)|\le M|x_1-x_2|$。
+
+**柯西中值定理**　设函数 $f(x),g(x)$ 满足以下条件。
+
+1. 在闭区间 $[a,b]$ 上连续；
+2. 在开区间 $(a,b)$ 内可导；
+3. 对任意 $x\in(a,b)$，均有 $g'(x)\ne0$。
+
+则至少存在一点 $\xi\in(a,b)$，使得
+
+$$
+\boxed{\frac{f(b)-f(a)}{g(b)-g(a)}=\frac{f'(\xi)}{g'(\xi)}}
+$$
+
+其中 $g(b)\ne g(a)$，否则由罗尔定理，区间内部必存在一点使 $g'(x)=0$，与条件矛盾。
+
+<div style="text-align:center"><img src="./differential-calculus-images/mvt2.svg" alt="柯西中值定理，参数曲线在 P 处的切线与割线 AB 平行" width="420" style="display:block;max-width:100%;height:auto;margin-inline:auto"></div>
+
+**几何意义**　考虑以 $t$ 为参数的平面曲线
+
+$$
+\begin{cases}
+x=g(t),\\
+y=f(t).
+\end{cases}
+$$
+
+曲线两端点 $A,B$ 之间的割线斜率为
+
+$$
+\frac{f(b)-f(a)}{g(b)-g(a)},
+$$
+
+而曲线在参数 $t=\xi$ 对应的点 $P$ 处的切线斜率为
+
+$$
+\frac{dy}{dx}=\frac{f'(\xi)}{g'(\xi)}.
+$$
+
+柯西中值定理说明，曲线上至少存在一点，其切线与端点割线平行。
+
+**证明**　令
+
+$$
+k=\frac{f(b)-f(a)}{g(b)-g(a)},
+$$
+
+构造辅助函数 $F(x)=f(x)-kg(x)$。由 $k$ 的定义可知
+
+$$
+F(b)-F(a)=f(b)-f(a)-k[g(b)-g(a)]=0.
+$$
+
+由罗尔定理，存在 $\xi\in(a,b)$，使得
+
+$$
+F'(\xi)=f'(\xi)-kg'(\xi)=0.
+$$
+
+代入 $k$ 的表达式即得结论。
+
+**三个定理之间的关系**　柯西中值定理中取 $g(x)=x$，便得到拉格朗日中值定理。在拉格朗日中值定理中进一步要求 $f(a)=f(b)$，便得到罗尔定理。
+
+$$
+\boxed{\text{柯西}\xrightarrow{g(x)=x}\text{拉格朗日}\xrightarrow{f(a)=f(b)}\text{罗尔}}
+$$
 
 ## 洛必达法则
 
-1. 条件：$\lim f(x)=\lim g(x)=0$（或均为 $\infty$）；在 $x_0$ 某去心邻域内 $f,g$ 可导且 $g'(x)\ne0$；$\lim\frac{f'(x)}{g'(x)}$ 存在（或为 $\infty$）。
-1. 结论：
+**未定式**　当分子与分母同时趋于零，或其绝对值均趋于无穷大时，仅凭分子和分母各自的极限无法确定商的极限。这两类未定式分别记为 $\frac00$ 和 $\frac{\infty}{\infty}$。商的极限取决于分子和分母趋于零或趋于无穷大的相对速度。
 
-   $$
-   \boxed{\lim\frac{f(x)}{g(x)}=\lim\frac{f'(x)}{g'(x)}}
-   $$
+**洛必达法则**　设函数 $f(x),g(x)$ 满足以下条件。
 
-   其他未定式（$0\cdot\infty$、$\infty-\infty$、$0^0$、$1^\infty$、$\infty^0$）先化为 $\frac{0}{0}$ 或 $\frac{\infty}{\infty}$ 再用。
+1. 当 $x\to x_0$ 时，分子与分母构成 $\frac00$ 型或 $\frac{\infty}{\infty}$ 型未定式。
+2. 在 $x_0$ 的某去心邻域内，$f,g$ 均可导，且 $g'(x)\ne0$。
+3. 导数之比 $\frac{f'(x)}{g'(x)}$ 的极限存在，或趋于正无穷或负无穷。
+
+则
+
+$$
+\boxed{\lim_{x\to x_0}\frac{f(x)}{g(x)}=\lim_{x\to x_0}\frac{f'(x)}{g'(x)}}
+$$
+
+该法则同样适用于单侧极限及无穷远处的极限，相应地将条件限制在对应的单侧邻域或无穷远区间内。
+
+**原理推导（零比零型）**　设
+
+$$
+\lim_{x\to x_0}f(x)=\lim_{x\to x_0}g(x)=0.
+$$
+
+补充或重新规定 $f(x_0)=g(x_0)=0$，则两个函数均在 $x_0$ 处连续，且不改变原极限。
+
+在以 $x_0$ 和 $x$ 为端点的区间上应用柯西中值定理，存在介于二者之间的 $\xi$，使得
+
+$$
+\frac{f(x)-f(x_0)}{g(x)-g(x_0)}=\frac{f'(\xi)}{g'(\xi)}.
+$$
+
+由于 $f(x_0)=g(x_0)=0$，得到
+
+$$
+\frac{f(x)}{g(x)}=\frac{f'(\xi)}{g'(\xi)}.
+$$
+
+当 $x\to x_0$ 时，夹在 $x$ 与 $x_0$ 之间的 $\xi$ 也趋于 $x_0$。因此，若导数之比的极限存在，则
+
+$$
+\boxed{\lim_{x\to x_0}\frac{f(x)}{g(x)}=\lim_{\xi\to x_0}\frac{f'(\xi)}{g'(\xi)}}
+$$
+
+这就说明了为什么可以通过分子、分母分别求导来计算原极限。
+
+**其他未定式的转化**
+
+| 未定式 | 常用处理方法 |
+| --- | --- |
+| $0\cdot\infty$ | 将其中一个因子取倒数后移至分母 |
+| $\infty-\infty$ | 通分、有理化、提取公因式 |
+| $0^0$ | 取对数 |
+| $1^\infty$ | 取对数或利用第二重要极限 |
+| $\infty^0$ | 取对数 |
+
+对于幂指函数，设 $y=u(x)^{v(x)}$，其中 $u(x)>0$。两边取自然对数，
+
+$$
+\ln y=v(x)\ln u(x).
+$$
+
+若 $\lim v(x)\ln u(x)=A$，由指数函数的连续性可得
+
+$$
+\boxed{\lim u(x)^{v(x)}=e^A}
+$$
+
+**使用注意事项**
+
+1. 每次使用洛必达法则前，均须重新检查未定式类型及适用条件。
+2. 分子与分母分别求导，不能直接对整个商求导。
+3. 导数之比的极限不存在时，原函数之比的极限仍可能存在。
+
+例如，
+
+$$
+\lim_{x\to+\infty}\frac{x+\sin x}{x}
+=\lim_{x\to+\infty}\left(1+\frac{\sin x}{x}\right)=1.
+$$
+
+但分子与分母分别求导后，
+
+$$
+\frac{1+\cos x}{1}=1+\cos x
+$$
+
+的极限不存在。因此，导数之比有极限是上述条件下原商有极限的充分条件，并非必要条件。
 
 ## 泰勒公式
 

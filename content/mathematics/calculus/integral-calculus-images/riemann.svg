@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 193" width="540" height="193">
+<title>等分区间，用左端点的函数值作矩形的高</title>
+<rect width="100%" height="100%" rx="12" fill="#edf5fb"/>
+<g font-family="Georgia,serif" font-size="19" font-style="italic" text-anchor="middle" fill="#284f71">
+<g transform="translate(24 0)">
+<rect x="0" y="111" width="36" height="32" fill="#b7daef" stroke="#518ab1" stroke-width="1"/>
+<rect x="36" y="105.9375" width="36" height="37.0625" fill="#b7daef" stroke="#518ab1" stroke-width="1"/>
+<rect x="72" y="90.75" width="36" height="52.25" fill="#b7daef" stroke="#518ab1" stroke-width="1"/>
+<rect x="108" y="65.4375" width="36" height="77.5625" fill="#b7daef" stroke="#518ab1" stroke-width="1"/>
+<path d="M0 111Q72 111 144 30" stroke="#a45424" stroke-width="3" fill="none"/><path d="M-8 143H151M0 143V21" stroke="#345677" stroke-width="1.6"/><text x="0" y="165">a</text><text x="144" y="165">b</text><text x="72" y="174" font-size="22">n = 4</text></g>
+<g transform="translate(202 0)">
+<rect x="0" y="111" width="18" height="32" fill="#b7daef" stroke="#518ab1" stroke-width="1"/>
+<rect x="18" y="109.734375" width="18" height="33.265625" fill="#b7daef" stroke="#518ab1" stroke-width="1"/>
+<rect x="36" y="105.9375" width="18" height="37.0625" fill="#b7daef" stroke="#518ab1" stroke-width="1"/>
+<rect x="54" y="99.609375" width="18" height="43.390625" fill="#b7daef" stroke="#518ab1" stroke-width="1"/>
+<rect x="72" y="90.75" width="18" height="52.25" fill="#b7daef" stroke="#518ab1" stroke-width="1"/>
+<rect x="90" y="79.359375" width="18" height="63.640625" fill="#b7daef" stroke="#518ab1" stroke-width="1"/>
+<rect x="108" y="65.4375" width="18" height="77.5625" fill="#b7daef" stroke="#518ab1" stroke-width="1"/>
+<rect x="126" y="48.984375" width="18" height="94.015625" fill="#b7daef" stroke="#518ab1" stroke-width="1"/>
+<path d="M0 111Q72 111 144 30" stroke="#a45424" stroke-width="3" fill="none"/><path d="M-8 143H151M0 143V21" stroke="#345677" stroke-width="1.6"/><text x="0" y="165">a</text><text x="144" y="165">b</text><text x="72" y="174" font-size="22">n = 8</text></g>
+<g transform="translate(380 0)">
+<rect x="0" y="111" width="9" height="32" fill="#b7daef" stroke="#518ab1" stroke-width="1"/>
+<rect x="9" y="110.68359375" width="9" height="32.31640625" fill="#b7daef" stroke="#518ab1" stroke-width="1"/>
+<rect x="18" y="109.734375" width="9" height="33.265625" fill="#b7daef" stroke="#518ab1" stroke-width="1"/>
+<rect x="27" y="108.15234375" width="9" height="34.84765625" fill="#b7daef" stroke="#518ab1" stroke-width="1"/>
+<rect x="36" y="105.9375" width="9" height="37.0625" fill="#b7daef" stroke="#518ab1" stroke-width="1"/>
+<rect x="45" y="103.08984375" width="9" height="39.91015625" fill="#b7daef" stroke="#518ab1" stroke-width="1"/>
+<rect x="54" y="99.609375" width="9" height="43.390625" fill="#b7daef" stroke="#518ab1" stroke-width="1"/>
+<rect x="63" y="95.49609375" width="9" height="47.50390625" fill="#b7daef" stroke="#518ab1" stroke-width="1"/>
+<rect x="72" y="90.75" width="9" height="52.25" fill="#b7daef" stroke="#518ab1" stroke-width="1"/>
+<rect x="81" y="85.37109375" width="9" height="57.62890625" fill="#b7daef" stroke="#518ab1" stroke-width="1"/>
+<rect x="90" y="79.359375" width="9" height="63.640625" fill="#b7daef" stroke="#518ab1" stroke-width="1"/>
+<rect x="99" y="72.71484375" width="9" height="70.28515625" fill="#b7daef" stroke="#518ab1" stroke-width="1"/>
+<rect x="108" y="65.4375" width="9" height="77.5625" fill="#b7daef" stroke="#518ab1" stroke-width="1"/>
+<rect x="117" y="57.52734375" width="9" height="85.47265625" fill="#b7daef" stroke="#518ab1" stroke-width="1"/>
+<rect x="126" y="48.984375" width="9" height="94.015625" fill="#b7daef" stroke="#518ab1" stroke-width="1"/>
+<rect x="135" y="39.80859375" width="9" height="103.19140625" fill="#b7daef" stroke="#518ab1" stroke-width="1"/>
+<path d="M0 111Q72 111 144 30" stroke="#a45424" stroke-width="3" fill="none"/><path d="M-8 143H151M0 143V21" stroke="#345677" stroke-width="1.6"/><text x="0" y="165">a</text><text x="144" y="165">b</text><text x="72" y="174" font-size="22">n = 16</text></g>
+
+</g></svg>

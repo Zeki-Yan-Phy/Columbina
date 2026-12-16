@@ -8,11 +8,72 @@ tags:
 source: calculus_notes.tex
 ---
 
-## 定积分定义
+## 定积分的定义与可积性
 
-设 $f$ 在 $[a,b]$ 上有界，$\lambda=\max_i\Delta x_i$；若任意分法和各小区间内任意取点的黎曼和，在 $\lambda\to0$ 时都趋于同一个数，记作 $\int_a^b f(x)\,dx$。几何上它是有向面积：$x$ 轴上方计正、下方计负。
+**定积分定义**
 
-## 达布可积性判据（上下和）
+设函数 $f(x)$ 在闭区间 $[a,b]$ 上有界，且 $a<b$。在区间内任意插入若干分点，将其划分为 $n$ 个小区间，
+
+$$
+a=x_0<x_1<\cdots<x_n=b.
+$$
+
+记第 $i$ 个小区间的长度为 $\Delta x_i=x_i-x_{i-1}$。在每个小区间 $[x_{i-1},x_i]$ 内任取一点 $\xi_i$，以 $f(\xi_i)$ 作为对应小矩形的有向高度，则所有小矩形的有向面积之和为
+
+$$
+\boxed{S_n=\sum_{i=1}^n f(\xi_i)\Delta x_i}
+$$
+
+称为黎曼和。记所有小区间长度的最大值为
+
+$$
+\lambda=\max_{1\le i\le n}\Delta x_i,
+$$
+
+称为分割的细度。
+
+当 $\lambda\to0$ 时，所有小区间的长度都趋于零。若无论如何划分区间、如何选取各小区间内的点，黎曼和都趋于同一个有限值，则称 $f(x)$ 在 $[a,b]$ 上黎曼可积，并称该极限为 $f(x)$ 在 $[a,b]$ 上的定积分。
+
+$$
+\boxed{\int_a^b f(x)\,dx=\lim_{\lambda\to0}\sum_{i=1}^n f(\xi_i)\Delta x_i}
+$$
+
+其中 $a,b$ 分别称为积分下限和积分上限。
+
+<div style="text-align:center"><img src="./integral-calculus-images/riemann.svg" alt="同一条曲线下分别用 4、8、16 个左端点矩形近似面积，分割越细，矩形顶边越贴近曲线。" width="540" style="display:block;max-width:100%;height:auto;margin-inline:auto"></div>
+
+图中将区间等分，在各小区间的左端点取值。只要求 $n\to\infty$ 并不能保证每个小区间都充分小。例如，只对区间的左半部分不断细分，右半部分的长度仍可保持不变。因此定义中要求的是 $\lambda\to0$。
+
+**几何意义**　定积分表示函数曲线与 $x$ 轴之间的有向面积。曲线位于 $x$ 轴上方的部分计正，下方的部分计负。若函数改变符号，则积分等于上方面积与下方面积之差。
+
+若要求曲线与 $x$ 轴之间的实际面积，则应计算
+
+$$
+\boxed{S=\int_a^b|f(x)|\,dx}
+$$
+
+**等分区间的情形**　若将区间 $[a,b]$ 等分为 $n$ 份，并取每个小区间的右端点，则
+
+$$
+\Delta x=\frac{b-a}{n},\qquad \xi_i=a+i\frac{b-a}{n}.
+$$
+
+对于可积函数，有
+
+$$
+\boxed{\int_a^b f(x)\,dx
+=\lim_{n\to\infty}\frac{b-a}{n}\sum_{i=1}^n f\left(a+i\frac{b-a}{n}\right)}
+$$
+
+特别地，在区间 $[0,1]$ 上，
+
+$$
+\boxed{\lim_{n\to\infty}\frac1n\sum_{i=1}^n f\left(\frac in\right)=\int_0^1 f(x)\,dx}
+$$
+
+这一形式常用于将和式极限转化为定积分。
+
+**达布可积性判据（上下和）**
 
 设 $f$ 在 $[a,b]$ 上有界，取分法 $T:\,a=x_0<x_1<\cdots<x_n=b$。在每个 $[x_{i-1},x_i]$ 上记
 
@@ -64,73 +125,267 @@ $$
 
 ## 定积分性质
 
-$\int_a^b f=-\int_b^a f$（上下限对调变号）；$\int_a^b(f+g)=\int_a^b f+\int_a^b g$（线性性）；$\int_a^b kf=k\int_a^b f$。
-**区间可加性**：对任意 $a,b,c$（不要求 $c$ 在 $[a,b]$ 内），
+**积分区间的方向**　规定
+
+$$
+\int_a^a f(x)\,dx=0,\qquad
+\boxed{\int_a^b f(x)\,dx=-\int_b^a f(x)\,dx}
+$$
+
+交换积分上下限相当于改变积分方向，因此积分值变号。
+
+**线性性质**　若 $f,g$ 在积分区间上可积，$\alpha,\beta$ 为常数，则
+
+$$
+\boxed{\begin{aligned}
+&\int_a^b[\alpha f(x)+\beta g(x)]\,dx\\
+&=\alpha\int_a^b f(x)\,dx+\beta\int_a^b g(x)\,dx
+\end{aligned}}
+$$
+
+该性质直接来源于有限求和及极限运算的线性性质。
+
+**区间可加性**　若 $f$ 在包含 $a,b,c$ 的区间上可积，则
 
 $$
 \boxed{\int_a^b f(x)\,dx=\int_a^c f(x)\,dx+\int_c^b f(x)\,dx}
 $$
 
-**三条推论**：
+其中 $c$ 不必位于 $a,b$ 之间。当 $a<c<b$ 时，该性质对应于将整个积分区域分成两个部分。其他位置关系可结合积分上下限交换的性质得到。
 
-1. **非负性**（$a<b$）：若 $f\ge0$ 于 $[a,b]$，则
+**比较性质**　以下设 $a<b$。
 
-   $$
-   \boxed{\int_a^b f(x)\,dx\ge0}
-   $$
-
-1. **单调性**（$a<b$）：若 $f\le g$ 于 $[a,b]$，则
+1. **非负性**　若 $f(x)\ge0$，则
 
    $$
-   \boxed{\int_a^b f(x)\,dx\le\int_a^b g(x)\,dx}
+   \int_a^b f(x)\,dx\ge0.
    $$
 
-1. **保号性**（$a<b$，需要连续性）：若 $f$ 在 $[a,b]$ 上连续、$f\ge0$，且存在 $x_0\in[a,b]$ 使 $f(x_0)>0$，则
+2. **单调性**　若 $f(x)\le g(x)$，则
 
    $$
-   \boxed{\int_a^b f(x)\,dx>0}
+   \int_a^b f(x)\,dx\le\int_a^b g(x)\,dx.
    $$
 
-   等价说法：$f$ 连续、$f\ge0$ 且 $\int_a^b f=0$，则 $f\equiv0$。
+   这是因为 $g(x)-f(x)\ge0$，由非负性及线性性质即可得到。
 
-积分中值定理（$f$ 在 $[a,b]$ 上连续）：
+3. **保号性**　若 $f(x)$ 连续且非负，并且至少存在一点 $x_0$ 使 $f(x_0)>0$，则
+
+   $$
+   \int_a^b f(x)\,dx>0.
+   $$
+
+   由连续性，$f(x)$ 在 $x_0$ 附近的一段区间内仍大于某个正常数，因此该部分的积分严格为正。相应地，若连续函数 $f(x)\ge0$，且 $\int_a^b f(x)\,dx=0$，则必有 $f(x)\equiv0$。
+
+**积分估值**　若 $m\le f(x)\le M$，由积分的单调性，
 
 $$
-\boxed{\int_a^b f(x)\,dx=f(\xi)(b-a),\quad \xi\in[a,b]}
+\int_a^b m\,dx\le\int_a^b f(x)\,dx\le\int_a^b M\,dx.
 $$
+
+因此
+
+$$
+\boxed{m(b-a)\le\int_a^b f(x)\,dx\le M(b-a)}
+$$
+
+又因为 $-|f(x)|\le f(x)\le|f(x)|$，可得
+
+$$
+\boxed{\left|\int_a^b f(x)\,dx\right|\le\int_a^b|f(x)|\,dx}
+$$
+
+**积分中值定理**　若 $f(x)$ 在 $[a,b]$ 上连续，则至少存在一点 $\xi\in[a,b]$，使得
+
+$$
+\boxed{\int_a^b f(x)\,dx=f(\xi)(b-a)}
+$$
+
+**证明**　由闭区间连续函数的最值定理，设 $f(x)$ 的最小值为 $m$，最大值为 $M$。将积分估值不等式各项同除以 $b-a>0$，得到
+
+$$
+m\le\frac1{b-a}\int_a^b f(x)\,dx\le M.
+$$
+
+根据介值定理，连续函数能够取到最大值与最小值之间的任意值，因此存在 $\xi\in[a,b]$，使得
+
+$$
+f(\xi)=\frac1{b-a}\int_a^b f(x)\,dx.
+$$
+
+**函数的平均值**　称
+
+$$
+\boxed{\overline f=\frac1{b-a}\int_a^b f(x)\,dx}
+$$
+
+为函数在区间 $[a,b]$ 上的平均值。积分中值定理说明，连续函数在区间内至少有一点的函数值恰好等于其平均值。
+
+<div style="text-align:center"><img src="./integral-calculus-images/average.svg" alt="以函数平均值为高的矩形与曲线下方的区域面积相等，曲线在 ξ 处与矩形顶边相交。" width="440" style="display:block;max-width:100%;height:auto;margin-inline:auto"></div>
+
+图中以 $b-a$ 为底、以 $f(\xi)$ 为高的矩形与曲线下方的区域面积相等。矩形在左侧多出的面积，恰好抵消右侧少掉的面积。
 
 ## 微积分基本定理
 
-若 $f$ 在 $[a,b]$ 上连续，则内点 $x$ 处有
+微分研究函数在某一点的变化率，定积分研究函数在某一区间内的累积量。微积分基本定理建立了变化率与累积量之间的联系。
+
+**变上限积分**　设 $f$ 在 $[a,b]$ 上黎曼可积，固定积分下限 $a$，将积分上限作为自变量，定义
 
 $$
-\boxed{\frac{d}{dx}\int_a^x f(t)\,dt=f(x)}
+\boxed{\Phi(x)=\int_a^x f(t)\,dt},\qquad x\in[a,b].
 $$
 
-$$
-\boxed{\int_a^b f(x)\,dx=F(b)-F(a),\quad F'(x)=f(x)}
-$$
+称 $\Phi(x)$ 为变上限积分或积分上限函数。其中 $t$ 是积分变量，$x$ 是决定积分区间的自变量。当 $x$ 变化时，累积的积分值也随之变化。
 
-（牛顿--莱布尼茨公式；也可放宽为 $f$ 黎曼可积且 $F$ 是 $f$ 的原函数，端点导数按单侧理解。）
+**变上限积分的连续性**　若 $f$ 在 $[a,b]$ 上黎曼可积，则 $\Phi(x)$ 在该区间上连续。
 
-**变上限积分**：设 $f$ 在 $[a,b]$ 上可积，称
+由于黎曼可积函数有界，存在常数 $M>0$，使得 $|f(t)|\le M$。当自变量取得增量 $h$，且 $x+h\in[a,b]$ 时，
 
 $$
-\Phi(x)=\int_a^x f(t)\,dt,\qquad x\in[a,b]
+\begin{aligned}
+\Phi(x+h)-\Phi(x)
+&=\int_a^{x+h}f(t)\,dt-\int_a^x f(t)\,dt\\
+&=\int_x^{x+h}f(t)\,dt.
+\end{aligned}
 $$
 
-为 $f$ 的**变上限积分**（积分上限函数）。两条性质：
+由积分估值，
 
-1. **存在且连续**：$f$ 在 $[a,b]$ 上黎曼可积 $\Longrightarrow$ $\Phi$ 在 $[a,b]$ 上存在且连续（在 $f$ 的间断点处只能保证连续，未必可导）。
-1. **可导性**：$f$ 在 $[a,b]$ 上连续 $\Longrightarrow$ $\Phi$ 处处可导且 $\Phi'(x)=f(x)$，即 $\Phi$ 是 $f$ 的一个原函数。
+$$
+|\Phi(x+h)-\Phi(x)|\le M|h|.
+$$
 
-## 定积分的换元法
+当 $h\to0$ 时，右端趋于零，故 $\Phi(x)$ 连续。因此，即使被积函数存在间断点，只要它黎曼可积，对应的变上限积分仍然连续，但在间断点处未必可导。
+
+**微积分基本定理第一部分**　若 $f$ 在 $[a,b]$ 上连续，则变上限积分在区间内部可导，且
+
+$$
+\boxed{\Phi'(x)=\frac{d}{dx}\int_a^x f(t)\,dt=f(x)}
+$$
+
+端点处的导数按相应单侧导数理解。
+
+**几何意义**
+
+<div style="text-align:center"><img src="./integral-calculus-images/integral-increment.svg" alt="蓝色区域表示从 a 到 x 的累积面积，橙色区域表示上限增加 h 时新增的面积。" width="440" style="display:block;max-width:100%;height:auto;margin-inline:auto"></div>
+
+图中蓝色区域表示 $\Phi(x)$，橙色区域表示积分上限由 $x$ 增加到 $x+h$ 时新增的面积 $\Delta\Phi$。当 $h>0$ 且充分小时，新增区域可以近似看作宽为 $h$、高为 $f(x)$ 的矩形，因此
+
+$$
+\Delta\Phi\approx f(x)h,\qquad \frac{\Delta\Phi}{h}\approx f(x).
+$$
+
+这说明累积面积对于积分上限的变化率，恰好等于该处的函数值。
+
+**证明**　由区间可加性，当 $h\ne0$ 时，
+
+$$
+\frac{\Phi(x+h)-\Phi(x)}h=\frac1h\int_x^{x+h}f(t)\,dt.
+$$
+
+根据积分中值定理，存在位于 $x$ 与 $x+h$ 所确定的闭区间内的 $\xi$，使得
+
+$$
+\int_x^{x+h}f(t)\,dt=f(\xi)h.
+$$
+
+当 $h<0$ 时，先交换积分上下限再应用中值定理，同样得到上式。因此
+
+$$
+\frac{\Phi(x+h)-\Phi(x)}h=f(\xi).
+$$
+
+当 $h\to0$ 时，$\xi\to x$。由 $f$ 的连续性，
+
+$$
+\Phi'(x)=\lim_{h\to0}f(\xi)=f(x).
+$$
+
+因此，连续函数的变上限积分就是它的一个原函数，从而证明了连续函数必有原函数。
+
+**变限积分求导**　若积分上下限均为 $x$ 的可导函数，且被积函数在包含上下限取值的区间上连续，则
+
+$$
+\boxed{\begin{aligned}
+\frac{d}{dx}\int_{u(x)}^{v(x)}f(t)\,dt
+={}&f[v(x)]v'(x)\\
+&-f[u(x)]u'(x)
+\end{aligned}}
+$$
+
+在该区间内取固定点 $c$，令 $\Phi(x)=\int_c^x f(t)\,dt$。利用区间可加性，
+
+$$
+\int_{u(x)}^{v(x)}f(t)\,dt=\Phi[v(x)]-\Phi[u(x)].
+$$
+
+两边求导，由链式法则及 $\Phi'=f$ 即得上述结论。
+
+**微积分基本定理第二部分（牛顿—莱布尼茨公式）**　设 $f$ 在 $[a,b]$ 上连续，$F$ 是 $f$ 的任意一个原函数，则
+
+$$
+\boxed{\int_a^b f(x)\,dx=F(b)-F(a)=\left.F(x)\right|_a^b}
+$$
+
+**证明**　构造变上限积分 $\Phi(x)=\int_a^x f(t)\,dt$。由微积分基本定理第一部分，
+
+$$
+\Phi'(x)=f(x)=F'(x).
+$$
+
+由于同一区间内任意两个原函数之间只相差一个常数，$\Phi(x)=F(x)+C$。令 $x=a$，得到
+
+$$
+0=\int_a^a f(t)\,dt=F(a)+C.
+$$
+
+因此 $C=-F(a)$，即 $\Phi(x)=F(x)-F(a)$。令 $x=b$，便得到
+
+$$
+\boxed{\int_a^b f(x)\,dx=F(b)-F(a)}
+$$
+
+该公式的条件还可以放宽至 $f$ 在 $[a,b]$ 上黎曼可积，且存在一个在闭区间上连续、在开区间内满足 $F'=f$ 的原函数 $F$。
+
+**不定积分与定积分的联系**
+
+| 比较项 | 不定积分 | 定积分 |
+| --- | --- | --- |
+| 含义 | 求全体原函数 | 求区间上的累积量 |
+| 结果 | 一族函数 | 上下限固定时为一个确定的数 |
+| 积分常数 | 需要保留 | 上下限相减时消去 |
+| 表达式 | $F(x)+C$ | $F(b)-F(a)$ |
+
+牛顿—莱布尼茨公式使定积分的计算可以通过求原函数完成，无须每次都从黎曼和的极限出发。
+
+## 定积分的计算方法
+
+**定积分的换元法**
 
 设 $\varphi$ 在包含 $\alpha,\beta$ 的区间上连续可导，$f$ 在 $\varphi$ 的值域上连续，且 $\varphi(\alpha)=a$、$\varphi(\beta)=b$，则
 
 $$
 \boxed{\int_a^b f(x)\,dx=\int_\alpha^\beta f[\varphi(t)]\,\varphi'(t)\,dt}
 $$
+
+**推导**　设 $F'(x)=f(x)$，由链式法则，
+
+$$
+\frac{d}{dt}F[\varphi(t)]=f[\varphi(t)]\varphi'(t).
+$$
+
+利用牛顿—莱布尼茨公式，
+
+$$
+\begin{aligned}
+&\int_\alpha^\beta f[\varphi(t)]\varphi'(t)\,dt\\
+&=F[\varphi(\beta)]-F[\varphi(\alpha)]\\
+&=F(b)-F(a)\\
+&=\int_a^b f(x)\,dx.
+\end{aligned}
+$$
+
+完成换元并相应改变上下限后，可直接使用新变量计算，无须再代回原变量。
 
 两条要点：
 
@@ -143,18 +398,34 @@ $$
 1. **奇偶性**：$f$ 为奇函数时 $\displaystyle\int_{-a}^{a}f(x)\,dx=0$；$f$ 为偶函数时 $\displaystyle\int_{-a}^{a}f(x)\,dx=2\int_0^{a}f(x)\,dx$。
 1. **周期性**：$f$ 以 $T$ 为周期时，$\displaystyle\int_a^{a+T}f(x)\,dx=\int_0^{T}f(x)\,dx$ 对任意 $a$ 成立。
 
-## 定积分的分部积分
+**定积分的分部积分**
 
-设 $u,v$ 在 $[a,b]$ 上连续可导，则
+设 $u,v$ 在 $[a,b]$ 上连续可导，由乘积求导公式 $(uv)'=u'v+uv'$，两边在 $[a,b]$ 上积分，得
 
 $$
-\boxed{\int_a^b u\,dv=[uv]_a^b-\int_a^b v\,du,\qquad \int_a^b u(x)v'(x)\,dx=\left[u(x)v(x)\right]_a^b-\int_a^b u'(x)v(x)\,dx}
+\left.uv\right|_a^b
+=\int_a^b u'v\,dx+\int_a^b uv'\,dx.
 $$
 
-选 $u$ 的次序与不定积分相同（对数、反三角、幂、三角、指数）。两类典型：
+整理得到
+
+$$
+\boxed{\int_a^b u\,dv=\left.uv\right|_a^b-\int_a^b v\,du}
+$$
+
+即
+
+$$
+\int_a^b u(x)v'(x)\,dx
+=\left[u(x)v(x)\right]_a^b-\int_a^b u'(x)v(x)\,dx.
+$$
+
+其中 $\left.uv\right|_a^b=u(b)v(b)-u(a)v(a)$ 称为边界项。在定积分的分部积分中，除了考虑剩余积分是否容易计算，还应注意边界项是否能够简化或消去。
+
+选 $u$ 的次序与不定积分相同（对数、反三角、幂、三角、指数）。常见的三种情形如下。
 
 1. 多项式 $\times$ 指数或三角：取多项式为 $u$，每分部一次降一次幂，直至常数。
-1. 对数或反三角 $\times$ 多项式：取对数、反三角为 $u$，取多项式为 $dv$。
+1. 对数或反三角 $\times$ 多项式：取对数、反三角为 $u$，取多项式与 $dx$ 的乘积为 $dv$。
 1. 若分部后重新出现原积分（如 $\int_0^{\pi/2}e^x\sin x\,dx$），把它移到左边合并解出，而不是继续分部。
 
 ## 特殊定积分的常用结果

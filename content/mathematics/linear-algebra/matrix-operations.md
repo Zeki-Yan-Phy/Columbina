@@ -11,13 +11,47 @@ source_start_line: 112
 
 ## 矩阵的定义
 
-由 $m\times n$ 个数 $a_{ij}$ 排成 $m$ 行 $n$ 列的数表
+**矩阵**　由 $m\times n$ 个数 $a_{ij}$ 排成的 $m$ 行 $n$ 列的矩形数表称为 $m\times n$ 矩阵，记为
 
 $$
-A=(a_{ij})_{m\times n}=\begin{bmatrix}a_{11}&\cdots&a_{1n}\\\vdots&&\vdots\\a_{m1}&\cdots&a_{mn}\end{bmatrix}
+\boxed{A=(a_{ij})_{m\times n}
+=\begin{bmatrix}
+a_{11}&a_{12}&\cdots&a_{1n}\\
+a_{21}&a_{22}&\cdots&a_{2n}\\
+\vdots&\vdots&\ddots&\vdots\\
+a_{m1}&a_{m2}&\cdots&a_{mn}
+\end{bmatrix}}
 $$
 
-行数等于列数时称为**方阵**。
+其中 $a_{ij}$ 称为矩阵的元素，下标 $i$ 表示所在行，下标 $j$ 表示所在列。矩阵的尺寸由行数和列数共同决定，通常记为 $m\times n$。
+
+若所有元素均为实数，则称为实矩阵，记作 $A\in\mathbb R^{m\times n}$。若允许元素取复数，则称为复矩阵，记作 $A\in\mathbb C^{m\times n}$。
+
+**行矩阵与列矩阵**　只有一行的矩阵称为行矩阵，也称行向量。只有一列的矩阵称为列矩阵，也称列向量。二者分别写作
+
+$$
+A=\begin{bmatrix}a_1&a_2&\cdots&a_n\end{bmatrix},
+\qquad B=\begin{bmatrix}b_1\\b_2\\\vdots\\b_m\end{bmatrix}.
+$$
+
+**方阵**　行数与列数相等的矩阵称为方阵。具有 $n$ 行 $n$ 列的方阵称为 $n$ 阶方阵。
+
+从左上角到右下角的元素 $a_{11},a_{22},\ldots,a_{nn}$ 构成主对角线。从右上角到左下角的元素 $a_{1n},a_{2,n-1},\ldots,a_{n1}$ 构成副对角线。
+
+**矩阵相等**　两个矩阵相等的充要条件是它们的尺寸相同，且所有对应位置的元素分别相等。对同为 $m\times n$ 的矩阵 $A,B$，有
+
+$$
+\boxed{A=B\iff a_{ij}=b_{ij},\quad\forall i,j}
+$$
+
+**矩阵与行列式的区别**
+
+| 比较项 | 矩阵 | 行列式 |
+| --- | --- | --- |
+| 表示形式 | $A=[a_{ij}]$ | $\det A$ 或 $\lvert A\rvert$ |
+| 含义 | 按行列排列的数表 | 由方阵确定的一个数 |
+| 形状要求 | 可以是任意矩形 | 必须对应方阵 |
+| 数乘 | 每个元素均乘以常数 $k$ | $n$ 阶方阵满足 $\det(kA)=k^n\det A$ |
 
 ## 矩阵的运算
 
@@ -168,31 +202,117 @@ $$
 
 ## 分块矩阵
 
-1. 分块乘法：$A=\begin{bmatrix}A_{11}&A_{12}\\A_{21}&A_{22}\end{bmatrix}$，$B=\begin{bmatrix}B_{11}&B_{12}\\B_{21}&B_{22}\end{bmatrix}$，当分块行列匹配时
+**分块矩阵的定义**　用若干条横线和竖线将一个矩阵划分成较小的矩阵，每个小矩阵称为一个子块。把各子块作为整体来表示原矩阵，就得到分块矩阵。
+
+例如
+
+$$
+A=\left[\begin{array}{cc|cc}
+a_{11}&a_{12}&a_{13}&a_{14}\\
+a_{21}&a_{22}&a_{23}&a_{24}\\ \hline
+a_{31}&a_{32}&a_{33}&a_{34}
+\end{array}\right]
+=\begin{bmatrix}A_{11}&A_{12}\\A_{21}&A_{22}\end{bmatrix}.
+$$
+
+其中 $A_{11},A_{12}$ 为 $2\times2$ 矩阵，$A_{21},A_{22}$ 为 $1\times2$ 矩阵。分块不改变原矩阵的元素及其排列顺序，其作用是利用矩阵内部的结构简化运算。
+
+**分块矩阵的加法与数乘**　若同型矩阵 $A,B$ 采用相同的分块方式，则可对相应子块分别进行运算。
+
+$$
+A+B=\begin{bmatrix}
+A_{11}+B_{11}&A_{12}+B_{12}\\
+A_{21}+B_{21}&A_{22}+B_{22}
+\end{bmatrix},
+\qquad
+kA=\begin{bmatrix}
+kA_{11}&kA_{12}\\kA_{21}&kA_{22}
+\end{bmatrix}.
+$$
+
+**分块矩阵的乘法**　设
+
+$$
+A=\begin{bmatrix}A_{11}&A_{12}\\A_{21}&A_{22}\end{bmatrix},
+\qquad B=\begin{bmatrix}B_{11}&B_{12}\\B_{21}&B_{22}\end{bmatrix}.
+$$
+
+若 $A$ 的各列块的列数分别等于 $B$ 对应行块的行数，则
+
+$$
+\boxed{AB=\begin{bmatrix}
+A_{11}B_{11}+A_{12}B_{21}&A_{11}B_{12}+A_{12}B_{22}\\
+A_{21}B_{11}+A_{22}B_{21}&A_{21}B_{12}+A_{22}B_{22}
+\end{bmatrix}}
+$$
+
+分块乘法与普通矩阵乘法具有相同的行乘列形式。由于每个子块本身都是矩阵，计算时必须保持乘法次序。
+
+**分块矩阵的转置**　转置时需要同时交换子块的位置，并对每个子块进行转置。
+
+$$
+\boxed{\begin{bmatrix}A&B\\C&D\end{bmatrix}^{T}
+=\begin{bmatrix}A^T&C^T\\B^T&D^T\end{bmatrix}}
+$$
+
+**分块矩阵的求逆**　设 $A,B$ 均为可逆方阵，其他子块的尺寸与之相容。$O$ 表示相应大小的零矩阵。
+
+1. 分块对角矩阵
 
    $$
-   AB=\begin{bmatrix}A_{11}B_{11}+A_{12}B_{21}&A_{11}B_{12}+A_{12}B_{22}\\A_{21}B_{11}+A_{22}B_{21}&A_{21}B_{12}+A_{22}B_{22}\end{bmatrix}
+   \boxed{\begin{bmatrix}A&O\\O&B\end{bmatrix}^{-1}
+   =\begin{bmatrix}A^{-1}&O\\O&B^{-1}\end{bmatrix}}
    $$
 
-1. 分块对角矩阵求逆（$A,B$ 均为可逆方阵）：
+2. 分块上三角矩阵
 
    $$
-   \boxed{\begin{bmatrix}A&O\\O&B\end{bmatrix}^{-1}=\begin{bmatrix}A^{-1}&O\\O&B^{-1}\end{bmatrix}}
+   \boxed{\begin{bmatrix}A&C\\O&B\end{bmatrix}^{-1}
+   =\begin{bmatrix}A^{-1}&-A^{-1}CB^{-1}\\O&B^{-1}\end{bmatrix}}
    $$
 
-1. 分块上三角求逆（$A,B$ 均为可逆方阵，$C$ 的尺寸与分块相容）：
+   **推导**　将待求逆矩阵记为 $X$，由逆矩阵的定义，
 
    $$
-   \boxed{\begin{bmatrix}A&C\\O&B\end{bmatrix}^{-1}=\begin{bmatrix}A^{-1}&-A^{-1}CB^{-1}\\O&B^{-1}\end{bmatrix}}
+   \begin{bmatrix}A&C\\O&B\end{bmatrix}
+   \begin{bmatrix}X_{11}&X_{12}\\X_{21}&X_{22}\end{bmatrix}
+   =\begin{bmatrix}I&O\\O&I\end{bmatrix}.
    $$
 
-1. 分块副对角（反对角）矩阵求逆（$A,B$ 均为可逆方阵）：
+   比较对应子块，得到
 
    $$
-   \boxed{\begin{bmatrix}O&A\\B&O\end{bmatrix}^{-1}=\begin{bmatrix}O&B^{-1}\\A^{-1}&O\end{bmatrix}}
+   \begin{cases}
+   AX_{11}+CX_{21}=I,\\
+   AX_{12}+CX_{22}=O,\\
+   BX_{21}=O,\\
+   BX_{22}=I.
+   \end{cases}
    $$
 
-   （即两个对角块位置互换，分别取逆。）
+   由于 $B$ 可逆，后两式给出 $X_{21}=O$、$X_{22}=B^{-1}$。代入前两式，得到 $AX_{11}=I$ 和 $AX_{12}=-CB^{-1}$。分别左乘 $A^{-1}$，得
+
+   $$
+   X_{11}=A^{-1},\qquad X_{12}=-A^{-1}CB^{-1}.
+   $$
+
+   将四个子块代回即可得到上述公式。
+
+3. 分块下三角矩阵
+
+   $$
+   \boxed{\begin{bmatrix}A&O\\C&B\end{bmatrix}^{-1}
+   =\begin{bmatrix}A^{-1}&O\\-B^{-1}CA^{-1}&B^{-1}\end{bmatrix}}
+   $$
+
+4. 分块副对角矩阵
+
+   $$
+   \boxed{\begin{bmatrix}O&A\\B&O\end{bmatrix}^{-1}
+   =\begin{bmatrix}O&B^{-1}\\A^{-1}&O\end{bmatrix}}
+   $$
+
+   即两个副对角块交换位置后分别取逆。
 
 ## 方阵的幂与多项式
 

@@ -9,7 +9,9 @@ source: mechanics_notes.tex
 source_start_line: 134
 ---
 
-## 功与功率
+## 功、功率与动能定理
+
+**功与功率**
 
 力沿位移元做的元功
 
@@ -23,7 +25,7 @@ $$
 P=\frac{\delta W}{dt}=\mathbf{F}\cdot\mathbf{v}
 $$
 
-## 动能定理
+**动能定理**
 
 对质量不变的质点，合力做的功等于动能的变化。由 $\mathbf F=m\,d\mathbf v/dt$ 和 $d\mathbf r=\mathbf v\,dt$ 得
 

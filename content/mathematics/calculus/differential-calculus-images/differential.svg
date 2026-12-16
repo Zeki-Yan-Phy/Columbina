@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 320" width="440" height="320">
+  <title>函数增量与微分</title>
+  <defs>
+    <marker id="end" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0 6 3 0 6Z" fill="#45617b"/></marker>
+  </defs>
+  <g stroke="#45617b" stroke-width="1.6" fill="none" marker-end="url(#end)">
+    <path d="M16 272H422"/><path d="M38 287V16"/>
+    <g marker-start="url(#end)">
+      <path d="M105 245H303"/><path d="M288 215V167"/><path d="M365 215V67"/>
+    </g>
+  </g>
+  <g stroke="#819bb2" stroke-dasharray="5 4" fill="none">
+    <path d="M104 272V216H373M304 272V66H373M288 166H304"/>
+  </g>
+  <path d="M44 222 Q179 228.75 314 53.25" fill="none" stroke="#246398" stroke-width="3"/>
+  <path d="M44 231 404 141" fill="none" stroke="#ad5c30" stroke-width="2.6"/>
+  <g fill="#246398"><circle cx="104" cy="216" r="4"/><circle cx="304" cy="66" r="4"/></g>
+  <circle cx="304" cy="166" r="4" fill="#ad5c30"/>
+  <g font-family="Georgia,serif" font-style="italic" font-size="21" fill="#304e69" text-anchor="middle">
+    <text x="418" y="296">x</text><text x="19" y="28">y</text>
+    <text x="104" y="298">x₀</text><text x="304" y="298">x₀ + Δx</text>
+    <text x="204" y="237">Δx</text><text x="267" y="199" fill="#ad5c30">dy</text>
+    <text x="393" y="104" fill="#246398">Δy</text>
+    <text x="249" y="62" fill="#246398">y = f(x)</text>
+    <text x="330" y="141" font-style="normal" font-size="17" fill="#ad5c30">切线</text>
+  </g>
+</svg>

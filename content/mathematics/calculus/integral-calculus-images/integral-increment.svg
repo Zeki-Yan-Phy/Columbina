@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="255" viewBox="0 0 440 255">
+<title>变上限积分的增量</title>
+<rect width="440" height="255" fill="#edf5fb" rx="14"/>
+<path d="M78 208V155Q159 146 240 110V208Z" fill="#b7daef"/>
+<path d="M240 208V110Q276 94 312 72.667V208Z" fill="#f6cd96"/>
+<path d="M78 208V155M240 208V110M312 208V72.667" fill="none" stroke="#647e90" stroke-width="1.4"/>
+<path d="M51 157.25Q213 148.25 375 31.25" fill="none" stroke="#21659a" stroke-width="2.8"/>
+<path d="M16 208H417l-7 -4m7 4-7 4M36 226V16l-4 7m4-7 4 7" fill="none" stroke="#304d68" stroke-width="1.7"/>
+<path d="M240 110H312" stroke="#995222" stroke-dasharray="5 4"/>
+<g font-family="Georgia,serif" font-size="19" text-anchor="middle" font-style="italic" fill="#284f71">
+<text x="78" y="232">a</text><text x="240" y="232">x</text><text x="312" y="232">x + h</text><text x="412" y="232">t</text><text x="20" y="25">y</text>
+<text x="298" y="43">y = f(t)</text><text x="155" y="181">Φ(x)</text><text x="276" y="164" fill="#854519">ΔΦ</text>
+</g></svg>

@@ -658,3 +658,32 @@ article.columbina-note {
     }
   }
 }
+
+.toc ul[data-ready] > li {
+  position: relative;
+  padding-left: 1.35rem !important;
+}
+.toc ul[data-ready] > li.sub {
+  padding-left: 2.25rem !important;
+}
+.toc .sub[hidden] {
+  display: none !important;
+}
+.toc .branch {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1.35rem;
+  height: 100%;
+  border: none;
+  background: none;
+  color: var(--secondary);
+  cursor: pointer;
+  padding: 0;
+}
+.branch[aria-expanded="true"] svg {
+  transform: rotate(90deg);
+}
+article [data-topic] {
+  scroll-margin-top: 16px;
+}

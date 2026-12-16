@@ -11,7 +11,9 @@ source_start_line: 865
 
 本节默认允许在复数域中求全部特征值（包括实矩阵的复特征值）；讨论实数域上的对角化时，会明确要求实特征值和实基。实矩阵不一定有实特征值。
 
-## 特征值与特征向量的定义
+## 特征值、特征向量与特征方程
+
+**特征值与特征向量的定义**
 
 对 $n$ 阶方阵 $A$，若存在数 $\lambda$ 与非零向量 $\boldsymbol{\xi}$ 使
 
@@ -21,7 +23,7 @@ $$
 
 则称 $\lambda$ 为 $A$ 的**特征值**，$\boldsymbol{\xi}$ 为 $A$ 的属于（对应）$\lambda$ 的**特征向量**。等价写法 $(\lambda I-A)\boldsymbol{\xi}=\mathbf{0}$。在实数情形中，$\lambda>0$ 时方向不变，$\lambda<0$ 时反向，$\lambda=0$ 时变为零向量。非零要求是定义的一部分：$\boldsymbol{\xi}=\mathbf{0}$ 对任何 $\lambda$ 都成立，不能用来确定特征值。
 
-## 特征多项式与特征方程
+**特征多项式与特征方程**
 
 $\lambda$ 是特征值 $\iff$ $(\lambda I-A)\mathbf{x}=\mathbf{0}$ 有非零解 $\iff$
 
@@ -31,7 +33,9 @@ $$
 
 $f(\lambda)$ 是 $\lambda$ 的 $n$ 次多项式，首项 $\lambda^n$，$\lambda^{n-1}$ 的系数为 $-\operatorname{tr}A$，$\lambda$ 的系数为 $(-1)^{n-1}\operatorname{tr}A^*$，常数项为 $(-1)^n|A|$。在复数范围内恰有 $n$ 个根（计重数），它们就是全部特征值；求特征值即解此方程。三角（含对角）矩阵的特征值就是主对角元。
 
-## 特征值的性质
+## 特征值与特征向量的性质
+
+**特征值的性质**
 
 设 $\lambda_1,\dots,\lambda_n$ 为全部特征值（计重数），则
 
@@ -65,7 +69,7 @@ $$
 f(\lambda_1),\dots,f(\lambda_n)\quad\text{（计重数）}.
 $$
 
-## 特征向量的求法与性质
+**特征向量的求法与性质**
 
 求属于 $\lambda_0$ 的特征向量即解齐次方程组
 
@@ -91,7 +95,9 @@ $$
 
 在所讨论的数域中，先要求特征多项式能完全分解为一次因子；在此条件下，存在某个特征值的几何重数不足代数重数，才是不能对角化的原因。实数域中还可能因存在非实特征值而无法实对角化。
 
-## 特殊矩阵的特征值
+## 特殊矩阵与秩亏矩阵的特征值
+
+**特殊矩阵的特征值**
 
 1. **幂等** $A^2=A$：特征值只能是 $0$ 或 $1$。设 $A\boldsymbol{\xi}=\lambda\boldsymbol{\xi}$（$\boldsymbol{\xi}\ne\mathbf{0}$），两边左乘 $A$ 得 $\lambda^2\boldsymbol{\xi}=A^2\boldsymbol{\xi}=A\boldsymbol{\xi}=\lambda\boldsymbol{\xi}$，即 $(\lambda^2-\lambda)\boldsymbol{\xi}=\mathbf{0}$，由 $\boldsymbol{\xi}\ne\mathbf{0}$ 得 $\lambda^2=\lambda$。$A=I$ 时全为 $1$、$A=O$ 时全为 $0$，故两个值都能取到。
 
@@ -129,7 +135,7 @@ $$
 
 **瑞利商与特征值的关系** 若 $Ax=\lambda x$，则 $x^HAx=\lambda x^Hx$，所以 $R_A(x)=\lambda$。反过来，即使 $R_A(x)$ 恰好等于 $A$ 的某个特征值，正交余量 $y$ 也可能非零。由“正交投影与正交补”中的分解 $Ax=R_A(x)x+y$，$x$ 是特征向量当且仅当 $y=0$。
 
-## 秩亏矩阵的特征值
+**秩亏矩阵的特征值**
 
 $A$ 为 $n$ 阶方阵、$r(A)<n$ 称为秩亏。此时
 
@@ -184,7 +190,9 @@ $$
 
 $P$ 的列必须是特征向量，且与 $\Lambda$ 的对角元一一对应；$P$ 不唯一（特征向量可任意倍乘、重特征值的基础解系可换）。此即第二版块“求 $A^n$ 的对角化法”的依据。
 
-## Schmidt 正交化
+## 正交化与实对称矩阵的对角化
+
+**Schmidt 正交化**
 
 在有限维实或复内积空间中，把一组线性无关向量 $\boldsymbol{\alpha}_1,\dots,\boldsymbol{\alpha}_r$ 改造为标准正交组：
 
@@ -197,7 +205,7 @@ $$
 
 Schmidt 正交化的第 $k$ 步，是从原向量中减去它在前 $k-1$ 个已正交化方向上的投影。公式中的求和项就是 $\operatorname{proj}_{W_{k-1}}\boldsymbol{\alpha}_k$，其中 $W_{k-1}=\operatorname{span}\{\boldsymbol{\beta}_1,\ldots,\boldsymbol{\beta}_{k-1}\}$，见[正交投影与正交补](./vector-spaces.md#正交投影与正交补)。减去的部分属于前 $k-1$ 个向量张成的空间，所以新向量组与原向量组张成同一空间，同时新得到的向量与前面各向量正交。
 
-## 实对称矩阵的对角化
+**实对称矩阵的对角化**
 
 **正交换基** 设正交矩阵 $Q=[e_1\ \cdots\ e_n]$ 的列向量是新基。若向量 $v$ 在新基下的坐标为 $c$，则 $v=Qc$。由于 $Q^{-1}=Q^T$，所以 $c=Q^Tv$。对线性变换 $v\mapsto Av$，其在新基下的矩阵就是 $Q^TAQ$。
 

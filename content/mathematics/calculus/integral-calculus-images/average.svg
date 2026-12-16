@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 255" width="440" height="255">
+<title>积分中值定理与等面积矩形</title>
+<rect width="100%" height="100%" rx="12" fill="#edf5fb"/>
+<g font-family="Georgia,serif" font-size="19" font-style="italic" text-anchor="middle" fill="#284f71">
+<path d="M78 208V158Q222 158 366 38V208Z" fill="#b7daef"/>
+<path d="M78 118H366V208H78Z" fill="none" stroke="#a45424" stroke-width="2"/>
+<path d="M78 118H244.277Q161.138 158 78 158Z" fill="#f6cd96"/>
+<path d="M244.277 118Q305.138 88.718 366 38V118Z" fill="#5e9dc9"/>
+<path d="M78 158Q222 158 366 38" stroke="#21659a" stroke-width="2.7" fill="none"/>
+<path d="M36 118H366M244.277 118V208M366 38V118" stroke="#925221" stroke-dasharray="5 4" fill="none"/>
+<circle cx="244.277" cy="118" r="4" fill="#284f71"/>
+<path d="M16 208H417l-7 -4m7 4-7 4M36 226V16l-4 7m4-7 4 7" fill="none" stroke="#304d68" stroke-width="1.7"/>
+<text x="78" y="232">a</text><text x="244" y="232">ξ</text><text x="366" y="232">b</text><text x="412" y="232">x</text><text x="20" y="25">y</text>
+<text x="280" y="46">y = f(x)</text><text x="134" y="103" fill="#854519">y = f(ξ)</text>
+</g></svg>

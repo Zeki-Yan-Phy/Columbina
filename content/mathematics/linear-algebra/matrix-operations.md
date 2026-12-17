@@ -360,7 +360,7 @@ $$
    \boxed{A=\alpha\beta^T\ \Longrightarrow\ A^n=(\beta^T\alpha)^{n-1}A}
    $$
 
-1. **哈密顿--凯莱法**：适合一般矩阵且不便对角化时。由特征多项式 $\varphi(\lambda)=|\lambda I-A|$ 给出的 $\varphi(A)=O$ 把 $A^n$ 降幂表为 $a_0I+a_1A+\cdots+a_{n-1}A^{n-1}$，再用插值/递推定系数。
+1. **[哈密顿–凯莱法](./eigenvalues.md#哈密顿–凯莱定理)**：适合一般矩阵且不便对角化时。由特征多项式 $\varphi(\lambda)=|\lambda I-A|$ 给出的 $\varphi(A)=O$ 把 $A^n$ 降幂表为 $a_0I+a_1A+\cdots+a_{n-1}A^{n-1}$，再用多项式除法或递推定系数。若采用插值法，重根还需计入相应的导数条件。
 
 ## 相关知识
 

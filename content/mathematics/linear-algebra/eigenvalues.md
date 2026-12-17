@@ -33,6 +33,135 @@ $$
 
 $f(\lambda)$ 是 $\lambda$ 的 $n$ 次多项式，首项 $\lambda^n$，$\lambda^{n-1}$ 的系数为 $-\operatorname{tr}A$，$\lambda$ 的系数为 $(-1)^{n-1}\operatorname{tr}A^*$，常数项为 $(-1)^n|A|$。在复数范围内恰有 $n$ 个根（计重数），它们就是全部特征值；求特征值即解此方程。三角（含对角）矩阵的特征值就是主对角元。
 
+## 哈密顿–凯莱定理
+
+Cayley–Hamilton Theorem（哈密顿–凯莱定理）　设 $A$ 为 $n$ 阶方阵，其特征多项式为
+
+$$
+f(\lambda)=|\lambda I-A|
+=\lambda^n+a_{n-1}\lambda^{n-1}+\cdots+a_1\lambda+a_0.
+$$
+
+则矩阵 $A$ 满足自身的特征方程，即
+
+$$
+\boxed{f(A)=A^n+\sum_{j=0}^{n-1}a_jA^j=O}.
+$$
+
+特征方程 $f(\lambda)=0$ 的根是 $A$ 的特征值。定理进一步说明，将 $A$ 本身代入**展开后的多项式**，所得结果为 $n$ 阶零矩阵 $O$。这一结论对任意方阵成立，无需要求 $A$ 可逆或可对角化。
+
+**证明**　一阶矩阵 $A=(a)$ 的特征多项式为 $\lambda-a$，显然 $A-aI=O$。以下设 $n\ge 2$。由伴随矩阵恒等式
+
+$$
+(\lambda I-A)(\lambda I-A)^*=f(\lambda)I.
+$$
+
+伴随矩阵的每个元素都是代数余子式，由 $n-1$ 阶行列式计算得到。行列式展开后，每项至多含有 $n-1$ 个一次因子，故关于 $\lambda$ 的次数不超过 $n-1$。将同次幂的系数排成矩阵，得
+
+$$
+(\lambda I-A)^*=B_{n-1}\lambda^{n-1}+\cdots+B_1\lambda+B_0,
+$$
+
+其中 $B_0,\ldots,B_{n-1}$ 均为与 $\lambda$ 无关的 $n$ 阶矩阵。代入伴随矩阵恒等式，展开左端得
+
+$$
+\begin{aligned}
+&(\lambda I-A)(\lambda I-A)^*\\
+={}&B_{n-1}\lambda^n\\
+&+\sum_{j=1}^{n-1}(B_{j-1}-AB_j)\lambda^j-AB_0.
+\end{aligned}
+$$
+
+右端为 $f(\lambda)I$。等式对任意 $\lambda$ 成立，比较同次幂的系数，得到
+
+$$
+\begin{cases}
+B_{n-1}=I,\\
+B_{j-1}-AB_j=a_jI,\quad 1\le j\le n-1,\\
+-AB_0=a_0I.
+\end{cases}
+$$
+
+将 $\lambda^j$ 对应的等式两边都左乘 $A^j$，从最高次项到常数项依次得到
+
+$$
+\begin{aligned}
+A^nB_{n-1}&=A^n,\\
+A^jB_{j-1}-A^{j+1}B_j&=a_jA^j,\quad 1\le j\le n-1,\\
+-AB_0&=a_0I.
+\end{aligned}
+$$
+
+各式相加时，每个 $A^{j+1}B_j$ 都出现两次，符号相反，故左端全部抵消，右端恰为 $f(A)$，定理得证。
+
+**矩阵高次幂的降阶**　由 $f(A)=O$，移项得
+
+$$
+A^n=-\sum_{j=0}^{n-1}a_jA^j.
+$$
+
+对任意整数 $k\ge n$，两边同乘 $A^{k-n}$，得到递推关系
+
+$$
+\boxed{A^k=-\sum_{j=0}^{n-1}a_jA^{k-n+j}}.
+$$
+
+反复使用该关系，即可将高次幂表示为 $I,A,\ldots,A^{n-1}$ 的线性组合。
+
+也可以用多项式除法直接降阶。用 $\lambda^k$ 除以 $f(\lambda)$，得到商式 $q(\lambda)$ 和余式 $r(\lambda)$，满足
+
+$$
+\lambda^k=q(\lambda)f(\lambda)+r(\lambda),
+$$
+
+其中余式的次数低于 $n$，或余式为零。将 $A$ 代入，由 $f(A)=O$ 得
+
+$$
+\boxed{A^k=q(A)f(A)+r(A)=r(A)}.
+$$
+
+**利用特征多项式求逆矩阵**　若 $A$ 可逆，则特征多项式的常数项 $a_0=(-1)^n|A|\ne0$。将常数项移至右端，并提取公因子 $A$，得
+
+$$
+A\left(A^{n-1}+\sum_{j=1}^{n-1}a_jA^{j-1}\right)=-a_0I.
+$$
+
+两边同除以 $-a_0$，根据逆矩阵的定义，得到
+
+$$
+\boxed{A^{-1}=-\frac1{a_0}\left(A^{n-1}+\sum_{j=1}^{n-1}a_jA^{j-1}\right)}.
+$$
+
+其中 $A^0=I$，空和为零，因此公式也适用于一阶矩阵。任意可逆矩阵的逆都可以表示为该矩阵的次数不超过 $n-1$ 的多项式。
+
+**二阶矩阵的特殊形式**　设 $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$，其特征多项式为
+
+$$
+\begin{aligned}
+f(\lambda)&=\begin{vmatrix}\lambda-a&-b\\-c&\lambda-d\end{vmatrix}\\
+&=\lambda^2-(a+d)\lambda+ad-bc\\
+&=\lambda^2-(\operatorname{tr}A)\lambda+|A|.
+\end{aligned}
+$$
+
+由哈密顿–凯莱定理
+
+$$
+\boxed{A^2-(\operatorname{tr}A)A+|A|I=O}.
+$$
+
+移项并同乘 $A^{k-2}$ 得
+
+$$
+\boxed{A^k=(\operatorname{tr}A)A^{k-1}-|A|A^{k-2},\quad k\ge2}.
+$$
+
+若 $|A|\ne0$，则由 $A[(\operatorname{tr}A)I-A]=|A|I$ 得
+
+$$
+\boxed{A^{-1}=\frac{(\operatorname{tr}A)I-A}{|A|}}.
+$$
+
 ## 特征值与特征向量的性质
 
 **特征值的性质**
@@ -158,13 +287,126 @@ $$
 
 ## 相似矩阵与相似不变量
 
-若存在可逆 $P$ 使 $B=P^{-1}AP$，称 $A$ 与 $B$ **相似**，记 $A\sim B$。相似是等价关系，且
+**相似矩阵的定义**　设 $A,B$ 为同一数域上的两个 $n$ 阶方阵。若存在可逆矩阵 $P$ 使 $B=P^{-1}AP$，则称 $A$ 与 $B$ **相似**，记作 $A\sim B$，称 $P$ 为相似变换矩阵。
+
+**相似关系的三条性质**　取 $P=I$ 得 $A\sim A$，这就是自反性。若 $B=P^{-1}AP$，则 $A=PBP^{-1}$，所以 $B\sim A$，这就是对称性。若还有 $C=Q^{-1}BQ$，则
 
 $$
-|\lambda I-B|=|P^{-1}(\lambda I-A)P|=|\lambda I-A|,
+C=Q^{-1}P^{-1}APQ=(PQ)^{-1}A(PQ).
 $$
 
-故相似矩阵**特征多项式相同**，从而特征值、迹、行列式、秩都相同，$f(A)\sim f(B)$ 亦然。反之不成立：特征多项式相同未必相似（还要看能否对角化）。
+由于 $PQ$ 可逆，故 $A\sim C$，这就是传递性。具备这三条性质的关系称为等价关系。
+
+**相似矩阵的本质**　同一个线性变换在不同基下可以具有不同的矩阵表示，这些矩阵之间具有相似关系。
+
+设线性变换 $T$ 在旧基 $\mathcal E$ 下由矩阵 $A$ 表示，在新基 $\mathcal H$ 下由矩阵 $B$ 表示。这意味着，若输入向量在旧基下的坐标为 $\mathbf x$，则输出向量在旧基下的坐标为 $A\mathbf x$。同样，若输入向量在新基下的坐标为 $\mathbf y$，则输出向量在新基下的坐标为 $B\mathbf y$。
+
+设两组基之间的[过渡矩阵](./vector-spaces.md#基维数与坐标变换)为 $P$，即 $\mathcal H=\mathcal E P$。从新坐标 $\mathbf y$ 出发，也可以借助旧基下的矩阵 $A$ 计算变换结果。
+
+1. 先把输入向量的坐标从新基换到旧基，得到 $\mathbf x=P\mathbf y$。
+2. 在旧基下施加线性变换，得到输出向量的旧坐标 $A\mathbf x=AP\mathbf y$。
+3. 再把输出向量的坐标换回新基，得到 $P^{-1}AP\mathbf y$。
+
+$$
+\boxed{\mathbf y\xrightarrow{P}P\mathbf y
+\xrightarrow{A}AP\mathbf y
+\xrightarrow{P^{-1}}P^{-1}AP\mathbf y}
+$$
+
+两种方法得到的都是同一个输出向量在新基下的坐标，故 $B\mathbf y=P^{-1}AP\mathbf y$。该等式对任意 $\mathbf y$ 都成立。依次令 $\mathbf y$ 取各个标准基向量，就得到两个矩阵的对应列分别相等，因此
+
+$$
+\boxed{B=P^{-1}AP}
+$$
+
+**相似不变量**　在相似变换下保持不变的量称为相似不变量。设 $B=P^{-1}AP$。
+
+1. 特征多项式与特征值。由 $P^{-1}IP=I$ 和行列式的乘法性质，
+
+   $$
+   \begin{aligned}
+   \det(\lambda I-B)
+   &=\det[P^{-1}(\lambda I-A)P]\\
+   &=\det(P^{-1})\det(\lambda I-A)\det P\\
+   &=\det(\lambda I-A).
+   \end{aligned}
+   $$
+
+   相似矩阵的特征多项式相同，故特征值及其代数重数相同。
+
+2. 行列式。由于 $\det(P^{-1})\det P=1$，有
+
+   $$
+   \det B=\det(P^{-1})\det A\det P=\det A.
+   $$
+
+3. 迹。矩阵的迹是主对角线上元素之和。对同阶方阵 $X,Y$，将乘积的对角元展开，再交换有限求和的顺序，得
+
+   $$
+   \operatorname{tr}(XY)=\sum_i\sum_j x_{ij}y_{ji}
+   =\sum_j\sum_i y_{ji}x_{ij}=\operatorname{tr}(YX).
+   $$
+
+   取 $X=P^{-1}$、$Y=AP$，就有
+
+   $$
+   \operatorname{tr}(B)=\operatorname{tr}(P^{-1}AP)
+   =\operatorname{tr}(APP^{-1})=\operatorname{tr}(A).
+   $$
+
+4. 秩。由于左乘或右乘可逆矩阵均不改变矩阵的秩，
+
+   $$
+   \boxed{r(B)=r(P^{-1}AP)=r(A)}
+   $$
+
+5. 特征值的几何重数。由 $\lambda I-B=P^{-1}(\lambda I-A)P$，得
+
+   $$
+   r(\lambda I-B)=r(\lambda I-A).
+   $$
+
+   对应于特征值 $\lambda$ 的特征子空间是 $\lambda I-A$ 的零空间，维数为 $n-r(\lambda I-A)$。因此相似矩阵对应特征值的几何重数相同。
+
+**相似矩阵的幂与多项式**　由 $B=P^{-1}AP$，有
+
+$$
+\begin{aligned}
+B^2&=(P^{-1}AP)(P^{-1}AP)\\
+&=P^{-1}A(PP^{-1})AP\\
+&=P^{-1}A^2P.
+\end{aligned}
+$$
+
+每多乘一次 $B$，中间就有一对 $PP^{-1}$ 化为单位矩阵。因此对任意正整数 $k$，
+
+$$
+\boxed{B^k=P^{-1}A^kP}
+$$
+
+对于任意多项式 $f(x)=a_0+a_1x+\cdots+a_mx^m$，利用 $I=P^{-1}IP$，有
+
+$$
+\begin{aligned}
+f(B)&=a_0I+a_1B+\cdots+a_mB^m\\
+&=P^{-1}(a_0I+a_1A+\cdots+a_mA^m)P.
+\end{aligned}
+$$
+
+因此 $\boxed{f(B)=P^{-1}f(A)P}$，即 $A\sim B\Longrightarrow f(A)\sim f(B)$。
+
+**相似矩阵的判定**　相似矩阵一定具有相同的特征多项式，但特征多项式相同的矩阵未必相似。例如
+
+$$
+A=\begin{bmatrix}0&0\\0&0\end{bmatrix},
+\qquad B=\begin{bmatrix}0&1\\0&0\end{bmatrix}.
+$$
+
+两者的特征多项式均为 $\det(\lambda I-A)=\det(\lambda I-B)=\lambda^2$，但 $r(A)=0$，$r(B)=1$。由于秩是相似不变量，$A,B$ 不相似。这个例子也说明，仅凭特征多项式相同无法推出秩相同。
+
+若两个矩阵在同一数域内都可对角化，且特征多项式相同，则将特征值按相同顺序排列后，两者都相似于同一个对角矩阵。由相似关系的对称性和传递性可知它们相似。
+
+若只有一个矩阵可对角化，两者必不相似，否则另一个矩阵也相似于对角矩阵。若两者都不可对角化，单凭特征多项式和能否对角化仍无法判定。以复数域为例，还要逐个特征值比较 [Jordan 块](../calculus/ordinary-differential-equations-2.md#jordan-block)的大小和个数。一个 $k$ 阶 Jordan 块的主对角元都是同一特征值，紧邻主对角线上方的一条对角线上的元素都是 $1$，其余元素为零。两矩阵相似当且仅当各特征值对应的块完全匹配，排列顺序可以不同。
 
 ## 可对角化的充要条件
 

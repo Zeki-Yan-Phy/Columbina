@@ -1,5 +1,10 @@
 import type { ExplorerOptions } from "@quartz-community/explorer"
 import type { FolderPageOptions } from "@quartz-community/folder-page"
+import type { Root } from "hast"
+import { readFileSync } from "node:fs"
+import { dirname, join } from "node:path"
+import { visit } from "unist-util-visit"
+import type { VFile } from "vfile"
 import { componentRegistry } from "./quartz/components/registry"
 import { loadQuartzConfig, loadQuartzLayout } from "./quartz/plugins/loader/config-loader"
 
@@ -70,6 +75,37 @@ componentRegistry.setOptionOverrides("@quartz-community/folder-page", {
 } satisfies Pick<FolderPageOptions, "sort">)
 
 const config = await loadQuartzConfig()
+// Reserve the space of offscreen diagrams before a long-distance TOC jump.
+config.plugins.transformers.push({
+  name: "NoteDiagramSize",
+  htmlPlugins() {
+    return [
+      () => (tree: Root, file: VFile) => {
+        visit(tree, "element", (node) => {
+          if (node.tagName !== "img") return
+          const props = node.properties
+          const src = props.src
+          if (typeof src !== "string" || !/^\.\/[\w/-]+\.svg$/i.test(src) || props.height) return
+          let svg: string
+          try {
+            svg = readFileSync(join(dirname(file.path), src), "utf8")
+          } catch {
+            return // Leave missing assets to the link checker.
+          }
+          const tag = svg.match(/<svg\b[^>]*>/i)?.[0]
+          const box = tag?.match(/\bviewBox=["']([^"']+)["']/)?.[1].trim().split(/[\s,]+/)
+          const width = Number(tag?.match(/\bwidth=["']([\d.]+)(?:px)?["']/)?.[1])
+          const height = Number(tag?.match(/\bheight=["']([\d.]+)(?:px)?["']/)?.[1])
+          const [w, h] = width && height ? [width, height] : [Number(box?.[2]), Number(box?.[3])]
+          if (!(w > 0 && h > 0)) return
+          // A viewBox-only SVG fills its container but has no intrinsic width before load.
+          if (!props.width) props.width = width || "100%"
+          props.style = `aspect-ratio:auto ${w}/${h};${props.style ?? ""}`
+        })
+      },
+    ]
+  },
+})
 config.plugins.transformers.push({
   name: "StudyOrder",
   extendContentIndex({ fileData }) {

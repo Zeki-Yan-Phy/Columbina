@@ -18,6 +18,7 @@ const studySequence = [
   "mathematics/calculus/concept-relations",
   "mathematics/calculus/ordinary-differential-equations",
   "mathematics/calculus/ordinary-differential-equations-2",
+  "mathematics/calculus/ordinary-differential-equations-3",
   "mathematics/calculus/space-geometry",
   "mathematics/linear-algebra/index",
   "mathematics/linear-algebra/linear-systems",

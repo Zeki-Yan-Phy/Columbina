@@ -120,6 +120,92 @@ $$
 \boxed{A^k=q(A)f(A)+r(A)=r(A)}.
 $$
 
+**重根插值法（Hermite 插值）**　已知特征多项式的根和各根的重数时，可以直接确定余式，无需求出商式。记 $g(\lambda)=\lambda^k$，设
+
+$$
+r(\lambda)=c_0+c_1\lambda+\cdots+c_{n-1}\lambda^{n-1}.
+$$
+
+由 $g-r=qf$，对每个特征根 $\alpha$ 都有 $r(\alpha)=g(\alpha)$。余式有 $n$ 个待定系数。若 $f$ 有 $n$ 个不同的根，分别代入便得到 $n$ 个方程。若有重根，重复代入同一个根只会得到相同的方程，此时不同的函数值条件少于 $n$ 个，无法唯一确定这些系数。
+
+以二重根 $\alpha$ 为例，额外的条件可以通过求导得到。因为 $f(\lambda)$ 含有因子 $(\lambda-\alpha)^2$，把其余因子与商式合并为多项式 $h(\lambda)$，得
+
+$$
+g(\lambda)-r(\lambda)=(\lambda-\alpha)^2h(\lambda).
+$$
+
+两边对 $\lambda$ 求导，得
+
+$$
+\begin{aligned}
+g'(\lambda)-r'(\lambda)
+&=2(\lambda-\alpha)h(\lambda)\\
+&\quad+(\lambda-\alpha)^2h'(\lambda).
+\end{aligned}
+$$
+
+右端每一项仍含有因子 $\lambda-\alpha$，故 $r'(\alpha)=g'(\alpha)$。可见，二重根处两多项式的函数值和一阶导数都相等。
+
+一般地，若 $\alpha$ 是 $m$ 重根，则 $g-r$ 含有因子 $(\lambda-\alpha)^m$。由乘积求导法则，每求导一次，这个因子的指数至多减少 $1$。因此，当 $0\le j<m$ 时，求导 $j$ 次后的各项都含有因子 $(\lambda-\alpha)^{m-j}$。由于 $m-j\ge 1$，令 $\lambda=\alpha$ 后各项均为零，故
+
+$$
+\boxed{r^{(j)}(\alpha)=g^{(j)}(\alpha),\quad j=0,1,\ldots,m-1}.
+$$
+
+这里 $j=0$ 表示取函数值。用指定点处的函数值及各阶导数值来确定多项式的方法称为 Hermite 插值法。
+
+**余式的唯一性**　在复数范围内，设 $f$ 的不同根为 $\alpha_1,\ldots,\alpha_s$，对应重数为 $m_1,\ldots,m_s$。由于 $\sum_{i=1}^s m_i=n$，共得到 $n$ 个关于 $c_0,\ldots,c_{n-1}$ 的线性方程。多项式除法所得的余式满足这些方程，故解存在。
+
+设有两个次数低于 $n$ 的多项式都满足上述条件，记它们的差为 $d$。对 $f$ 的任一重数为 $m$ 的根 $\alpha$，两多项式在该点的函数值及直到 $m-1$ 阶的导数值分别相等，故 $d^{(j)}(\alpha)=0$（$0\le j<m$）。在 $d(\lambda)$ 中把 $\lambda$ 写成 $(\lambda-\alpha)+\alpha$，用二项式定理展开并合并同类项，得
+
+$$
+d(\lambda)=\sum_{\ell=0}^{n-1}b_\ell(\lambda-\alpha)^\ell.
+$$
+
+求导 $j$ 次再令 $\lambda=\alpha$，低于 $j$ 次的项已被求导消去，高于 $j$ 次的项代入后为零，故 $j!b_j=d^{(j)}(\alpha)=0$。于是前 $m$ 个系数全为零，即 $(\lambda-\alpha)^m$ 整除 $d$。
+
+若 $d$ 非零，因子 $(\lambda-\alpha_i)^{m_i}$ 整除 $d$，说明在 $d$ 的因式分解中，$\lambda-\alpha_i$ 至少出现 $m_i$ 次。各根互不相同，这些一次因子可以分别计数，故 $d$ 含有它们的乘积
+
+$$
+\prod_{i=1}^s(\lambda-\alpha_i)^{m_i}=f(\lambda).
+$$
+
+于是 $d$ 的次数至少为 $n$，但两个次数低于 $n$ 的多项式相减，所得非零多项式的次数至多为 $n-1$，矛盾。因此 $d=0$，余式唯一。
+
+**二阶矩阵的求幂**　设 $k\ge 2$，余式为 $r(\lambda)=a\lambda+b$，则 $A^k=aA+bI$。
+
+若 $f(\lambda)=(\lambda-1)(\lambda-2)$，在两个不同的根处分别取函数值，得
+
+$$
+\begin{cases}
+a+b=1,\\
+2a+b=2^k.
+\end{cases}
+$$
+
+两式相减得 $a=2^k-1$，代回第一式得 $b=2-2^k$，故
+
+$$
+A^k=(2^k-1)A+(2-2^k)I.
+$$
+
+若 $f(\lambda)=(\lambda-1)^2$，则在二重根 $1$ 处分别取函数值和一阶导数。由 $r'(\lambda)=a$ 和 $g'(\lambda)=k\lambda^{k-1}$，得
+
+$$
+\begin{cases}
+a+b=1,\\
+a=k.
+\end{cases}
+$$
+
+于是 $b=1-k$，故
+
+$$
+A^k=kA+(1-k)I=I+k(A-I).
+$$
+
+两个例子都需要确定两个系数。两个单根各提供一个函数值条件，一个二重根则同时提供一个函数值条件和一个一阶导数条件。
+
 **利用特征多项式求逆矩阵**　若 $A$ 可逆，则特征多项式的常数项 $a_0=(-1)^n|A|\ne0$。将常数项移至右端，并提取公因子 $A$，得
 
 $$

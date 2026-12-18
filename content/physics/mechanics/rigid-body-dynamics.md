@@ -203,6 +203,33 @@ I=\int_0^h\frac12r^2\,dm
 =\frac3{10}mR^2.
 $$
 
+对**薄壁圆锥**，记母线长为 $\ell$，从顶点沿母线量出的距离为 $s$。由相似关系，该处圆环的半径为 $r=Rs/\ell$。沿母线取宽度为 $ds$ 的窄带，其面积为 $2\pi r\,ds$。圆锥侧面积为 $\pi R\ell$，故窄带的质量为
+
+$$
+dm=\frac{m}{\pi R\ell}\,2\pi r\,ds
+=\frac{2ms}{\ell^2}\,ds.
+$$
+
+实心圆锥的每片薄圆盘内，质量分布在不同半径处。薄壁圆锥的窄带可视为薄圆环，质量都集中在半径 $r$ 处，故绕对称轴有
+
+$$
+I=\int_0^\ell r^2\,dm
+=\frac{2mR^2}{\ell^4}\int_0^\ell s^3\,ds
+=\frac12mR^2.
+$$
+
+对**薄球壳**，取球心为原点，建立空间直角坐标系。微元到三条坐标轴的距离平方分别为 $y^2+z^2$、$z^2+x^2$ 和 $x^2+y^2$。球面上处处有 $x^2+y^2+z^2=R^2$，故
+
+$$
+\begin{aligned}
+I_x+I_y+I_z
+&=2\int(x^2+y^2+z^2)\,dm\\
+&=2R^2\int dm=2mR^2.
+\end{aligned}
+$$
+
+由球对称性，任一直径对应的转动惯量都相等，故 $I_x=I_y=I_z=\tfrac23mR^2$。
+
 对**实心球**，取半径从 $r$ 到 $r+dr$ 的薄球壳。记球的体密度为 $\rho=3m/(4\pi R^3)$，则 $dm=4\pi r^2\rho\,dr$。各球壳绕同一直径的转动惯量为 $\tfrac23r^2dm$，积分得
 
 $$
@@ -239,22 +266,22 @@ $$
 =(\mathbf r\mathbf r^{\mathsf T})\boldsymbol\omega.
 $$
 
-这里 $\mathbf r^{\mathsf T}\boldsymbol\omega$ 是一个数，$\mathbf r\mathbf r^{\mathsf T}$ 则是 $3\times3$ 矩阵。记三阶单位矩阵为 $I_3$，则
+这里 $\mathbf r^{\mathsf T}\boldsymbol\omega$ 是一个数，$\mathbf r\mathbf r^{\mathsf T}$ 则是 $3\times3$ 矩阵。记三阶单位矩阵为 $\mathbf E_3$，则
 
 $$
-d\mathbf L_O=(r^2I_3-\mathbf r\mathbf r^{\mathsf T})\boldsymbol\omega\,dm.
+d\mathbf L_O=(r^2\mathbf E_3-\mathbf r\mathbf r^{\mathsf T})\boldsymbol\omega\,dm.
 $$
 
 同一瞬间各微元具有相同的角速度，对整个刚体积分时可将 $\boldsymbol\omega$ 提到积分号外，得
 
 $$
-\mathbf L_O=\left[\int(r^2I_3-\mathbf r\mathbf r^{\mathsf T})\,dm\right]\boldsymbol\omega.
+\mathbf L_O=\left[\int(r^2\mathbf E_3-\mathbf r\mathbf r^{\mathsf T})\,dm\right]\boldsymbol\omega.
 $$
 
 定义刚体相对于点 $O$ 的**惯量张量**
 
 $$
-\boxed{\mathbf I_O=\int(r^2I_3-\mathbf r\mathbf r^{\mathsf T})\,dm},
+\boxed{\mathbf I_O=\int(r^2\mathbf E_3-\mathbf r\mathbf r^{\mathsf T})\,dm},
 \qquad
 \boxed{\mathbf L_O=\mathbf I_O\boldsymbol\omega}.
 $$
@@ -262,7 +289,7 @@ $$
 对于由离散质点组成的刚体，将积分换成求和即可
 
 $$
-\mathbf I_O=\sum_i m_i(r_i^2I_3-\mathbf r_i\mathbf r_i^{\mathsf T}).
+\mathbf I_O=\sum_i m_i(r_i^2\mathbf E_3-\mathbf r_i\mathbf r_i^{\mathsf T}).
 $$
 
 对于一般运动的刚体，取质心 $C$ 为参考点。记微元相对质心的位矢为 $\boldsymbol\rho$，则 $\mathbf v-\mathbf v_c=\boldsymbol\omega\times\boldsymbol\rho$。在角动量积分中用相对质心的位矢和速度，按同样的步骤得到
@@ -284,7 +311,7 @@ xz&yz&z^2
 \end{pmatrix}.
 $$
 
-$r^2I_3$ 的三个主对角元均为 $r^2$，其余元素均为零。减去上式后，对每个矩阵元素分别积分，得
+$r^2\mathbf E_3$ 的三个主对角元均为 $r^2$，其余元素均为零。减去上式后，对每个矩阵元素分别积分，得
 
 $$
 \boxed{\mathbf I_O=\int
@@ -341,7 +368,7 @@ $$
 $$
 \begin{aligned}
 \mathbf a^{\mathsf T}\mathbf I_O\mathbf a
-&=\int\mathbf a^{\mathsf T}(r^2I_3-\mathbf r\mathbf r^{\mathsf T})\mathbf a\,dm\\
+&=\int\mathbf a^{\mathsf T}(r^2\mathbf E_3-\mathbf r\mathbf r^{\mathsf T})\mathbf a\,dm\\
 &=\int\left[r^2|\mathbf a|^2-(\mathbf r\cdot\mathbf a)^2\right]dm.
 \end{aligned}
 $$
@@ -492,18 +519,34 @@ $$
 $$
 \begin{aligned}
 \mathbf I_O
-={}&\int(\rho^2I_3-\boldsymbol\rho\boldsymbol\rho^{\mathsf T})\,dm\\
-&+\int(d^2I_3-\mathbf d\mathbf d^{\mathsf T})\,dm.
+={}&\int(\rho^2\mathbf E_3-\boldsymbol\rho\boldsymbol\rho^{\mathsf T})\,dm\\
+&+\int(d^2\mathbf E_3-\mathbf d\mathbf d^{\mathsf T})\,dm.
 \end{aligned}
 $$
 
 第一项是质心处的惯量张量 $\mathbf I_c$，第二项的被积矩阵为常量，由 $\int dm=m$ 得
 
 $$
-\boxed{\mathbf I_O=\mathbf I_c+m(d^2I_3-\mathbf d\mathbf d^{\mathsf T})}.
+\boxed{\mathbf I_O=\mathbf I_c+m(d^2\mathbf E_3-\mathbf d\mathbf d^{\mathsf T})}.
 $$
 
-沿任意单位转轴方向 $\hat{\mathbf n}$，将等式两边左乘 $\hat{\mathbf n}^{\mathsf T}$、右乘 $\hat{\mathbf n}$，即可得到前面介绍的标量平行轴定理。
+过 $O$ 和 $C$ 分别作方向为单位矢量 $\hat{\mathbf n}$ 的两条平行轴，记相应的转动惯量为 $I_O$ 和 $I_c$。将上式两边左乘 $\hat{\mathbf n}^{\mathsf T}$、右乘 $\hat{\mathbf n}$，利用 $\hat{\mathbf n}^{\mathsf T}\hat{\mathbf n}=1$，得
+
+$$
+\begin{aligned}
+I_O&=I_c+m\left[d^2-(\hat{\mathbf n}^{\mathsf T}\mathbf d)
+(\mathbf d^{\mathsf T}\hat{\mathbf n})\right]\\
+&=I_c+m\left[d^2-(\mathbf d\cdot\hat{\mathbf n})^2\right].
+\end{aligned}
+$$
+
+设 $\mathbf d$ 与 $\hat{\mathbf n}$ 的夹角为 $\theta$。沿轴的分量为 $d\cos\theta$，垂直于轴的分量的大小 $d_\perp=d\sin\theta$ 就是两轴间距。代入即得标量平行轴定理
+
+$$
+I_O=I_c+md^2(1-\cos^2\theta)
+=I_c+md^2\sin^2\theta
+=I_c+md_\perp^2.
+$$
 
 **常见刚体的惯量张量**　以下刚体均假设质量分布均匀，原点取在质心，坐标轴沿惯性主轴。记 $\operatorname{diag}(I_x,I_y,I_z)$ 为主对角元依次为 $I_x,I_y,I_z$ 的对角矩阵。
 
@@ -513,8 +556,8 @@ $$
 | 薄圆环 | 位于 $xy$ 平面 | $\frac{mR^2}{2}\operatorname{diag}(1,1,2)$ |
 | 薄圆盘 | 位于 $xy$ 平面 | $\frac{mR^2}{4}\operatorname{diag}(1,1,2)$ |
 | 实心圆柱 | 中心轴沿 $z$ 轴 | $\frac m{12}\operatorname{diag}(3R^2+h^2,3R^2+h^2,6R^2)$ |
-| 薄球壳 | 任意正交坐标轴 | $\frac23mR^2I_3$ |
-| 实心球 | 任意正交坐标轴 | $\frac25mR^2I_3$ |
+| 薄球壳 | 任意正交坐标轴 | $\frac23mR^2\mathbf E_3$ |
+| 实心球 | 任意正交坐标轴 | $\frac25mR^2\mathbf E_3$ |
 | 长方体 | 三条棱分别平行于坐标轴 | $\frac m{12}\operatorname{diag}(b^2+c^2,a^2+c^2,a^2+b^2)$ |
 
 其中 $L$ 为杆长，$R$ 为半径，$h$ 为圆柱高度，$a,b,c$ 分别为长方体沿 $x,y,z$ 方向的边长。细杆、圆环、圆盘、球壳和实心球的主惯量可由“转动惯量及常见结果”中的公式与对称性直接得到。

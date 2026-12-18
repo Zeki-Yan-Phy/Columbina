@@ -36,13 +36,84 @@ $$
 
 **定义**　经可逆线性换元消去交叉项后，得到二次型的标准形 $d_1y_1^2+\cdots+d_ny_n^2$。非零系数的个数等于原矩阵的秩。
 
-**正交变换法**　当需要保留长度、角度或找主轴时，取 $A$ 的一组单位正交特征向量作为 $P$ 的列。由实对称矩阵的正交对角化，作 $\mathbf{x}=P\mathbf{y}$ 后得到
+**正交变换法**　由实对称矩阵的正交对角化定理，二次型对应的 $n$ 阶实对称矩阵 $A$ 有一组两两正交的单位特征向量 $\mathbf e_1,\ldots,\mathbf e_n$，对应的特征值分别为 $\lambda_1,\ldots,\lambda_n$。将这些向量按列排列，构成正交矩阵
 
 $$
-\boxed{q(P\mathbf{y})=\lambda_1y_1^2+\cdots+\lambda_ny_n^2.}
+P=(\mathbf e_1,\mathbf e_2,\ldots,\mathbf e_n).
 $$
 
-对 $q(x,y)=2x^2+2xy+2y^2$，矩阵的两个特征值是 $3,1$，对应的单位特征向量是 $\tfrac1{\sqrt2}(1,1)^{\mathsf T}$ 与 $\tfrac1{\sqrt2}(1,-1)^{\mathsf T}$。因此令 $u=(x+y)/\sqrt2,\ v=(x-y)/\sqrt2$，得到 $q=3u^2+v^2$。
+由于 $A\mathbf e_i=\lambda_i\mathbf e_i$，左乘 $A$ 相当于将 $P$ 的每一列乘以对应的特征值。这也正是右乘对角矩阵的作用，故
+
+$$
+\begin{aligned}
+AP&=(A\mathbf e_1,\ldots,A\mathbf e_n)\\
+&=(\lambda_1\mathbf e_1,\ldots,\lambda_n\mathbf e_n)\\
+&=P\operatorname{diag}(\lambda_1,\ldots,\lambda_n).
+\end{aligned}
+$$
+
+等式两边左乘 $P^{\mathsf T}$，由 $P^{\mathsf T}P=I$ 得
+
+$$
+\boxed{P^{\mathsf T}AP=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)}.
+$$
+
+作正交变换 $\mathbf x=P\mathbf y$，代入前面的线性换元公式，得
+
+$$
+\begin{aligned}
+q(P\mathbf y)&=\mathbf y^{\mathsf T}(P^{\mathsf T}AP)\mathbf y\\
+&=\mathbf y^{\mathsf T}\operatorname{diag}(\lambda_1,\ldots,\lambda_n)\mathbf y.
+\end{aligned}
+$$
+
+对角矩阵的非对角元均为零，所有交叉项随之消失，各平方项的系数恰好是 $A$ 的特征值。展开得到标准形
+
+$$
+\boxed{q(P\mathbf y)=\lambda_1y_1^2+\cdots+\lambda_ny_n^2}.
+$$
+
+正交变换保持向量的长度和夹角，因此适用于研究二次型的几何性质及确定主轴方向。
+
+**例**　用正交变换法将下列二次型化为标准形。
+
+$$
+\begin{aligned}
+q(\mathbf x)={}&4x_1^2+x_2^2+x_3^2\\
+&+4x_1x_2+4x_1x_3+10x_2x_3.
+\end{aligned}
+$$
+
+对应的矩阵及特征多项式为
+
+$$
+\begin{aligned}
+A&=\begin{bmatrix}4&2&2\\2&1&5\\2&5&1\end{bmatrix},\\
+\det(\lambda I-A)&=(\lambda-8)(\lambda-2)(\lambda+4).
+\end{aligned}
+$$
+
+分别对特征值 $8,2,-4$ 解 $(A-\lambda I)\mathbf v=\mathbf 0$，将所得特征向量按列排列并单位化，得
+
+$$
+P=\begin{bmatrix}
+\frac1{\sqrt3}&-\frac2{\sqrt6}&0\\
+\frac1{\sqrt3}&\frac1{\sqrt6}&\frac1{\sqrt2}\\
+\frac1{\sqrt3}&\frac1{\sqrt6}&-\frac1{\sqrt2}
+\end{bmatrix}.
+$$
+
+由实对称矩阵的正交对角化，得
+
+$$
+P^{\mathsf T}AP=\operatorname{diag}(8,2,-4).
+$$
+
+作换元 $\mathbf x=P\mathbf y$，得到标准形
+
+$$
+\boxed{q=8y_1^2+2y_2^2-4y_3^2}.
+$$
 
 **拉格朗日配方法**　当目标是消去交叉项时，可以直接在多项式中逐次配方。
 
@@ -56,24 +127,149 @@ $$
 
 2. 若剩余部分没有平方项，但有非零交叉项 $2b x_ix_j$，令 $x_i=u+v,\ x_j=u-v$，则该项变为 $2bu^2-2bv^2$。原来涉及其他变量的项在这次换元后仍只贡献交叉项，因此可以用新产生的平方项继续配方。若剩余部分恒为零，配方结束。
 
-**例**　对同一个二次型直接配方得
-
-$$
-2x^2+2xy+2y^2=2\left(x+\frac y2\right)^2+\frac32y^2.
-$$
-
-令 $s=x+y/2,\ t=y$，得到 $2s^2+\tfrac32t^2$。这里的系数 $2,\tfrac32$ 与正交变换所得的 $3,1$ 不同，因为配方法允许一般可逆换元。
-
-**例（只有交叉项）**　对 $2xy+2xz$，令 $x=u+v,\ y=u-v$，保留 $z$，先得到两个平方项，再分别对 $u$ 和 $v$ 配方。
+**例**　用拉格朗日配方法将下列二次型化为标准形。
 
 $$
 \begin{aligned}
-2xy+2xz &= 2u^2-2v^2+2uz+2vz\\
-        &= 2\left(u+\frac z2\right)^2-2\left(v-\frac z2\right)^2.
+q(\mathbf x)={}&4x_1^2+x_2^2+x_3^2\\
+&+4x_1x_2+4x_1x_3+10x_2x_3.
 \end{aligned}
 $$
 
-令 $s=u+z/2,\ t=v-z/2$，保留 $z$，就得到标准形 $2s^2-2t^2$。
+先对 $x_1$ 配方，再将剩余的交叉项写成平方差。
+
+$$
+\begin{aligned}
+q&=(2x_1+x_2+x_3)^2+8x_2x_3\\
+&=4\left(x_1+\frac{x_2+x_3}{2}\right)^2\\
+&\quad+2(x_2+x_3)^2-2(x_3-x_2)^2.
+\end{aligned}
+$$
+
+令 $y_2=(x_2+x_3)/2$，$y_3=(x_3-x_2)/2$，$y_1=x_1+y_2$，得
+
+$$
+\boxed{q=4y_1^2+8y_2^2-8y_3^2}.
+$$
+
+配方法允许一般可逆换元，因此所得平方项系数不一定等于原矩阵的特征值。
+
+**初等合同变换法**　任意可逆矩阵都能写成有限个初等矩阵的乘积，因此可以逐次进行初等合同变换，将实对称矩阵 $A$ 化为对角矩阵。
+
+设 $E$ 为初等矩阵。对 $A$ 作一次初等列变换，再作下标和系数相同的行变换，称为一次初等合同变换。
+
+$$
+A\longrightarrow AE\longrightarrow E^{\mathsf T}AE.
+$$
+
+由于 $E$ 可逆，变换前后的矩阵合同。由 $(E^{\mathsf T}AE)^{\mathsf T}=E^{\mathsf T}A^{\mathsf T}E=E^{\mathsf T}AE$ 可知，变换后的矩阵仍然对称。
+
+记 $C_i$ 为第 $i$ 列，$R_i$ 为第 $i$ 行。交换和倍加时取 $i\ne j$。
+
+| 类型 | 列变换 | 对应的行变换 |
+|---|---|---|
+| 交换 | $C_i\leftrightarrow C_j$ | $R_i\leftrightarrow R_j$ |
+| 倍乘（$k\ne0$） | $C_i\leftarrow kC_i$ | $R_i\leftarrow kR_i$ |
+| 倍加 | $C_j\leftarrow C_j+kC_i$ | $R_j\leftarrow R_j+kR_i$ |
+
+若 $a_{11}\ne0$，取它为主元，对 $j=2,\ldots,n$ 依次进行
+
+$$
+\boxed{\begin{aligned}
+C_j&\leftarrow C_j-\frac{a_{1j}}{a_{11}}C_1,\\
+R_j&\leftarrow R_j-\frac{a_{1j}}{a_{11}}R_1.
+\end{aligned}}
+$$
+
+列变换使 $a_{1j}$ 变为 $a_{1j}-(a_{1j}/a_{11})a_{11}=0$。由对称性，相应的行变换也将 $a_{j1}$ 消为零，最终得到
+
+$$
+A\longrightarrow
+\begin{bmatrix}a_{11}&\mathbf 0^{\mathsf T}\\ \mathbf 0&B\end{bmatrix}.
+$$
+
+只需对 $n-1$ 阶实对称矩阵 $B$ 重复上述操作。若当前左上角为零而其他对角元不全为零，则同时交换相应的行和列，将非零对角元移至左上角。
+
+若剩余矩阵的对角元全部为零，而矩阵本身非零，则必存在非零的非对角元 $a_{ij}=a_{ji}$。此时作 $C_i\leftarrow C_i+C_j$ 和 $R_i\leftarrow R_i+R_j$，相应的二阶子矩阵变为
+
+$$
+\begin{aligned}
+\begin{bmatrix}0&a_{ij}\\a_{ij}&0\end{bmatrix}
+&\longrightarrow\begin{bmatrix}a_{ij}&a_{ij}\\a_{ij}&0\end{bmatrix}\\
+&\longrightarrow\begin{bmatrix}2a_{ij}&a_{ij}\\a_{ij}&0\end{bmatrix}.
+\end{aligned}
+$$
+
+由于 $2a_{ij}\ne0$，可将它作为主元继续消元。每处理完一个主元，剩余矩阵的阶数就降低一阶，直至得到对角矩阵或剩余矩阵为零。
+
+在将矩阵化为对角矩阵的同时，还可以求出相应的换元矩阵。设各次列变换依次对应初等矩阵 $E_1,\ldots,E_k$，则经过 $k$ 次初等合同变换后，
+
+$$
+\begin{aligned}
+A_k&=E_k^{\mathsf T}\cdots E_1^{\mathsf T}AE_1\cdots E_k\\
+&=(E_1\cdots E_k)^{\mathsf T}A(E_1\cdots E_k).
+\end{aligned}
+$$
+
+因此换元矩阵为 $\boxed{P=E_1E_2\cdots E_k}$。在 $A$ 下方添上同阶单位矩阵 $I$，列变换作用于整个分块矩阵，行变换仅作用于上半部分。下半部分只经历列变换，最终为 $IE_1\cdots E_k=P$，故
+
+$$
+\boxed{\begin{bmatrix}A\\ \hline I\end{bmatrix}
+\longrightarrow
+\begin{bmatrix}P^{\mathsf T}AP\\ \hline P\end{bmatrix}}.
+$$
+
+当上半部分化为对角矩阵时，下半部分即为线性换元 $\mathbf x=P\mathbf y$ 所需的换元矩阵。
+
+**例**　用初等合同变换法将下列二次型化为标准形。
+
+$$
+\begin{aligned}
+q(\mathbf x)={}&4x_1^2+x_2^2+x_3^2\\
+&+4x_1x_2+4x_1x_3+10x_2x_3.
+\end{aligned}
+$$
+
+以下列出列变换，上半部分同时做对应的行变换。对 $j=2,3$ 依次做 $C_j\leftarrow C_j-\tfrac12C_1$，得
+
+$$
+\begin{bmatrix}
+4&2&2\\2&1&5\\2&5&1\\ \hline
+1&0&0\\0&1&0\\0&0&1
+\end{bmatrix}
+\longrightarrow
+\begin{bmatrix}
+4&0&0\\0&0&4\\0&4&0\\ \hline
+1&-\frac12&-\frac12\\0&1&0\\0&0&1
+\end{bmatrix}.
+$$
+
+剩余的两个对角元均为零。先做 $C_2\leftarrow C_2+C_3$ 得到主元 $8$，再依次做 $C_3\leftarrow C_3-\tfrac12C_2$ 和 $C_3\leftarrow 2C_3$，得
+
+$$
+\begin{bmatrix}
+4&0&0\\0&8&4\\0&4&0\\ \hline
+1&-1&-\frac12\\0&1&0\\0&1&1
+\end{bmatrix}
+\longrightarrow
+\begin{bmatrix}
+4&0&0\\0&8&0\\0&0&-8\\ \hline
+1&-1&0\\0&1&-1\\0&1&1
+\end{bmatrix}.
+$$
+
+由下半部分读出换元矩阵，作换元
+
+$$
+\mathbf x=P\mathbf y,\qquad
+P=\begin{bmatrix}1&-1&0\\0&1&-1\\0&1&1\end{bmatrix}.
+$$
+
+由上半部分得到标准形
+
+$$
+\boxed{q=4y_1^2+8y_2^2-8y_3^2}.
+$$
 
 ## 规范形与惯性定理
 

@@ -3,6 +3,42 @@
   let current
   let frame
   const narrow = window.matchMedia("(width < 1200px)")
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
+  const directoryAnimations = new WeakMap()
+
+  // Quartz toggles the collapsed state itself. Animate the measured list height
+  // after its click handler, including the margins that disappear on collapse.
+  document.addEventListener("click", (event) => {
+    const button = event.target.closest?.(".toc-header, .desktop-explorer")
+    const list = button?.matches(".desktop-explorer")
+      ? button.closest(".explorer")?.querySelector(".explorer-content")
+      : button?.nextElementSibling
+    if (!list?.matches(".toc-content, .explorer-content") || reducedMotion.matches) return
+
+    const measure = () => {
+      const style = getComputedStyle(list)
+      return {
+        height: list.getBoundingClientRect().height + "px",
+        marginTop: style.marginTop,
+        marginBottom: style.marginBottom,
+      }
+    }
+    const start = measure()
+    const previous = directoryAnimations.get(list)
+    previous?.cancel()
+    requestAnimationFrame(() => {
+      if (!list.isConnected) return
+      const end = measure()
+      const animation = list.animate(
+        [{ ...start, visibility: "visible" }, { ...end, visibility: "visible" }],
+        { duration: 300, easing: "ease-in-out" },
+      )
+      directoryAnimations.set(list, animation)
+      animation.onfinish = () => {
+        if (directoryAnimations.get(list) === animation) directoryAnimations.delete(list)
+      }
+    })
+  }, true)
 
   const owners = new WeakMap()
   const oldLabels = new Set([
@@ -297,7 +333,6 @@
       const details = new Set(sectionDetails[a.textContent.trim()]?.split("|"))
       const seen = new Set()
       let row = a.closest("li"),
-        last = row,
         items = []
       for (const el of box.querySelectorAll(".el-p>p,p>strong,li>strong,ol>li")) {
         // A list of properties describes one object, not separate topics.
@@ -338,14 +373,11 @@
         let li = document.createElement("li"),
           l = document.createElement("a")
         li.className = "sub"
-        li.hidden = true
         l.dataset.for = id
         l.href = "#" + encodeURIComponent(id)
         l.textContent = name.startsWith("(3) 二项式微分") ? "二项式微分" : name
         owners.set(l, a)
         li.append(l)
-        last.after(li)
-        last = li
         items.push(li)
         l.onclick = (e) => {
           if (e.ctrlKey || e.metaKey || e.shiftKey) return
@@ -359,6 +391,14 @@
         }
       }
       if (!items.length) continue
+      const group = document.createElement("li")
+      const sublist = document.createElement("ul")
+      group.className = "sub-group"
+      group.hidden = true
+      sublist.className = "sub-list"
+      sublist.append(...items)
+      group.append(sublist)
+      row.after(group)
       let b = document.createElement("button")
       b.className = "branch"
       b.type = "button"
@@ -368,8 +408,8 @@
         '<svg width="13" height="13" viewBox="0 0 16 16"><path d="M5 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
       row.prepend(b)
       b.onclick = () => {
-        let open = items[0].hidden
-        items.forEach((i) => (i.hidden = !open))
+        let open = group.hidden
+        group.hidden = !open
         b.setAttribute("aria-expanded", String(open))
         refresh()
       }
@@ -380,7 +420,7 @@
   document.addEventListener("prenav", () => {
     const list = document.querySelector(".toc ul[data-ready]")
     if (!list) return
-    list.querySelectorAll(".sub, .branch").forEach((node) => node.remove())
+    list.querySelectorAll(".sub-group, .branch").forEach((node) => node.remove())
     delete list.dataset.ready
     document.querySelectorAll("article [data-topic]").forEach((node) => {
       node.removeAttribute("id")
@@ -434,7 +474,7 @@
     }
 
     entries = Array.from(document.querySelectorAll(".toc a[data-for]"), (link) => ({
-      link: link.parentElement.hidden ? owners.get(link) : link,
+      link: link.closest(".sub-group[hidden]") ? owners.get(link) : link,
       heading: document.getElementById(link.dataset.for),
     })).filter(({ heading }) => heading)
     schedule()

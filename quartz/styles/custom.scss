@@ -422,7 +422,7 @@ body {
 
 /* Use the same navigation states when moving between home and notes. */
 .explorer .explorer-content a,
-.toc ul.toc-content.overflow > li > a {
+.toc ul.toc-content.overflow li > a {
   border-radius: 0.5rem;
   transition: background-color 160ms ease, color 160ms ease;
 }
@@ -471,19 +471,19 @@ body {
   }
 }
 
-.toc ul.toc-content.overflow > li > a {
+.toc ul.toc-content.overflow li > a {
   display: block;
   padding-inline: 0.35rem;
 }
 
 @media (hover: hover) {
   .explorer .explorer-content a:hover:not(.active, [aria-current="page"]),
-  .toc ul.toc-content.overflow > li > a:hover:not([aria-current="location"]) {
+  .toc ul.toc-content.overflow li > a:hover:not([aria-current="location"]) {
     background-color: #edf4fb;
   }
 }
 
-.toc ul.toc-content.overflow > li > a[aria-current="location"] {
+.toc ul.toc-content.overflow li > a[aria-current="location"] {
   color: var(--secondary);
   background-color: #e4eff8;
   border-radius: 0.45rem;
@@ -511,7 +511,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .explorer .explorer-content a,
-  .toc ul.toc-content.overflow > li > a,
+  .toc ul.toc-content.overflow li > a,
   .columbina-hero .search .search-prompt > input {
     transition: none;
   }
@@ -663,11 +663,27 @@ article.columbina-note {
   position: relative;
   padding-left: 1.35rem !important;
 }
-.toc ul[data-ready] > li.sub {
-  padding-left: 2.25rem !important;
+.toc ul[data-ready] > li.sub-group {
+  padding-left: 0 !important;
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 300ms ease-in-out, visibility 300ms ease-in-out;
+
+  > .sub-list {
+    min-height: 0;
+    overflow: hidden;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    > li { padding-left: 2.25rem; }
+    > li > a:not([aria-current="location"]) { color: var(--dark); opacity: 0.8; }
+  }
 }
-.toc .sub[hidden] {
-  display: none !important;
+.toc ul[data-ready] > li.sub-group[hidden] {
+  display: grid !important;
+  grid-template-rows: 0fr;
+  visibility: hidden;
 }
 .toc .branch {
   position: absolute;
@@ -683,6 +699,20 @@ article.columbina-note {
 }
 .branch[aria-expanded="true"] svg {
   transform: rotate(90deg);
+}
+.toc .branch svg,
+.toc .toc-header .fold,
+.explorer .desktop-explorer .fold {
+  transition: transform 300ms ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toc ul[data-ready] > li.sub-group,
+  .toc .branch svg,
+  .toc .toc-header .fold,
+  .explorer .desktop-explorer .fold {
+    transition: none;
+  }
 }
 article [data-topic] {
   scroll-margin-top: 16px;

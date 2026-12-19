@@ -608,20 +608,6 @@ $$
 
 这就证明了展开公式。若 $\mathbf b,\mathbf c$ 共线，左端叉积为零。右端在 $\mathbf b=\mathbf 0$ 时显然为零，否则代入 $\mathbf c=k\mathbf b$，两项恰好抵消。
 
-也可用坐标验证。记 $\mathbf u=\mathbf b\times\mathbf c$，由叉积的坐标公式，$\mathbf d$ 的 $x$ 分量为
-
-$$
-\begin{aligned}
-a_yu_z-a_zu_y
-&=a_y(b_xc_y-b_yc_x)\\
-&\quad-a_z(b_zc_x-b_xc_z)\\
-&=b_x(a_yc_y+a_zc_z)\\
-&\quad-c_x(a_yb_y+a_zb_z).
-\end{aligned}
-$$
-
-在两个括号内分别补入 $a_xc_x$ 和 $a_xb_x$，新增的两项 $b_xa_xc_x$ 与 $-c_xa_xb_x$ 恰好抵消。于是该分量等于 $b_x(\mathbf a\cdot\mathbf c)-c_x(\mathbf a\cdot\mathbf b)$。将下标 $x,y,z$ 循环替换，就得到另外两个分量。
-
 若改变运算顺序，先算 $\mathbf a\times\mathbf b$，再与 $\mathbf c$ 作叉积，则由反交换律和上面的展开公式，
 
 $$

@@ -198,11 +198,11 @@ $$
 |\mathbf a|=\sqrt{a_x^2+a_y^2+a_z^2}.
 $$
 
-保持非零矢量的方向不变，把它的模变为 $1$，称为**单位化**。由于数乘使模按乘数的绝对值缩放，只需将 $\mathbf a$ 乘以正数 $1/|\mathbf a|$。所得单位矢量记为 $\widehat{\mathbf a}$。对照方向余弦的计算公式，有
+保持非零矢量的方向不变，把它的模变为 $1$，称为**单位化**。由于数乘使模按乘数的绝对值缩放，只需将 $\mathbf a$ 乘以正数 $1/|\mathbf a|$。所得单位矢量记为 $\mathbf a^{0}$。对照方向余弦的计算公式，有
 
 $$
 \boxed{\begin{aligned}
-\widehat{\mathbf a}
+\mathbf a^{0}
 &=\frac{\mathbf a}{|\mathbf a|}\\
 &=\left(\frac{a_x}{|\mathbf a|},\frac{a_y}{|\mathbf a|},\frac{a_z}{|\mathbf a|}\right)\\
 &=(\cos\alpha,\cos\beta,\cos\gamma).
@@ -224,10 +224,10 @@ $$
 
 数量积的结果是一个实数。若其中至少一个矢量为零，夹角没有定义，此时直接规定数量积为零。
 
-**标量投影**　把 $\mathbf a$ 和非零矢量 $\mathbf b$ 的起点都移到 $O$，记 $\mathbf a=\overrightarrow{OA}$。以 $O$ 为原点、$\mathbf b$ 的方向为正向建立数轴。设 $H$ 是 $A$ 在这条数轴上的正投影，$H$ 的坐标称为 $\mathbf a$ 在 $\mathbf b$ 方向上的标量投影，记为 $p$。当 $\mathbf a\ne\mathbf 0$ 时，由方向角与有向投影的关系，
+**标量投影**　把 $\mathbf a$ 和非零矢量 $\mathbf b$ 的起点都移到 $O$，记 $\mathbf a=\overrightarrow{OA}$。以 $O$ 为原点、$\mathbf b$ 的方向为正向建立数轴。设 $H$ 是 $A$ 在这条数轴上的正投影，$H$ 的坐标称为 $\mathbf a$ 在 $\mathbf b$ 方向上的标量投影，记为 $\operatorname{prj}_{\mathbf b}\mathbf a$，图中简记为 $p$。当 $\mathbf a\ne\mathbf 0$ 时，由方向角与有向投影的关系，
 
 $$
-\boxed{p=|\mathbf a|\cos\theta
+\boxed{\operatorname{prj}_{\mathbf b}\mathbf a=|\mathbf a|\cos\theta
 =\frac{\mathbf a\cdot\mathbf b}{|\mathbf b|}.}
 $$
 
@@ -305,15 +305,17 @@ $$
 
 当 $\mathbf a\perp\mathbf b$ 时，展开 $|\mathbf a+\mathbf b|^2$ 所得的交叉项 $2\mathbf a\cdot\mathbf b$ 为零，于是 $|\mathbf a+\mathbf b|^2=|\mathbf a|^2+|\mathbf b|^2$，这就是勾股定理。代数上常把数量积为零的两个矢量称为**正交**，按此约定零矢量与任意矢量正交，但不能据此给零矢量指定方向。
 
-**矢量投影与正交分解**　沿用标量投影图中的记号，$O$ 是公共起点，$H$ 是 $A$ 在 $\mathbf b$ 所在直线上的垂足。把有向长度 $p$ 乘以单位矢量 $\mathbf b/|\mathbf b|$，就得到从 $O$ 指向 $H$ 的矢量。这个矢量称为 $\mathbf a$ 在 $\mathbf b$ 方向上的矢量投影，记为 $\mathbf a_{\parallel}$。代入 $p=(\mathbf a\cdot\mathbf b)/|\mathbf b|$，得到
+**矢量投影与正交分解**　沿用标量投影图中的记号，$O$ 是公共起点，$H$ 是 $A$ 在 $\mathbf b$ 所在直线上的垂足。将标量投影 $p=\operatorname{prj}_{\mathbf b}\mathbf a$ 乘以单位矢量 $\mathbf b^{0}=\mathbf b/|\mathbf b|$，就得到 $\overrightarrow{OH}$。这个矢量称为 $\mathbf a$ 在 $\mathbf b$ 方向上的矢量投影，记为 $\operatorname{proj}_{\mathbf b}\mathbf a$。当 $\mathbf b\ne\mathbf 0$ 时，
 
 $$
-\boxed{\mathbf a_{\parallel}
-=\frac{\mathbf a\cdot\mathbf b}{|\mathbf b|^2}\mathbf b
-\qquad(\mathbf b\ne\mathbf 0).}
+\boxed{\begin{aligned}
+\operatorname{proj}_{\mathbf b}\mathbf a
+&=(\operatorname{prj}_{\mathbf b}\mathbf a)\mathbf b^{0}\\
+&=\frac{\mathbf a\cdot\mathbf b}{|\mathbf b|^2}\mathbf b.
+\end{aligned}}
 $$
 
-剩余部分 $\mathbf a_{\perp}=\overrightarrow{HA}=\mathbf a-\mathbf a_{\parallel}$ 满足
+记 $\mathbf a_{\parallel}=\operatorname{proj}_{\mathbf b}\mathbf a$，则剩余部分 $\mathbf a_{\perp}=\overrightarrow{HA}=\mathbf a-\mathbf a_{\parallel}$ 满足
 
 $$
 \begin{aligned}
@@ -397,7 +399,7 @@ $$
 将这个平面上的投影记为 $P(\mathbf b)$。由正交分解，
 
 $$
-P(\mathbf b)=\mathbf b-
+P(\mathbf b)=\mathbf b-\operatorname{proj}_{\mathbf a}\mathbf b=\mathbf b-
 \frac{\mathbf b\cdot\mathbf a}{|\mathbf a|^2}\mathbf a.
 $$
 
@@ -468,10 +470,10 @@ $$
 **有向高度与体积**　把三个矢量的起点都移到 $O$，以它们为棱作平行六面体。先设 $\mathbf a,\mathbf b$ 不共线。它们张成的平行四边形是底面，面积为 $S=|\mathbf a\times\mathbf b|$。沿叉积方向取单位法矢量
 
 $$
-\widehat{\mathbf n}=\frac{\mathbf a\times\mathbf b}{|\mathbf a\times\mathbf b|}.
+\mathbf n^{0}=\frac{\mathbf a\times\mathbf b}{|\mathbf a\times\mathbf b|}.
 $$
 
-侧棱 $\mathbf c$ 在这个方向上的标量投影 $h_s=\mathbf c\cdot\widehat{\mathbf n}$ 称为有向高度。把 $\mathbf a\times\mathbf b=S\widehat{\mathbf n}$ 代入定义，便有
+侧棱 $\mathbf c$ 在这个方向上的标量投影 $h_s=\operatorname{prj}_{\mathbf n^{0}}\mathbf c=\mathbf c\cdot\mathbf n^{0}$ 称为有向高度。把 $\mathbf a\times\mathbf b=S\mathbf n^{0}$ 代入定义，便有
 
 $$
 [\mathbf a,\mathbf b,\mathbf c]=S h_s.
@@ -544,7 +546,7 @@ $$
 \boxed{V_{OABC}=\frac16|[\mathbf a,\mathbf b,\mathbf c]|.}
 $$
 
-**二重矢量积**　连续做两次叉积，所得结果仍是矢量。先算 $\mathbf b\times\mathbf c$，再用 $\mathbf a$ 与它作叉积，所得矢量垂直于 $\mathbf b\times\mathbf c$。当 $\mathbf b,\mathbf c$ 不共线时，结果就在它们确定的平面内，可以用这两个矢量表示。
+**二重矢量积**　连续做两次叉积，所得结果仍是矢量。先算 $\mathbf b\times\mathbf c$，再用 $\mathbf a$ 与它作叉积，展开公式为
 
 $$
 \boxed{\begin{aligned}
@@ -554,7 +556,59 @@ $$
 \end{aligned}}
 $$
 
-为求出这两个系数，记 $\mathbf u=\mathbf b\times\mathbf c$。由叉积的坐标公式，所求矢量的 $x$ 分量为
+设 $\mathbf b,\mathbf c$ 不共线，将三个矢量的起点移到 $O$。记 $\mathbf b,\mathbf c$ 确定的平面为 $\Pi$，令 $\mathbf n=\mathbf b\times\mathbf c$。则 $\mathbf n$ 垂直于 $\Pi$，其模 $S=|\mathbf n|$ 为以 $\mathbf b,\mathbf c$ 为邻边的平行四边形面积。
+
+<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px"><img src="./space-figures/triple-projection.svg" alt="空间视图：A 在平面 Π 上的垂足为 H，绿色 OH 是矢量 a 的投影，橙色 d 为二重矢量积" width="360" style="display:block;flex:1 1 290px;min-width:0;max-width:min(100%,420px);height:auto;margin:0"><img src="./space-figures/triple-rotation.svg" alt="从法矢量正向看向 O，OH 顺时针旋转 90 度得到 OR，坐标由 (p,q) 变为 (q,−p)，再乘以面积 S 得到 d" width="360" style="display:block;flex:1 1 290px;min-width:0;max-width:min(100%,420px);height:auto;margin:0"></div>
+
+设 $\mathbf a=\overrightarrow{OA}$，$H$ 为 $A$ 在 $\Pi$ 上的垂足。将 $\mathbf a$ 分解为平行于平面的分量 $\mathbf a_{\parallel}=\overrightarrow{OH}$ 和垂直于平面的分量 $\mathbf a_{\perp}=\overrightarrow{HA}$。由于 $\mathbf a_{\perp}\times\mathbf n=\mathbf 0$，记 $\mathbf n^0=\mathbf n/S$，则
+
+$$
+\begin{aligned}
+\mathbf d&=\mathbf a\times(\mathbf b\times\mathbf c)\\
+&=(\mathbf a_{\parallel}+\mathbf a_{\perp})\times\mathbf n\\
+&=\mathbf a_{\parallel}\times\mathbf n\\
+&=S(\mathbf a_{\parallel}\times\mathbf n^0).
+\end{aligned}
+$$
+
+结果垂直于 $\mathbf n$，因而在平面 $\Pi$ 内，可以用 $\mathbf b,\mathbf c$ 线性表示。由于 $\mathbf a_{\parallel}\perp\mathbf n^0$ 且 $|\mathbf n^0|=1$，与 $\mathbf n^0$ 作叉积不改变投影的长度。结合右手定则，图中的过程可以分为三步。
+
+1. 投影　将 $\mathbf a$ 正投影到 $\Pi$ 上，得到 $\overrightarrow{OH}$。
+2. 旋转　从 $\mathbf n$ 的正向朝 $O$ 观察，将 $\overrightarrow{OH}$ 顺时针旋转 $90^\circ$，得到 $\overrightarrow{OR}$。
+3. 缩放　将 $\overrightarrow{OR}$ 乘以面积 $S$，得到 $\mathbf d=S\overrightarrow{OR}$。
+
+若 $\mathbf a$ 垂直于平面，投影为零，二重矢量积也为零。
+
+为推导展开公式，在 $\Pi$ 内取 $\mathbf e_1=\mathbf b^0$，再取垂直于 $\mathbf e_1$ 且指向 $\mathbf c$ 所在一侧的单位矢量 $\mathbf e_2$。在这组正交单位基下，设
+
+$$
+\begin{aligned}
+\mathbf b&=B\mathbf e_1,\\
+\mathbf c&=u\mathbf e_1+v\mathbf e_2,\\
+\mathbf a_{\parallel}&=p\mathbf e_1+q\mathbf e_2.
+\end{aligned}
+$$
+
+其中 $B=|\mathbf b|$，$v>0$ 为平行四边形的高，故 $S=Bv$。顺时针旋转 $90^\circ$ 时，$\mathbf e_1$ 变为 $-\mathbf e_2$，$\mathbf e_2$ 变为 $\mathbf e_1$，因此坐标由 $(p,q)$ 变为 $(q,-p)$。再乘以 $S$，得
+
+$$
+\mathbf d=Bv(q\mathbf e_1-p\mathbf e_2).
+$$
+
+另一方面，$\mathbf a_{\perp}$ 与 $\mathbf b,\mathbf c$ 均垂直，故计算数量积时只需取 $\mathbf a_{\parallel}$，得到 $\mathbf a\cdot\mathbf b=Bp$ 和 $\mathbf a\cdot\mathbf c=up+vq$。于是
+
+$$
+\begin{aligned}
+&(\mathbf a\cdot\mathbf c)\mathbf b
+-(\mathbf a\cdot\mathbf b)\mathbf c\\
+&=(up+vq)B\mathbf e_1-Bp(u\mathbf e_1+v\mathbf e_2)\\
+&=Bv(q\mathbf e_1-p\mathbf e_2)=\mathbf d.
+\end{aligned}
+$$
+
+这就证明了展开公式。若 $\mathbf b,\mathbf c$ 共线，左端叉积为零。右端在 $\mathbf b=\mathbf 0$ 时显然为零，否则代入 $\mathbf c=k\mathbf b$，两项恰好抵消。
+
+也可用坐标验证。记 $\mathbf u=\mathbf b\times\mathbf c$，由叉积的坐标公式，$\mathbf d$ 的 $x$ 分量为
 
 $$
 \begin{aligned}
@@ -566,9 +620,9 @@ a_yu_z-a_zu_y
 \end{aligned}
 $$
 
-在两个括号内分别补入 $a_xc_x$ 和 $a_xb_x$，新增的两项 $b_xa_xc_x$ 与 $-c_xa_xb_x$ 恰好抵消。于是该分量等于 $b_x(\mathbf a\cdot\mathbf c)-c_x(\mathbf a\cdot\mathbf b)$。将下标 $x,y,z$ 循环替换，就得到另外两个分量。这个推导对 $\mathbf b,\mathbf c$ 共线的情形也成立。
+在两个括号内分别补入 $a_xc_x$ 和 $a_xb_x$，新增的两项 $b_xa_xc_x$ 与 $-c_xa_xb_x$ 恰好抵消。于是该分量等于 $b_x(\mathbf a\cdot\mathbf c)-c_x(\mathbf a\cdot\mathbf b)$。将下标 $x,y,z$ 循环替换，就得到另外两个分量。
 
-若先计算 $\mathbf a\times\mathbf b$，再与 $\mathbf c$ 作叉积，就得到 $(\mathbf a\times\mathbf b)\times\mathbf c$。为使用刚推导的展开公式，先交换外层叉积的两个因子，把括号移到右侧，同时在式前加负号。于是
+若改变运算顺序，先算 $\mathbf a\times\mathbf b$，再与 $\mathbf c$ 作叉积，则由反交换律和上面的展开公式，
 
 $$
 \begin{aligned}
@@ -704,11 +758,12 @@ $$
 
 特别地，两平面垂直当且仅当 $\mathbf n_1\cdot\mathbf n_2=0$。
 
-**点到平面的距离**　设平面 $\Pi$ 的方程为 $Ax+By+Cz+D=0$，法矢量为 $\mathbf n=(A,B,C)$。设 $Q(x_q,y_q,z_q)$ 为已知点，$H$ 为它在平面 $\Pi$ 上的垂足。在平面上任取一点 $P_0$，把 $\overrightarrow{P_0Q}$ 分解为平面内的 $\overrightarrow{P_0H}$ 和垂直于平面的 $\overrightarrow{HQ}$。取单位法矢量 $\widehat{\mathbf n}=\mathbf n/|\mathbf n|$。由于 $\overrightarrow{P_0H}$ 在平面内，它与 $\widehat{\mathbf n}$ 的数量积为零。因此 $\overrightarrow{P_0Q}$ 沿法线方向的标量投影完全来自 $\overrightarrow{HQ}$。记这个投影为 $\delta$，则
+**点到平面的距离**　设平面 $\Pi$ 的方程为 $Ax+By+Cz+D=0$，法矢量为 $\mathbf n=(A,B,C)$。设 $Q(x_q,y_q,z_q)$ 为已知点，$H$ 为它在平面 $\Pi$ 上的垂足。在平面上任取一点 $P_0$，把 $\overrightarrow{P_0Q}$ 分解为平面内的 $\overrightarrow{P_0H}$ 和垂直于平面的 $\overrightarrow{HQ}$。取单位法矢量 $\mathbf n^{0}=\mathbf n/|\mathbf n|$。由于 $\overrightarrow{P_0H}$ 在平面内，它与 $\mathbf n^{0}$ 的数量积为零。因此 $\overrightarrow{P_0Q}$ 沿法线方向的标量投影完全来自 $\overrightarrow{HQ}$。记这个投影为 $\delta$，则
 
 $$
 \begin{aligned}
-\delta&=\overrightarrow{P_0Q}\cdot\widehat{\mathbf n}\\
+\delta&=\operatorname{prj}_{\mathbf n}\overrightarrow{P_0Q}\\
+&=\overrightarrow{P_0Q}\cdot\mathbf n^{0}\\
 &=\frac{\mathbf n\cdot\overrightarrow{P_0Q}}
 {|\mathbf n|}.
 \end{aligned}
@@ -716,7 +771,7 @@ $$
 
 <div style="text-align:center"><img src="./space-figures/foot.svg" alt="Q 到平面的垂足为 H，向量 HQ 沿法线，点 Q 与对称点 Q′ 到 H 等距" width="420" style="display:block;max-width:100%;height:auto;margin-inline:auto"></div>
 
-由于 $\overrightarrow{HQ}$ 沿法线方向，$\overrightarrow{HQ}=\delta\widehat{\mathbf n}$。单位法矢量的模为 $1$，故 $HQ=|\delta|$。称 $\delta$ 为有向距离。$\delta>0$ 时，$Q$ 在法矢量指向的一侧。$\delta<0$ 时，$Q$ 在另一侧。$\delta=0$ 时，$Q$ 就在平面上。
+由于 $\overrightarrow{HQ}$ 沿法线方向，$\overrightarrow{HQ}=\delta\mathbf n^{0}$。单位法矢量的模为 $1$，故 $HQ=|\delta|$。称 $\delta$ 为有向距离。$\delta>0$ 时，$Q$ 在法矢量指向的一侧。$\delta<0$ 时，$Q$ 在另一侧。$\delta=0$ 时，$Q$ 就在平面上。
 
 将 $\mathbf n\cdot\overrightarrow{P_0Q}$ 按坐标展开，利用 $Ax_0+By_0+Cz_0=-D$ 得
 
@@ -739,12 +794,12 @@ $$
 
 对平面上任意一点 $R$，有 $QR^2=QH^2+HR^2$，所以 $QH$ 确实是点 $Q$ 到平面上各点距离的最小值。
 
-**垂足与对称点**　记 $Q,H$ 及 $Q$ 关于平面的对称点 $Q'$ 的位置矢量分别为 $\mathbf q,\mathbf h,\mathbf q'$。由于 $\overrightarrow{HQ}=\delta\widehat{\mathbf n}$，从 $Q$ 减去这一位移到达垂足，再减去一次到达对称点。因此
+**垂足与对称点**　记 $Q,H$ 及 $Q$ 关于平面的对称点 $Q'$ 的位置矢量分别为 $\mathbf q,\mathbf h,\mathbf q'$。由于 $\overrightarrow{HQ}=\delta\mathbf n^{0}$，从 $Q$ 减去这一位移到达垂足，再减去一次到达对称点。因此
 
 $$
 \boxed{\begin{aligned}
-\mathbf h&=\mathbf q-\delta\widehat{\mathbf n},\\
-\mathbf q'&=\mathbf q-2\delta\widehat{\mathbf n}.
+\mathbf h&=\mathbf q-\delta\mathbf n^{0},\\
+\mathbf q'&=\mathbf q-2\delta\mathbf n^{0}.
 \end{aligned}}
 $$
 
@@ -895,7 +950,7 @@ $$
 若还要求垂足，只需将 $\overrightarrow{AQ}$ 正投影到 $\mathbf v$ 的方向上，即
 
 $$
-\overrightarrow{AH}=
+\overrightarrow{AH}=\operatorname{proj}_{\mathbf v}\overrightarrow{AQ}=
 \frac{\overrightarrow{AQ}\cdot\mathbf v}{|\mathbf v|^2}\mathbf v.
 $$
 
@@ -1007,7 +1062,7 @@ $$
 
 **直线在平面上的正投影**　把直线上每一点向平面作正投影，所有垂足组成的集合就是这条直线的正投影。求这个集合时，可以分别处理直线上的一个点和直线的方向。
 
-先求 $P_0$ 的垂足 $H_0$。沿用「平面」中有向距离的记号，$P_0$ 到平面的有向距离为 $\delta_0=F_0/|\mathbf n|$。设 $P_0,H_0$ 的位置矢量分别为 $\mathbf r_0,\mathbf h_0$，把 $\widehat{\mathbf n}=\mathbf n/|\mathbf n|$ 代入垂足公式，得
+先求 $P_0$ 的垂足 $H_0$。沿用「平面」中有向距离的记号，$P_0$ 到平面的有向距离为 $\delta_0=F_0/|\mathbf n|$。设 $P_0,H_0$ 的位置矢量分别为 $\mathbf r_0,\mathbf h_0$，把 $\mathbf n^{0}=\mathbf n/|\mathbf n|$ 代入垂足公式，得
 
 $$
 \mathbf h_0=\mathbf r_0-
@@ -1017,7 +1072,7 @@ $$
 下图中取 $\overrightarrow{P_0P_1}=\mathbf v$，将 $P_1$ 的垂足记为 $H_1$。从方向矢量 $\mathbf v$ 中减去沿法线方向的分量，留下平面内的分量 $\overrightarrow{H_0H_1}$
 
 $$
-\boxed{\mathbf v_{\parallel}=\mathbf v-
+\boxed{\mathbf v_{\parallel}=\mathbf v-\operatorname{proj}_{\mathbf n}\mathbf v=\mathbf v-
 \frac{\mathbf v\cdot\mathbf n}{|\mathbf n|^2}\mathbf n.}
 $$
 

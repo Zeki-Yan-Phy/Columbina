@@ -717,3 +717,21 @@ article.columbina-note {
 article [data-topic] {
   scroll-margin-top: 16px;
 }
+
+article .triple-vector-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 420px));
+  justify-content: center;
+  gap: 12px;
+
+  > img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+  }
+
+  @media (max-width: 699px) {
+    grid-template-columns: minmax(0, 420px);
+  }
+}

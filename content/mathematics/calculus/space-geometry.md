@@ -558,7 +558,7 @@ $$
 
 设 $\mathbf b,\mathbf c$ 不共线，将三个矢量的起点移到 $O$。记 $\mathbf b,\mathbf c$ 确定的平面为 $\Pi$，令 $\mathbf n=\mathbf b\times\mathbf c$。则 $\mathbf n$ 垂直于 $\Pi$，其模 $S=|\mathbf n|$ 为以 $\mathbf b,\mathbf c$ 为邻边的平行四边形面积。
 
-<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px"><img src="./space-figures/triple-projection.svg" alt="空间视图：A 在平面 Π 上的垂足为 H，绿色 OH 是矢量 a 的投影，橙色 d 为二重矢量积" width="360" style="display:block;flex:1 1 290px;min-width:0;max-width:min(100%,420px);height:auto;margin:0"><img src="./space-figures/triple-rotation.svg" alt="从法矢量正向看向 O，OH 顺时针旋转 90 度得到 OR，坐标由 (p,q) 变为 (q,−p)，再乘以面积 S 得到 d" width="360" style="display:block;flex:1 1 290px;min-width:0;max-width:min(100%,420px);height:auto;margin:0"></div>
+<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px"><img src="./space-figures/triple-projection.svg" alt="空间视图：A 在平面 Π 上的垂足为 H，绿色 OH 是矢量 a 的投影" width="360" style="display:block;flex:1 1 290px;min-width:0;max-width:min(100%,420px);height:auto;margin:0"><img src="./space-figures/triple-rotation.svg" alt="从法矢量正向看向 O，OH 顺时针旋转 90 度得到 OR，坐标由 (p,q) 变为 (q,−p)，再乘以面积 S 得到 d" width="360" style="display:block;flex:1 1 290px;min-width:0;max-width:min(100%,420px);height:auto;margin:0"></div>
 
 设 $\mathbf a=\overrightarrow{OA}$，$H$ 为 $A$ 在 $\Pi$ 上的垂足。将 $\mathbf a$ 分解为平行于平面的分量 $\mathbf a_{\parallel}=\overrightarrow{OH}$ 和垂直于平面的分量 $\mathbf a_{\perp}=\overrightarrow{HA}$。由于 $\mathbf a_{\perp}\times\mathbf n=\mathbf 0$，记 $\mathbf n^0=\mathbf n/S$，则
 

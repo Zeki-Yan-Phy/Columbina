@@ -111,7 +111,7 @@ export default (() => {
 
         <link rel="icon" href={iconPath} />
         <script src={joinSegments(baseDir, "static/columbina-flight.js")} defer data-persist="true"></script>
-        <script src={joinSegments(baseDir, "static/columbina-toc.js")} defer data-persist="true"></script>
+        <script src={joinSegments(baseDir, "static/columbina-toc.js?v=1100")} defer data-persist="true"></script>
         <script src={joinSegments(baseDir, "static/columbina-inline-math.js")} defer data-persist="true"></script>
         <meta name="description" content={description} />
         <meta name="generator" content="Quartz" />

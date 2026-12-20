@@ -163,6 +163,41 @@ function addGlobalPageResources(ctx: BuildCtx, componentResources: ComponentReso
   // Config values are written into the generated scripts as JSON string literals (`<` escaped),
   // never spliced into code or nested string templates (#2571).
   const js = (value: unknown) => JSON.stringify(String(value)).replace(/</g, "\\u003c")
+  componentResources.afterDOMLoaded.push(`
+    (() => {
+      const compactLayout = matchMedia("(width < 1100px)");
+      const sidebarExplorer = () => document.querySelector('.page[data-frame="default"] .sidebar.left .explorer');
+      let readingPosition = null;
+      const resetCompactMenu = () => {
+        const explorer = sidebarExplorer();
+        if (explorer) delete explorer.dataset.compactMenu;
+        readingPosition = null;
+      };
+      document.addEventListener("nav", resetCompactMenu);
+      document.addEventListener("render", resetCompactMenu);
+      document.addEventListener("click", (event) => {
+        const toggle = event.target.closest?.('.page[data-frame="default"] .sidebar.left .mobile-explorer');
+        if (!compactLayout.matches || !toggle) return;
+        const open = toggle.getAttribute("aria-expanded") === "true";
+        if (open) readingPosition = { left: window.scrollX, top: window.scrollY };
+        toggle.closest(".explorer").dataset.compactMenu = open ? "open" : "closed";
+        if (!open && readingPosition) {
+          window.scrollTo({ ...readingPosition, behavior: "instant" });
+          readingPosition = null;
+        }
+      });
+      compactLayout.addEventListener("change", () => {
+        const explorer = sidebarExplorer();
+        if (!explorer) return;
+        resetCompactMenu();
+        explorer.classList.toggle("collapsed", compactLayout.matches);
+        for (const toggle of explorer.querySelectorAll(".explorer-toggle")) {
+          toggle.setAttribute("aria-expanded", String(!compactLayout.matches));
+        }
+        document.documentElement.classList.remove("mobile-no-scroll");
+      });
+    })();
+  `)
   const analytics = cfg.analytics
 
   if (analytics?.provider === "google") {

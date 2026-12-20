@@ -2,7 +2,7 @@
   let entries = []
   let current
   let frame
-  const narrow = window.matchMedia("(width < 1200px)")
+  const narrow = window.matchMedia("(width < 1100px)")
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
   const directoryAnimations = new WeakMap()
 

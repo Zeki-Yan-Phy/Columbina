@@ -567,6 +567,78 @@ $$
 
 **四个基本子空间的正交关系** 对实矩阵 $A$，$\mathrm{Row}(A)$ 与 $\mathrm{Null}(A)$ 在 $\mathbb{R}^n$ 中互为正交补；$\mathrm{Col}(A)$ 与 $\mathrm{Null}(A^T)$ 在 $\mathbb{R}^m$ 中互为正交补。
 
+**最小二乘解**　对实线性方程组 $A\mathbf x=\mathbf b$，设 $A$ 为 $m\times n$ 矩阵，记残差向量为 $\mathbf r=\mathbf b-A\mathbf x$。使残差长度 $\|\mathbf r\|$ 最小的 $\mathbf x$ 称为最小二乘解，记为 $\hat{\mathbf x}$。长度非负，最小化它等价于最小化它的平方
+
+$$
+\|\mathbf r\|^2=\sum_{i=1}^m\left(b_i-\sum_{j=1}^n a_{ij}x_j\right)^2.
+$$
+
+记 $W=\operatorname{Col}(A)$。由于 $A\mathbf x$ 是 $A$ 的各列的线性组合，当 $\mathbf x$ 取遍 $\mathbb R^n$ 时，$A\mathbf x$ 恰好取遍 $W$。因此，求最小二乘解等价于在列空间中寻找距离 $\mathbf b$ 最近的向量。
+
+由正交投影定理，令 $\mathbf p=\operatorname{proj}_W\mathbf b$，则 $\mathbf b-\mathbf p\in W^\perp$。任取 $\mathbf y\in W$，由于 $\mathbf p-\mathbf y\in W$，故 $\mathbf b-\mathbf p$ 与 $\mathbf p-\mathbf y$ 正交。由勾股定理
+
+$$
+\begin{aligned}
+\|\mathbf b-\mathbf y\|^2
+&=\|(\mathbf b-\mathbf p)+(\mathbf p-\mathbf y)\|^2\\
+&=\|\mathbf b-\mathbf p\|^2+\|\mathbf p-\mathbf y\|^2\\
+&\geqslant\|\mathbf b-\mathbf p\|^2.
+\end{aligned}
+$$
+
+等号成立当且仅当 $\mathbf y=\mathbf p$。因此，$\mathbf p$ 是列空间中距离 $\mathbf b$ 最近的唯一向量。又因 $\mathbf p\in\operatorname{Col}(A)$，必有 $\hat{\mathbf x}$ 使 $A\hat{\mathbf x}=\mathbf p$。所以最小二乘解总是存在，且恰好是下列方程的解
+
+$$
+\boxed{A\hat{\mathbf x}=\operatorname{proj}_W\mathbf b.}
+$$
+
+若原方程组有解，则 $\mathbf b\in W$，其正交投影就是自身，此时最小二乘解就是原方程组的解。
+
+由 $\operatorname{Col}(A)^\perp=\operatorname{Null}(A^{\mathsf T})$，残差 $\mathbf b-A\hat{\mathbf x}$ 与列空间正交，等价于它属于 $A^{\mathsf T}$ 的零空间，即
+
+$$
+A^{\mathsf T}(\mathbf b-A\hat{\mathbf x})=\mathbf 0.
+$$
+
+展开并移项，得到**正规方程**
+
+$$
+\boxed{A^{\mathsf T}A\hat{\mathbf x}=A^{\mathsf T}\mathbf b.}
+$$
+
+反过来，若 $\hat{\mathbf x}$ 满足正规方程，则残差与列空间正交，而 $A\hat{\mathbf x}\in W$，故 $A\hat{\mathbf x}$ 正是 $\mathbf b$ 在 $W$ 上的正交投影。因此，正规方程的解恰好是原方程组的全部最小二乘解。
+
+若 $A$ 列满秩，即 $r(A)=n$，则对任意非零向量 $\mathbf z$，都有 $A\mathbf z\ne\mathbf 0$，从而
+
+$$
+\begin{aligned}
+\mathbf z^{\mathsf T}A^{\mathsf T}A\mathbf z
+&=(A\mathbf z)^{\mathsf T}(A\mathbf z)\\
+&=\|A\mathbf z\|^2>0.
+\end{aligned}
+$$
+
+因此齐次方程 $A^{\mathsf T}A\mathbf z=\mathbf 0$ 只有零解，故 $A^{\mathsf T}A$ 可逆，最小二乘解唯一，且
+
+$$
+\boxed{\hat{\mathbf x}=(A^{\mathsf T}A)^{-1}A^{\mathsf T}\mathbf b.}
+$$
+
+将其代入 $A\hat{\mathbf x}$，便得到
+
+$$
+\operatorname{proj}_W\mathbf b
+=A(A^{\mathsf T}A)^{-1}A^{\mathsf T}\mathbf b.
+$$
+
+对任意 $\mathbf b$，若 $P\mathbf b=\operatorname{proj}_W\mathbf b$，则称 $P$ 为到 $W$ 上的**正交投影矩阵**。当 $A$ 列满秩时，
+
+$$
+\boxed{P=A(A^{\mathsf T}A)^{-1}A^{\mathsf T}.}
+$$
+
+若 $A$ 不列满秩，投影 $\mathbf p$ 仍然唯一，但方程 $A\mathbf x=\mathbf p$ 有解且 $r(A)<n$，故最小二乘解有无穷多个。若 $A\ne\mathbf 0$，可从 $A$ 中选取极大线性无关列组构成矩阵 $B$。由于 $B$ 列满秩且 $\operatorname{Col}(B)=W$，可在投影矩阵公式中用 $B$ 代替 $A$，先求出 $\mathbf p=P\mathbf b$，再解 $A\mathbf x=\mathbf p$。若 $A=\mathbf 0$，则 $P=\mathbf 0$，任意 $\mathbf x\in\mathbb R^n$ 都是最小二乘解。
+
 **瑞利商** 设 $A$ 是 $n$ 阶矩阵，$x$ 是 $n$ 维非零列向量。定义 $A$ 关于 $x$ 的瑞利商（Rayleigh quotient）为
 
 $$

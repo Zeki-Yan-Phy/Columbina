@@ -91,42 +91,14 @@ r(A) = r(\bar A) < n &\Longleftrightarrow \text{无穷多解，自由未知量 }
 \end{cases}}
 $$
 
-增广矩阵只多出一列，至多增加一个主元。若秩增加，新增主元只能出现在增广列，对应的方程为 $0=c$（$c\ne0$），产生矛盾。若两秩相等，记公共的秩为 $r$，则不存在矛盾行。每给定一组自由未知量的值，回代就能唯一确定其余 $r$ 个未知量。这解释了为什么 $r=n$ 时只有一个解，而 $r<n$ 时有无穷多解。
+增广矩阵只多出一列，至多增加一个主元。若秩增加，新增主元只能出现在增广列，对应的方程为 $0=c$（$c\ne0$），产生矛盾。当方程组无解时，可以利用最小二乘法寻找使各方程误差平方和最小的近似解，具体见[最小二乘解](./vector-spaces.md#正交基正交投影与正交补-最小二乘解)。
+
+若两秩相等，记公共的秩为 $r$，则不存在矛盾行。每给定一组自由未知量的值，回代就能唯一确定其余 $r$ 个未知量。这解释了为什么 $r=n$ 时只有一个解，而 $r<n$ 时有无穷多解。
 
 **超定与亚定方程组**
 
-1. **超定方程组**（$m>n$，方程数多于未知量）一般无解。若 $r(A)=n$，称 $A$ **列满秩**。在方程组有解的前提下，解集维数为 $n-r(A)$，故列满秩时解唯一，$r(A)<n$ 时有无穷多解。无解时，常用最小二乘法寻找使各方程误差的平方和最小的近似解。
+1. **超定方程组**（$m>n$，方程数多于未知量）一般无解。若 $r(A)=n$，称 $A$ **列满秩**。在方程组有解的前提下，解集维数为 $n-r(A)$，故列满秩时解唯一，$r(A)<n$ 时有无穷多解。
 1. **亚定方程组**（$m<n$，方程数少于未知量）：$r(A)\le m<n$，故不可能唯一解；要么无解，要么有无穷多解。
-
-**最小二乘解**　对实线性方程组，记残差向量为 $\mathbf r=\mathbf b-A\mathbf x$。使残差长度 $\|\mathbf r\|$ 最小的 $\mathbf x$ 称为最小二乘解。长度非负，最小化它等价于最小化它的平方
-
-$$
-\|\mathbf r\|^2=\sum_{i=1}^m\left(b_i-\sum_{j=1}^n a_{ij}x_j\right)^2.
-$$
-
-设 $\boldsymbol\alpha_j$ 是 $A$ 的第 $j$ 列。固定其余未知量，只把 $x_j$ 增加 $t$，残差变为 $\mathbf r-t\boldsymbol\alpha_j$。用 $\|\mathbf u\|^2=\mathbf u^{\mathsf T}\mathbf u$ 展开得
-
-$$
-\|\mathbf r-t\boldsymbol\alpha_j\|^2
-=\|\mathbf r\|^2-2t\boldsymbol\alpha_j^{\mathsf T}\mathbf r
-+t^2\|\boldsymbol\alpha_j\|^2.
-$$
-
-若原来的平方和最小，右端关于 $t$ 的导数在 $t=0$ 处为零。因此每一列都满足 $\boldsymbol\alpha_j^{\mathsf T}\mathbf r=0$。将这些等式合写为 $A^{\mathsf T}(\mathbf b-A\mathbf x)=\mathbf0$，移项得**正规方程**
-
-$$
-\boxed{A^{\mathsf T}A\mathbf x=A^{\mathsf T}\mathbf b}.
-$$
-
-为什么满足正规方程就能使误差最小？$A$ 的各列的全部线性组合构成它的**列空间**。对实列向量，$\mathbf u^{\mathsf T}\mathbf v=0$ 表示两者正交。残差与每一列正交，因而也与列空间中的任意向量 $A\mathbf h$ 正交。若把解 $\mathbf x$ 改为 $\mathbf x+\mathbf h$，由勾股定理
-
-$$
-\|\mathbf r-A\mathbf h\|^2=\|\mathbf r\|^2+\|A\mathbf h\|^2\geq\|\mathbf r\|^2.
-$$
-
-所以 $A\mathbf x$ 是列空间中离 $\mathbf b$ 最近的点，称为 $\mathbf b$ 在列空间上的**正交投影**。不同的 $\mathbf x$ 可能给出同一个投影。
-
-若 $A$ 列满秩，即 $r(A)=n$，则对任意非零向量 $\mathbf z$，有 $\mathbf z^{\mathsf T}A^{\mathsf T}A\mathbf z=\|A\mathbf z\|^2>0$。因此 $A^{\mathsf T}A$ 的齐次方程只有零解，正规方程的解唯一。
 
 ## 线性方程组的解结构
 

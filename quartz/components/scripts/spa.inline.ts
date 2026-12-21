@@ -92,6 +92,26 @@ function pushEntry(url: URL) {
   shownKey = entryKey()
 }
 
+// Resolve anchors after the TOC and fonts have settled, on navigation and
+// when opening a bookmarked or shared link directly.
+function scrollToAnchorAfterLayout(url: URL) {
+  if (!url.hash) return
+  const key = entryKey()
+  const align = () => {
+    requestAnimationFrame(() => {
+      void document.fonts.ready.then(() => {
+        requestAnimationFrame(() => {
+          if (entryKey() !== key || location.href !== url.href) return
+          const target = document.getElementById(decodeURIComponent(url.hash.slice(1)))
+          target?.scrollIntoView({ behavior: "instant" })
+        })
+      })
+    })
+  }
+  if (document.readyState === "complete") align()
+  else window.addEventListener("load", align, { once: true })
+}
+
 function saveScroll() {
   clearTimeout(saveTimer)
   saveTimer = undefined
@@ -220,6 +240,7 @@ async function _navigate(url: URL, isBack: boolean = false) {
   renderedPath = window.location.pathname
 
   notifyNav(getFullSlug(window))
+  if (!isBack && finalUrl.hash) scrollToAnchorAfterLayout(finalUrl)
   delete announcer.dataset.persist
 }
 
@@ -314,6 +335,7 @@ function createRouter() {
 
 createRouter()
 notifyNav(getFullSlug(window))
+if (savedScroll() === undefined) scrollToAnchorAfterLayout(new URL(location.href))
 
 if (!customElements.get("route-announcer")) {
   const attrs = {

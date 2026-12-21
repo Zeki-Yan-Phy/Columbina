@@ -102,7 +102,7 @@ $$
 \mathbf{r}_2=\mathbf{r}_c-\frac{m_1}{M_{\text{tot}}}\mathbf{r}
 $$
 
-**推导（相对运动方程）**：
+**<span id="二体相对运动方程">推导（相对运动方程）</span>**：
 
 1. **写出两体的牛顿方程**：因 $\mathbf{F}_{21}=-\mathbf{F}_{12}$，
 

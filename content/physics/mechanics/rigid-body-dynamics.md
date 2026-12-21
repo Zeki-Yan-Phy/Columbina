@@ -639,7 +639,7 @@ $$
 
 **推导**：$L_z=\sum_i(\boldsymbol{\rho}_i\times m_i\mathbf{v}_i)_z$。各质点的带符号贡献为 $m_ir_{i\perp}^2\omega$，求和得 $I\omega$；再对 $t$ 求导，$\frac{dL_z}{dt}=I\dot\omega=I\beta=\tau_z$。
 
-**冲量矩定理（定轴形式）**：合外力矩沿转轴的分量 $\tau_z$ 对时间的积分，称为合外力对该轴的冲量矩。将 $dL_z/dt=\tau_z$ 在 $[t_1,t_2]$ 上积分，得
+**<span id="定轴冲量矩定理">冲量矩定理（定轴形式）</span>**：合外力矩沿转轴的分量 $\tau_z$ 对时间的积分，称为合外力对该轴的冲量矩。将 $dL_z/dt=\tau_z$ 在 $[t_1,t_2]$ 上积分，得
 
 $$
 \boxed{\int_{t_1}^{t_2}\tau_z\,dt=L_z(t_2)-L_z(t_1)}.

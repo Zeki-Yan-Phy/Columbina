@@ -264,7 +264,7 @@ $$
 
 若这个线性组合等于零向量，逐个比较分量就得到所有 $a_i=0$。因此这组向量线性无关且能够张成 $\mathbb R^n$，称为标准基。将它们按列排列，恰好得到单位矩阵 $[\mathbf e_1\ \cdots\ \mathbf e_n]=I_n$。
 
-**过渡矩阵**　设旧基为 $\mathcal E=(\boldsymbol{\varepsilon}_1,\ldots,\boldsymbol{\varepsilon}_r)$，新基为 $\mathcal H=(\boldsymbol{\eta}_1,\ldots,\boldsymbol{\eta}_r)$。每个新基向量都能由旧基唯一表示。对于第 $j$ 个新基向量，写成
+**<span id="过渡矩阵定义">过渡矩阵</span>**　设旧基为 $\mathcal E=(\boldsymbol{\varepsilon}_1,\ldots,\boldsymbol{\varepsilon}_r)$，新基为 $\mathcal H=(\boldsymbol{\eta}_1,\ldots,\boldsymbol{\eta}_r)$。每个新基向量都能由旧基唯一表示。对于第 $j$ 个新基向量，写成
 
 $$
 \boldsymbol{\eta}_j=p_{1j}\boldsymbol{\varepsilon}_1+\cdots+p_{rj}\boldsymbol{\varepsilon}_r.

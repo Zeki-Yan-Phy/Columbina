@@ -9,7 +9,7 @@ source: mechanics_notes.tex
 source_start_line: 478
 ---
 
-本节除特别说明的二体结果外，公式采用固定中心质量 $M$、运动质点质量 $m$ 的模型；一般二体问题可按约化质量一条中的替换使用。
+本节除特别说明的二体结果外，公式采用固定中心质量 $M$、运动质点质量 $m$ 的模型；一般二体问题可按“二体问题与约化质量”中的替换使用。
 
 ## 万有引力定律
 
@@ -95,13 +95,7 @@ $$
 \mathbf{r}_c=\frac{m_1\mathbf{r}_1+m_2\mathbf{r}_2}{M_{\text{tot}}},\qquad \mathbf{r}=\mathbf{r}_1-\mathbf{r}_2
 $$
 
-**约化质量**（折合质量）定义为
-
-$$
-\boxed{\mu=\frac{m_1m_2}{m_1+m_2},\qquad \frac1\mu=\frac1{m_1}+\frac1{m_2}}
-$$
-
-反过来可解出
+由这两个坐标反解两质点的位置，得
 
 $$
 \mathbf{r}_1=\mathbf{r}_c+\frac{m_2}{M_{\text{tot}}}\mathbf{r},\qquad
@@ -122,7 +116,7 @@ $$
    \ddot{\mathbf{r}}=\frac{\mathbf{F}_{12}}{m_1}+\frac{\mathbf{F}_{12}}{m_2}=\left(\frac1{m_1}+\frac1{m_2}\right)\mathbf{F}_{12}
    $$
 
-1. **用约化质量收尾**：由 $\dfrac1\mu=\dfrac1{m_1}+\dfrac1{m_2}$，
+1. **引入约化质量**：由[约化质量的定义](./particle-systems.md#约化质量)可知， $\dfrac1\mu=\dfrac1{m_1}+\dfrac1{m_2}$，
 
    $$
    \boxed{\mu\ddot{\mathbf{r}}=\mathbf{F}_{12}}

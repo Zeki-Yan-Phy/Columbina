@@ -33,11 +33,32 @@ $$
 对非零振幅的解，$A$ 是离平衡位置的最大距离，称为**振幅**。$\omega_0 t+\varphi$ 称为**相位**，说明振动处于一个周期的哪个阶段，给定振幅后可确定当时的位移和速度。$t=0$ 时的相位 $\varphi$ 称为初相位。角频率 $\omega_0$ 是相位对时间的变化率。完成一次全振动所需的时间称为周期 $T$，单位时间内完成的振动次数称为频率 $f$。相位每增加 $2\pi$ 完成一次全振动，故 $T=2\pi/\omega_0$、$f=1/T$。若 $x(0)=x_0$、$\dot x(0)=v_0$，代入通解及其导数得
 
 $$
-C_1=x_0,\quad C_2=v_0/\omega_0,\quad
+\begin{gathered}
+C_1=x_0,\quad C_2=v_0/\omega_0,\\
 A\cos\varphi=x_0,\quad -A\omega_0\sin\varphi=v_0.
+\end{gathered}
 $$
 
 所以 $A=\sqrt{x_0^2+(v_0/\omega_0)^2}$，初相位由正弦和余弦共同定象限。若 $A=0$，质点静止在平衡位置。
+
+**位移、速度与加速度的相位关系**　记 $\psi=\omega_0t+\varphi$，对位移 $x=A\cos\psi$ 依次求导，得
+
+$$
+\begin{aligned}
+v&=-A\omega_0\sin\psi\\
+&=A\omega_0\cos(\psi+\pi/2),\\
+a&=-A\omega_0^2\cos\psi\\
+&=A\omega_0^2\cos(\psi+\pi).
+\end{aligned}
+$$
+
+速度的相位比位移超前 $\pi/2$，加速度的相位比位移超前 $\pi$，即加速度与位移反相。速率和加速度大小的最大值分别为
+
+$$
+\boxed{v_{\max}=A\omega_0,\qquad a_{\max}=A\omega_0^2}.
+$$
+
+质点经过平衡位置时，速率最大，加速度为零。到达振动两端时，速度为零，加速度大小最大，方向指向平衡位置。
 
 **典型模型** 水平弹簧振子的回复力为 $-kx$。竖直悬挂时，设伸长量 $s$ 向下为正，则 $m\ddot s=mg-ks$，取 $x=s-mg/k$ 后仍得 $m\ddot x=-kx$。复摆是能绕固定水平轴摆动的刚体。设质量 $m$、悬轴到质心的距离 $\ell_c>0$、对悬轴的转动惯量 $I$，以竖直向下为角度零点。重力的力臂为 $\ell_c|\sin\theta|$，力矩指向平衡方向，故轴向力矩为 $-mg\ell_c\sin\theta$。列转动方程，再在小角度近似下除以 $I$，得
 
@@ -47,6 +68,24 @@ I\ddot\theta=-mg\ell_c\sin\theta,\qquad
 $$
 
 这里使用 $\sin\theta\simeq\theta$，角度以弧度计。单摆对应 $I=m\ell^2$、$\ell_c=\ell$，因此 $\omega_0\simeq\sqrt{g/\ell}$；其沿弧线的位移为 $s=\ell\theta$，切向重力近似为 $-(mg/\ell)s$。
+
+扭摆由悬挂在弹性细丝下的刚体构成，刚体可绕细丝所在的竖直轴转动。在扭转角较小的弹性范围内，细丝产生的回复力矩与扭转角成正比，方向与角位移相反，即 $\tau=-\kappa\theta$。其中 $\kappa$ 为扭转系数，表示单位扭转角对应的回复力矩大小。
+
+设刚体对转轴的转动惯量为 $I$。重力对竖直转轴的力矩为零，忽略阻尼，由定轴转动方程得
+
+$$
+I\ddot\theta=-\kappa\theta,\qquad
+\ddot\theta+\frac{\kappa}{I}\theta=0.
+$$
+
+与简谐振动方程比较，得
+
+$$
+\boxed{\omega_0=\sqrt{\frac{\kappa}{I}},\qquad
+T=2\pi\sqrt{\frac I\kappa}}.
+$$
+
+扭摆的回复力矩来自细丝的弹性形变，因此在这一模型中，周期与重力加速度无关。
 
 **简谐振动的描述方法**
 
@@ -74,23 +113,46 @@ $$
 U(x)=-\int_0^xF(s)\,ds=\int_0^xks\,ds=\tfrac12 kx^2.
 $$
 
-由 $x=A\cos(\omega_0t+\varphi)$ 求导，得 $v=-A\omega_0\sin(\omega_0t+\varphi)$。将位移和速度分别代入 $U=kx^2/2$ 和 $E_k=mv^2/2$，利用 $m\omega_0^2=k$，有
+记振动相位为 $\psi=\omega_0t+\varphi$。将位移 $x=A\cos\psi$ 和速度 $v=-A\omega_0\sin\psi$ 分别代入势能和动能的表达式，利用 $m\omega_0^2=k$，得
 
 $$
 \begin{aligned}
-E_k&=\tfrac12 kA^2\sin^2(\omega_0t+\varphi),&
-U&=\tfrac12 kA^2\cos^2(\omega_0t+\varphi),\\
-E&=\tfrac12 kA^2.&&
+U&=\tfrac12 kA^2\cos^2\psi,\\
+E_k&=\tfrac12 kA^2\sin^2\psi,\\
+E&=E_k+U=\tfrac12 kA^2.
 \end{aligned}
 $$
 
-动能、势能各以 $T/2$ 为周期，平均值均为 $E/2$。由 $E_k=E-U$ 得 $|v|=\omega_0\sqrt{A^2-x^2}$，速度的正负还由运动方向决定。
+由二倍角公式，
+
+$$
+\begin{aligned}
+E_k&=\tfrac E2[1-\cos(2\omega_0t+2\varphi)],\\
+U&=\tfrac E2[1+\cos(2\omega_0t+2\varphi)].
+\end{aligned}
+$$
+
+动能与势能交替增减，变化角频率均为 $2\omega_0$，故变化周期均为 $T/2$。一个振动周期内，余弦项的平均值为零，即
+
+$$
+\frac1T\int_0^T\cos(2\omega_0t+2\varphi)\,dt=0.
+$$
+
+因此
+
+$$
+\boxed{\overline{E_k}=\overline U=\frac E2}.
+$$
+
+由 $E_k=E-U$ 得 $|v|=\omega_0\sqrt{A^2-x^2}$，速度的正负还由运动方向决定。
 
 **稳定平衡附近的小振动** 对一维保守系统，若 $U'(x_0)=0$ 且 $U''(x_0)>0$，取 $\xi=x-x_0$，则
 
 $$
-U(x_0+\xi)\simeq U(x_0)+\tfrac12 U''(x_0)\xi^2,\qquad
+\begin{gathered}
+U(x_0+\xi)\simeq U(x_0)+\tfrac12 U''(x_0)\xi^2,\\
 F\simeq-U''(x_0)\xi.
+\end{gathered}
 $$
 
 力的线性项来自 $F=-U'(x_0+\xi)\simeq-U''(x_0)\xi$，代入 $m\ddot\xi=F$，得 $\ddot\xi+[U''(x_0)/m]\xi\simeq0$。因此小振动满足 $\boxed{\omega_0^2=U''(x_0)/m}$（线性近似）。圆轨道的径向小振动使用相同方法，只需换成有效势 $U_{\mathrm{eff}}$。
@@ -112,7 +174,45 @@ $$
 \boxed{A^2=A_1^2+A_2^2+2A_1A_2\cos(\varphi_2-\varphi_1)} .
 $$
 
-合初相位是 $\widetilde A$ 的辐角（$\widetilde A\ne0$）。反过来，
+当 $\widetilde A\ne0$ 时，合振动的初相位 $\varphi$ 是合复振幅的辐角。将复振幅相加的关系写成
+
+$$
+Ae^{i\varphi}=A_1e^{i\varphi_1}+A_2e^{i\varphi_2}.
+$$
+
+由欧拉公式，分别比较两边的实部和虚部，得
+
+$$
+\begin{aligned}
+A\cos\varphi&=A_1\cos\varphi_1+A_2\cos\varphi_2,\\
+A\sin\varphi&=A_1\sin\varphi_1+A_2\sin\varphi_2.
+\end{aligned}
+$$
+
+当 $A\cos\varphi\ne0$ 时，用第二式除以第一式，得
+
+$$
+\boxed{\tan\varphi=\frac{A_1\sin\varphi_1+A_2\sin\varphi_2}
+{A_1\cos\varphi_1+A_2\cos\varphi_2}}.
+$$
+
+初相位所在的象限由正弦和余弦的符号共同确定。若合振幅为零，合振动的初相位没有确定意义。
+
+记相位差为 $\delta=\varphi_2-\varphi_1$，由合振幅公式可得
+
+| 相位关系 | 相位差（模 $2\pi$） | 合振幅 |
+| --- | --- | --- |
+| 同相 | $0$ | $A_1+A_2$ |
+| 反相 | $\pi$ | $\lvert A_1-A_2\rvert$ |
+| 相差四分之一周期 | $\pm\pi/2$ | $\sqrt{A_1^2+A_2^2}$ |
+
+由于 $-1\le\cos\delta\le1$，合振幅的取值范围为
+
+$$
+\boxed{|A_1-A_2|\le A\le A_1+A_2}.
+$$
+
+若要将一个振动分解，利用恒等式
 $A\cos(\omega t+\varphi)=A\cos\varphi\cos\omega t-A\sin\varphi\sin\omega t$，
 可把振动分解成两个相位差为 $\pi/2$ 的分量。
 
@@ -142,21 +242,84 @@ $$
 \gamma=\frac b{2m},\quad \omega_0=\sqrt{\frac km}.
 $$
 
-$\gamma$ 是衰减常数。欠阻尼时，振幅包络经过 $1/\gamma$ 衰减为原来的 $1/e$。代入试解 $e^{rt}$ 并约去非零指数因子，得特征方程 $r^2+2\gamma r+\omega_0^2=0$，故特征根为 $r=-\gamma\pm\sqrt{\gamma^2-\omega_0^2}$。
+$\gamma$ 是衰减常数。代入试解 $e^{rt}$ 并约去非零指数因子，得特征方程 $r^2+2\gamma r+\omega_0^2=0$，故特征根为 $r=-\gamma\pm\sqrt{\gamma^2-\omega_0^2}$。
 
-1. **欠阻尼**（$\gamma<\omega_0$） $x=Ae^{-\gamma t}\cos(\omega_dt+\varphi)$，其中 $\omega_d=\sqrt{\omega_0^2-\gamma^2}$。
+1. **欠阻尼**（$\gamma<\omega_0$）　特征根为一对共轭复根 $r=-\gamma\pm i\omega_d$，其中 $\omega_d=\sqrt{\omega_0^2-\gamma^2}$ 为阻尼振动角频率，故
+
+   $$
+   x=Ae^{-\gamma t}\cos(\omega_dt+\varphi).
+   $$
+
+   振幅包络为 $Ae^{-\gamma t}$。时间每增加 $1/\gamma$，指数因子就乘以 $e^{-1}$，因此包络衰减为原来的 $1/e$。
+
+   余弦因子的相位每增加 $2\pi$，质点就完成一次往复运动。所需的时间称为准周期，
+
+   $$
+   \boxed{T_d=\frac{2\pi}{\omega_d}=\frac{2\pi}{\sqrt{\omega_0^2-\gamma^2}}}.
+   $$
+
+   由于 $\omega_d<\omega_0$，准周期大于无阻尼振动的固有周期。经过一个准周期，余弦因子恢复原值，而振幅继续衰减，故 $x(t+T_d)=e^{-\gamma T_d}x(t)$。因此欠阻尼振动不具有严格的周期性。
 
 1. **临界阻尼**（$\gamma=\omega_0$） $x=(C_1+C_2t)e^{-\gamma t}$，对应重复实根。
 
 1. **过阻尼**（$\gamma>\omega_0$） $x=C_1e^{r_1t}+C_2e^{r_2t}$，两个实根都为负，运动无周期振荡。
 
-**品质因数** $Q$ 衡量储存能量相对于每周期耗散能量的大小。线性阻尼模型中
+**阻尼振动的能量衰减**　对机械能 $E=\frac12m\dot x^2+\frac12kx^2$ 求时间导数，利用运动方程 $m\ddot x+kx=-b\dot x$，得
+
+$$
+\begin{aligned}
+\frac{dE}{dt}&=m\dot x\ddot x+kx\dot x\\
+&=\dot x(m\ddot x+kx)\\
+&=-b\dot x^2\le0.
+\end{aligned}
+$$
+
+机械能的减少来自阻尼力做负功。对于欠阻尼振动，将 $x(t+T_d)=e^{-\gamma T_d}x(t)$ 两边对时间求导，得
+
+$$
+\dot x(t+T_d)=e^{-\gamma T_d}\dot x(t).
+$$
+
+经过一个准周期，位移与速度均变为原来的 $e^{-\gamma T_d}$ 倍。势能与动能分别正比于位移和速度的平方，故
+
+$$
+\boxed{E(t+T_d)=E(t)e^{-2\gamma T_d}}.
+$$
+
+每经过一个准周期，机械能都乘以同一因子 $e^{-2\gamma T_d}$。连续经过 $n$ 个准周期，便有
+
+$$
+E(t+nT_d)=E(t)e^{-2\gamma nT_d}.
+$$
+
+这一关系比较的是振动相位相同的各个时刻。记一个准周期内损失的机械能为 $\Delta E=E(t)-E(t+T_d)$，则
+
+$$
+\frac{\Delta E}{E(t)}=1-e^{-2\gamma T_d}.
+$$
+
+弱阻尼时，$\gamma T_d\ll1$，利用 $e^{-x}\simeq1-x$，得 $\Delta E/E(t)\simeq2\gamma T_d$。此时机械能在一个准周期内变化很小，其周期平均值近似按 $e^{-2\gamma t}$ 衰减。
+
+**品质因数**　品质因数 $Q$ 衡量振动系统储存能量相对于耗散能量的大小。在线性阻尼模型中，定义
 
 $$
 \boxed{Q=\frac{\omega_0}{2\gamma}=\frac{m\omega_0}{b}}.
 $$
 
-方程乘以 $m\dot x$ 得 $\dot E=-b\dot x^2$。弱阻尼下，周期平均能量近似按 $e^{-2\gamma t}$ 衰减，一个周期内的相对损失约为 $2\gamma T$。用 $T\simeq2\pi/\omega_0$ 得 $Q\simeq2\pi E/\Delta E$，其中 $\Delta E$ 是每周期损失的能量。
+弱阻尼时，$T_d\simeq2\pi/\omega_0$，故
+
+$$
+\frac{\Delta E}{E}\simeq2\gamma T_d
+\simeq\frac{4\pi\gamma}{\omega_0}=\frac{2\pi}{Q}.
+$$
+
+因此
+
+$$
+\boxed{Q\simeq2\pi\frac E{\Delta E}}.
+$$
+
+品质因数越大，每个周期内损失的机械能占比越小。
 
 ## 受迫振动、稳态解与共振
 
@@ -186,8 +349,10 @@ $$
 写 $\widetilde X=A_se^{-i\delta}$。对等式取模求振幅，对复位移取实部，得到
 
 $$
-\boxed{A_s=\frac{F_0/m}{\sqrt{(\omega_0^2-\Omega^2)^2+4\gamma^2\Omega^2}}},
-\qquad x_s=A_s\cos(\Omega t-\delta).
+\begin{gathered}
+\boxed{A_s=\frac{F_0/m}{\sqrt{(\omega_0^2-\Omega^2)^2+4\gamma^2\Omega^2}}},\\
+x_s=A_s\cos(\Omega t-\delta).
+\end{gathered}
 $$
 
 相位滞后 $\delta$ 是 $\omega_0^2-\Omega^2+2i\gamma\Omega$ 的辐角，由实部和虚部定象限。低频时 $\delta$ 接近零，$\Omega=\omega_0$ 时实部为零且虚部为正，故 $\delta=\pi/2$，高频时 $\delta$ 趋近 $\pi$。
@@ -203,6 +368,65 @@ D'(\Omega)&=-4\Omega(\omega_0^2-\Omega^2)+8\gamma^2\Omega\\
 $$
 
 若 $0<\gamma<\omega_0/\sqrt2$，$D'$ 在正根两侧由负变正，所以位移振幅在 $\boxed{\Omega_{\mathrm p}=\sqrt{\omega_0^2-2\gamma^2}}$ 达到峰值。若 $\gamma\ge\omega_0/\sqrt2$，则 $D'(\Omega)>0$ 对所有 $\Omega>0$ 成立，故没有非零频率的位移振幅峰。$\Omega_{\mathrm p}$ 是驱动频率扫描中的振幅峰值位置，$\omega_d$ 是欠阻尼自由振动角频率，$\omega_0$ 是无阻尼固有角频率。
+
+**速度共振**　仍取 $b>0$。对稳态位移 $x_s=A_s\cos(\Omega t-\delta)$ 求导，得
+
+$$
+v_s=-\Omega A_s\sin(\Omega t-\delta).
+$$
+
+速度振幅为 $V_s=\Omega A_s$。代入稳态位移振幅公式，再将分子、分母同除以 $\Omega>0$，得
+
+$$
+\begin{aligned}
+V_s&=\frac{F_0\Omega/m}
+{\sqrt{(\omega_0^2-\Omega^2)^2+4\gamma^2\Omega^2}}\\
+&=\frac{F_0/m}
+{\sqrt{(\omega_0^2/\Omega-\Omega)^2+4\gamma^2}}.
+\end{aligned}
+$$
+
+固定驱动力振幅 $F_0$，当 $\omega_0^2/\Omega-\Omega=0$ 时，分母最小，速度振幅达到最大值，称为速度共振。解得
+
+$$
+\boxed{\Omega_{\mathrm v}=\omega_0,\qquad
+V_{\max}=\frac{F_0}{2m\gamma}=\frac{F_0}{b}}.
+$$
+
+此时位移相对于驱动力滞后 $\pi/2$，而速度相对于位移超前 $\pi/2$，因此速度与驱动力同相。
+
+**平均功率与功率共振**　驱动力的瞬时功率为 $P(t)=F(t)v(t)$。将受迫振动方程 $m\ddot x+b\dot x+kx=F(t)$ 两边乘以 $\dot x$，得
+
+$$
+m\ddot x\dot x+kx\dot x+b\dot x^2=F(t)\dot x.
+$$
+
+前两项之和正是机械能的时间变化率，故
+
+$$
+\frac{dE}{dt}+bv^2=P(t).
+$$
+
+稳态振动经过一个驱动周期 $T=2\pi/\Omega$ 后，位移和速度均恢复原值，机械能也恢复原值，因此
+
+$$
+\overline{\frac{dE}{dt}}=\frac{E(t+T)-E(t)}T=0.
+$$
+
+对功率关系取周期平均，得 $\overline P=b\overline{v^2}$。这表明稳态下驱动力提供的平均功率恰好补偿阻尼消耗的平均功率。稳态速度按正弦规律变化，故 $\overline{v^2}=V_s^2/2$，于是
+
+$$
+\boxed{\overline P=\frac12 bV_s^2}.
+$$
+
+平均功率与速度振幅的平方成正比，二者同时达到最大值。平均功率达到最大值的现象称为功率共振。由 $V_{\max}=F_0/b$，得
+
+$$
+\boxed{\Omega_{\mathrm P}=\omega_0,\qquad
+\overline P_{\max}=\frac{F_0^2}{2b}}.
+$$
+
+在驱动力振幅恒定的线性阻尼模型中，速度共振与功率共振均发生在固有角频率处。存在非零频率的位移共振峰时，其对应的角频率则小于固有角频率。
 
 若严格无阻尼且 $\Omega=\omega_0$，由
 
@@ -220,36 +444,160 @@ $$
 两个质量均为 $m$ 的物块在光滑水平直线上运动。各物块分别通过劲度为 $k$ 的弹簧连接外侧固定端，两物块之间用劲度为 $k_c$ 的弹簧连接。记两物块相对平衡位置的位移为 $x_1,x_2$，统一取向右为正。中间弹簧的长度改变量为 $x_2-x_1$，对左、右物块的附加力分别为 $k_c(x_2-x_1)$、$-k_c(x_2-x_1)$。平衡时的各作用力已经抵消，所以
 
 $$
-m\ddot x_1=-kx_1+k_c(x_2-x_1),\qquad
+\begin{gathered}
+m\ddot x_1=-kx_1+k_c(x_2-x_1),\\
 m\ddot x_2=-kx_2-k_c(x_2-x_1).
+\end{gathered}
 $$
 
 将位移项移到左边并按系数排列，得
 
 $$
-m\ddot{\mathbf x}+K\mathbf x=0,\qquad
+\begin{gathered}
+m\ddot{\mathbf x}+K\mathbf x=0,\\
 K=\begin{bmatrix}k+k_c&-k_c\\-k_c&k+k_c\end{bmatrix},
 \quad \mathbf x=\begin{bmatrix}x_1\\x_2\end{bmatrix}.
+\end{gathered}
 $$
 
-为求简正模态，令 $\mathbf x=\mathbf a\cos(\omega t+\varphi)$，则 $\ddot{\mathbf x}=-\omega^2\mathbf x$。代入并比较余弦的系数，得 $K\mathbf a=m\omega^2\mathbf a$。矩阵作用在同相和反相方向时分别有
+**简正模态的求解**　在简正模态下，两个物块的位移具有相同的简谐时间因子，故设
 
 $$
-K\begin{bmatrix}1\\1\end{bmatrix}
-=k\begin{bmatrix}1\\1\end{bmatrix},
-\qquad
-K\begin{bmatrix}1\\-1\end{bmatrix}
-=(k+2k_c)\begin{bmatrix}1\\-1\end{bmatrix}.
+\mathbf x=\mathbf a\cos(\omega t+\varphi),\qquad
+\mathbf a=\begin{bmatrix}a_1\\a_2\end{bmatrix}.
 $$
 
-因而两模态的角频率满足
+$a_1,a_2$ 的绝对值给出两物块的振幅，符号决定它们的位移方向是否相同。由 $\ddot{\mathbf x}=-\omega^2\mathbf x$，代入运动方程并比较余弦项的系数，得
 
 $$
-\omega_{+}^2=\frac{k}{m},\qquad
-\omega_{-}^2=\frac{k+2k_c}{m}.
+K\mathbf a=m\omega^2\mathbf a,\qquad
+(K-m\omega^2I)\mathbf a=\mathbf0.
 $$
 
-在两条正交模态方向上投影初始位移和初始速度，各自解一个简谐方程，再将两模态叠加即可还原实际运动。
+这里 $I$ 为二阶单位矩阵。若 $\mathbf a=\mathbf0$，两物块均静止在平衡位置。要使系统发生振动，该齐次线性方程组必须有非零解，因此系数行列式为零：
+
+$$
+\begin{vmatrix}
+k+k_c-m\omega^2&-k_c\\
+-k_c&k+k_c-m\omega^2
+\end{vmatrix}=0.
+$$
+
+展开并利用平方差公式，得
+
+$$
+\begin{aligned}
+(k+k_c-m\omega^2)^2-k_c^2&=0,\\
+(k-m\omega^2)(k+2k_c-m\omega^2)&=0.
+\end{aligned}
+$$
+
+故两个简正模态的角频率分别为
+
+$$
+\boxed{\omega_+=\sqrt{\frac km},\qquad
+\omega_-=\sqrt{\frac{k+2k_c}{m}}}.
+$$
+
+1. 同相模态。将 $m\omega_+^2=k$ 代回特征方程组，得 $k_c(a_1-a_2)=0$。由于 $k_c>0$，有 $a_1=a_2$，可取
+
+   $$
+   \mathbf a_+=\begin{bmatrix}1\\1\end{bmatrix},\quad K\mathbf a_+=k\mathbf a_+.
+   $$
+
+   两物块始终具有相同的位移，中间弹簧的长度不变，因此不产生附加回复力。
+
+2. 反相模态。将 $m\omega_-^2=k+2k_c$ 代回特征方程组，得 $-k_c(a_1+a_2)=0$。因此 $a_1=-a_2$，可取
+
+   $$
+   \mathbf a_-=\begin{bmatrix}1\\-1\end{bmatrix},\quad K\mathbf a_-=(k+2k_c)\mathbf a_-.
+   $$
+
+   两物块的位移大小相等、方向相反。中间弹簧的长度改变量大小为单个物块位移大小的两倍，因而产生附加回复力，使反相模态的频率高于同相模态。
+
+**简正坐标与运动方程的解耦**　两个模态向量的内积为 $1\times1+1\times(-1)=0$，因此它们相互正交。两个非零正交向量线性无关，故任意位移向量均可唯一分解为
+
+$$
+\mathbf x=q_+\begin{bmatrix}1\\1\end{bmatrix}
++q_-\begin{bmatrix}1\\-1\end{bmatrix}.
+$$
+
+$q_+,q_-$ 分别表示两个模态对实际位移的贡献，称为简正坐标。比较两边的分量，得
+
+$$
+x_1=q_++q_-,\qquad x_2=q_+-q_-.
+$$
+
+同相模态对两个位移的贡献相同，反相模态的贡献恰好相反。因此两式相加消去 $q_-$，相减消去 $q_+$，得
+
+$$
+\boxed{q_+=\frac{x_1+x_2}{2},\qquad q_-=\frac{x_1-x_2}{2}}.
+$$
+
+将原来的两个运动方程相加，中间弹簧的作用力相互抵消，得
+
+$$
+m(\ddot x_1+\ddot x_2)=-k(x_1+x_2).
+$$
+
+将第一个运动方程减去第二个，得
+
+$$
+m(\ddot x_1-\ddot x_2)=-(k+2k_c)(x_1-x_2).
+$$
+
+分别代入简正坐标的定义，利用两个模态的角频率公式，得
+
+$$
+\boxed{\begin{aligned}
+\ddot q_++\omega_+^2q_+&=0,\\
+\ddot q_-+\omega_-^2q_-&=0.
+\end{aligned}}
+$$
+
+原方程中每个物块的加速度都与两个物块的位移有关。引入简正坐标后，每个方程只包含一个未知函数，可以分别求解。这一过程称为解耦。
+
+**一般运动与初始条件**　设两物块的初始位移和初始速度分别为
+
+$$
+\begin{aligned}
+x_1(0)&=x_{10},&x_2(0)&=x_{20},\\
+\dot x_1(0)&=v_{10},&\dot x_2(0)&=v_{20}.
+\end{aligned}
+$$
+
+由简正坐标的定义及其时间导数，得
+
+$$
+\begin{aligned}
+q_+(0)&=\frac{x_{10}+x_{20}}2,\\
+q_-(0)&=\frac{x_{10}-x_{20}}2,\\
+\dot q_+(0)&=\frac{v_{10}+v_{20}}2,\\
+\dot q_-(0)&=\frac{v_{10}-v_{20}}2.
+\end{aligned}
+$$
+
+这相当于将初始位移和初始速度分别在两个正交模态方向上分解。两个简正坐标分别满足简谐振动方程，利用前面由初始条件确定简谐振动解的方法，得
+
+$$
+\begin{aligned}
+q_+(t)&=q_+(0)\cos\omega_+t\\
+&\quad+\frac{\dot q_+(0)}{\omega_+}\sin\omega_+t,\\
+q_-(t)&=q_-(0)\cos\omega_-t\\
+&\quad+\frac{\dot q_-(0)}{\omega_-}\sin\omega_-t.
+\end{aligned}
+$$
+
+最后将两个模态叠加，得到两物块的实际运动：
+
+$$
+\boxed{\begin{aligned}
+x_1(t)&=q_+(t)+q_-(t),\\
+x_2(t)&=q_+(t)-q_-(t).
+\end{aligned}}
+$$
+
+当某一简正坐标的初始值和初始速度同时为零时，该模态始终不参与振动。若另一模态被激发，系统就只按该模态振动。一般初始条件下，两种模态同时存在，每个物块的运动都是两个不同频率的简谐振动的叠加。
 
 ## 机械波与波动方程
 
@@ -270,9 +618,11 @@ $$
 **传播时延**：设原点的振动为 $y(0,t)=A\cos(\omega t+\varphi)$，其中 $A$ 为振幅，$\omega$ 为角频率，$\varphi$ 为初相位。若波以速率 $c>0$ 沿 $+x$ 方向传播且波形保持不变，则 $x>0$ 处在时刻 $t$ 的位移等于原点在较早时刻 $t-x/c$ 的位移。因此
 
 $$
-\boxed{y(x,t)=A\cos\!\left[\omega\!\left(t-\frac{x}{c}\right)+\varphi\right]
-=A\cos(\omega t-kx+\varphi)},\qquad k=\frac{\omega}{c}.
+\boxed{\begin{aligned}y(x,t)&=A\cos\!\left[\omega\!\left(t-\frac{x}{c}\right)+\varphi\right]\\
+&=A\cos(\omega t-kx+\varphi)\end{aligned}}
 $$
+
+其中 $k=\frac{\omega}{c}$。
 
 波数 $k$ 是沿传播方向单位长度内的相位变化量的大小。若波沿 $-x$ 方向传播，余弦中的空间项改为 $+kx$。
 
@@ -343,7 +693,40 @@ $$
 \boxed{P=-\mathcal T(\partial_x y)(\partial_t y).}
 $$
 
-对振幅为 $A$ 的简谐右行波，$\partial_t y=-c\partial_x y$、$\mathcal T=\mu c^2$，故 $e_k=e_p$，$P=c(e_k+e_p)$。代入 $y=A\cos(\omega t-kx)$，得 $e_k+e_p=\mu\omega^2A^2\sin^2(\omega t-kx)$。正弦平方在一周期内的平均值是 $1/2$，故 $\overline e=\mu\omega^2A^2/2$、$\overline P=c\,\overline e$。这里 $P$ 是整根弦通过该位置传输的功率，右端的 $ce$ 的单位也是 $\mathrm W$。
+对简谐右行波 $y=A\cos(\omega t-kx)$，记 $\psi=\omega t-kx$，则
+
+$$
+\partial_t y=-A\omega\sin\psi,\qquad
+\partial_x y=Ak\sin\psi.
+$$
+
+由 $\omega=ck$ 和 $\mathcal T=\mu c^2$，代入弦元的动能和势能线密度公式，得
+
+$$
+\begin{aligned}
+e_k&=\tfrac12\mu A^2\omega^2\sin^2\psi,\\
+e_p&=\tfrac12\mathcal T A^2k^2\sin^2\psi=e_k.
+\end{aligned}
+$$
+
+单个弹簧振子的势能取决于它偏离平衡位置的距离，弦元的弹性势能则取决于弦的局部斜率。对这列行波，$\partial_t y=-c\partial_x y$，所以弦元的动能和势能同步变化。弦元经过平衡位置时，速率和斜率的绝对值均最大，两种能量同时达到最大值。弦元位于波峰或波谷时，两者均为零。
+
+弦元与相邻部分通过张力做功交换能量。将 $\partial_x y=-(\partial_t y)/c$ 代入能流公式，得
+
+$$
+\begin{aligned}
+e&=e_k+e_p=\mu A^2\omega^2\sin^2\psi,\\
+P&=\frac{\mathcal T}{c}(\partial_t y)^2
+=\mu c(\partial_t y)^2=ce.
+\end{aligned}
+$$
+
+这里 $P$ 是通过弦上该位置的功率，$ce$ 的单位为 $\mathrm W$。正弦平方在一个周期内的平均值为 $1/2$，故
+
+$$
+\overline e=\tfrac12\mu\omega^2A^2,\qquad
+\overline P=c\,\overline e.
+$$
 
 **平面行波的能流密度** 对均匀、无耗散、无色散介质中的单一平面行波，能量随波沿单位方向 $\hat{\mathbf s}$ 以速率 $c$ 传输。取垂直于 $\hat{\mathbf s}$ 的面积微元 $\mathrm dS$。短时间 $\mathrm dt$ 内通过它的能量，等于其上游长度为 $c\,\mathrm dt$ 的薄层所含的能量，近似为 $u\,c\,\mathrm dt\,\mathrm dS$。除以时间和面积，取极限得瞬时能流密度。对周期波再取一周期的时间平均，得
 
@@ -357,11 +740,23 @@ $$
 
 波面是同一时刻相位相同的点构成的曲面。均匀各向同性介质中，传播方向沿波面的法线，表示传播方向的曲线称为波线。波面为平面或球面的波分别称为平面波或球面波。惠更斯原理把已有波面上的各点视为发出子波的源，稍后时刻的波面由子波的包络给出。
 
+**球面波的强度**　设点波源在均匀、各向同性的介质中持续向各个方向均匀辐射，平均功率为 $\overline P$。在稳定传播且没有吸收和反射时，由能量守恒，穿过任一以波源为球心的球面的平均功率都等于 $\overline P$。
+
+半径为 $r$ 的球面面积为 $4\pi r^2$，能流沿球面法线向外，且球面上各处的波强相同，故 $\overline P=4\pi r^2\mathcal I(r)$，即
+
+$$
+\boxed{\mathcal I(r)=\frac{\overline P}{4\pi r^2}}.
+$$
+
+距离增大到原来的两倍，同一功率分布到四倍的面积上，波强便降为原来的四分之一。
+
 1. **反射定律** 波到达界面后返回原介质的现象称为反射。取静止平界面，沿界面且在入射面内取坐标 $s$，入射角 $\theta_1$、反射角 $\theta_r$ 均从法线量起。入射波和反射波在界面的相位分别为
 
    $$
-   \omega_1t-k_1s\sin\theta_1+\varphi_1,\qquad
+   \begin{gathered}
+   \omega_1t-k_1s\sin\theta_1+\varphi_1,\\
    \omega_rt-k_rs\sin\theta_r+\varphi_r .
+   \end{gathered}
    $$
 
    边界条件在每个 $s$ 和 $t$ 上都要成立，所以相位的时间系数和沿界面的位置系数必须匹配。于是 $\omega_r=\omega_1$、$k_r\sin\theta_r=k_1\sin\theta_1$。反射和入射在同一介质，故 $k_r=k_1$、$\theta_r=\theta_1$。在各向同性介质中，入射波线、反射波线和法线共面。
@@ -376,28 +771,120 @@ $$
 
 1. **衍射** 波绕过障碍物边缘或通过孔径后向几何阴影区扩展。孔径或障碍物尺度与波长相当时，波向侧面的扩展通常很明显。
 
+**固定端与自由端反射**　反射定律给出波的传播方向，反射波的位移相位则取决于端点的约束。弦的一维波动方程是线性齐次方程。若两列波各自满足该方程，将两个方程相加可知，两列波的位移之和也满足同一方程。这就是波的叠加原理。
+
+设理想细弦位于 $x\le0$，一列简谐波沿 $+x$ 方向传向端点 $x=0$。设入射波和反射波分别为
+
+$$
+\begin{aligned}
+y_{\mathrm i}&=A\cos(kx-\omega t),\\
+y_{\mathrm r}&=B\cos(kx+\omega t+\phi),
+\end{aligned}
+$$
+
+其中 $A,B>0$，$\phi$ 为端点处反射波相对于入射波的初相差。弦的实际位移为 $y=y_{\mathrm i}+y_{\mathrm r}$。
+
+固定端始终静止，故 $y(0,t)=0$，即
+
+$$
+B\cos(\omega t+\phi)=-A\cos\omega t.
+$$
+
+等式对任意 $t$ 成立，因此 $B=A$，$\phi=\pi$（模 $2\pi$）。反射波的位移反相。相位改变 $\pi$ 相当于传播半个波长所产生的相位变化，称为半波损失。理想固定端没有位移，约束力不做功，因此半波损失并不意味着能量损失。
+
+自由端可沿横向无摩擦地滑动，忽略端点质量时，弦张力的横向分量必须为零。由小斜率近似，端点处弦的斜率满足 $\partial_x y(0,t)=0$。将两列波分别对 $x$ 求导并令 $x=0$，得
+
+$$
+Ak\sin\omega t-Bk\sin(\omega t+\phi)=0.
+$$
+
+等式对任意 $t$ 成立，故 $B=A$，$\phi=0$（模 $2\pi$）。自由端反射时位移同相，端点的位移为 $2A\cos\omega t$。
+
 ## 波的叠加、干涉与驻波
 
-在线性波动方程中，若两个波函数各自为解，它们的和也是解，这就是波的叠加原理。两波同频且相位差稳定时，叠加在不同位置形成稳定的增强或减弱分布，称为干涉。在同一均匀介质中，两列波有相同的波数 $k$。若第 $j$ 列波传播路程为 $r_j$，初相为 $\varphi_j$，其相位取 $\omega t-kr_j+\varphi_j$，则
+根据波的叠加原理，两列同频且相位差稳定的波叠加时，可在不同位置形成稳定的增强或减弱分布，称为干涉。在同一均匀介质中，若两列同频波的波速相同，则它们有相同的波数 $k$。若第 $j$ 列波传播路程为 $r_j$，初相为 $\varphi_j$，其相位取 $\omega t-kr_j+\varphi_j$，则
 
 $$
 \Delta\phi=(\varphi_2-\varphi_1)-k(r_2-r_1).
 $$
 
-振幅由同频振动合成公式给出。$\Delta\phi=2n\pi$ 时相长，$\Delta\phi=(2n+1)\pi$ 时相消；相消时只有两列振幅相等才完全抵消。
+**波程差与干涉条件**　两列波从各自波源传播到同一观察点的路程之差称为波程差，记为 $\Delta r=r_2-r_1$。对于振动方向相同的两列波，由同频振动的合振幅公式可知，$\cos\Delta\phi=1$ 时合振幅最大，称为相长干涉；$\cos\Delta\phi=-1$ 时合振幅最小，称为相消干涉。相消时，只有两列波在观察点的振幅相等才会完全抵消。
 
-**驻波**的波节和波腹位置固定。波节是始终静止的点，波腹是振幅取局部最大值的点。两列反向传播的同频等振幅行波可合成驻波，例如
+若两波源同相，且传播途中没有额外的相位变化，则
 
 $$
-A\cos(kx-\omega t)-A\cos(kx+\omega t)
-=2A\sin kx\sin\omega t.
+\Delta\phi=-k\Delta r=-\frac{2\pi}{\lambda}\Delta r.
 $$
 
-相邻波节相距 $\lambda/2$，波节到相邻波腹相距 $\lambda/4$。对两端固定、长为 $L$ 的弦，$y(0,t)=y(L,t)=0$。上式在 $x=0$ 已满足条件，在 $x=L$ 要求 $2A\sin(kL)\sin(\omega t)=0$ 对任意 $t$ 成立。非零振幅时须有 $\sin(kL)=0$，故 $k_n=n\pi/L$，各阶固有频率为
+相长时相位差为 $2\pi$ 的整数倍，相消时为 $\pi$ 的奇数倍。代入上式，由于波程差可正可负，取 $n\in\mathbb Z$，得
+
+$$
+\boxed{\begin{aligned}
+\text{相长干涉}\quad&\Delta r=n\lambda,\\
+\text{相消干涉}\quad&\Delta r=(n+\tfrac12)\lambda.
+\end{aligned}}
+$$
+
+若波源初相不同，或其中一列波在固定端反射时发生了半波损失，应先计入相应的相位差，再判断干涉结果。
+
+**驻波**　两列沿同一直线反向传播、频率和振幅相同、振动方向一致的简谐行波叠加，可形成波节和波腹位置固定的驻波。以固定端的入射波和反射波为例，利用 $\cos(\alpha+\pi)=-\cos\alpha$ 及和差化积公式，得
+
+$$
+\begin{aligned}
+y&=A\cos(kx-\omega t)\\
+&\quad-A\cos(kx+\omega t)\\
+&=2A\sin kx\sin\omega t.
+\end{aligned}
+$$
+
+固定 $x$ 后，$\sin\omega t$ 前的系数为常数，因此该处的振幅为 $2A|\sin kx|$。利用 $k=2\pi/\lambda$，可确定两类特殊位置（$n\in\mathbb Z$）：
+
+- 波节是始终静止的点。由 $\sin kx=0$ 得 $kx=n\pi$，即 $x=n\lambda/2$。
+- 波腹是振幅取局部最大值的点。由 $|\sin kx|=1$ 得 $kx=(n+\tfrac12)\pi$，即 $x=(2n+1)\lambda/4$。
+
+因此相邻波节相距 $\lambda/2$，波节到相邻波腹相距 $\lambda/4$。固定端是波节，理想自由端是波腹。
+
+在相邻两个波节之间，$\sin kx$ 保持同号，各质点同相振动。跨过一个波节，$\sin kx$ 改变符号，相当于振动相位改变 $\pi$，所以相邻波段的质点反相振动。波节本身不振动，没有确定的振动相位。
+
+**驻波的能量传递**　对上述驻波分别求空间和时间偏导，得
+
+$$
+\begin{aligned}
+\partial_x y&=2Ak\cos kx\sin\omega t,\\
+\partial_t y&=2A\omega\sin kx\cos\omega t.
+\end{aligned}
+$$
+
+代入弦上的能流公式，利用 $2\sin\alpha\cos\alpha=\sin2\alpha$，得
+
+$$
+\begin{aligned}
+P&=-\mathcal T(\partial_x y)(\partial_t y)\\
+&=-\mathcal T A^2k\omega\sin(2kx)\sin(2\omega t).
+\end{aligned}
+$$
+
+在给定位置，$\sin(2kx)$ 为常数，$\sin(2\omega t)$ 在一个周期内的平均值为零，故 $\boxed{\overline P=0}$。驻波中能量可以在弦的不同部分之间往返传递，但一个周期内通过任一位置的净能量为零。
+
+**两端固定弦的固有频率**　取弦的左端为 $x=0$，右端为 $x=L$。两端均为波节。上面的驻波表达式 $y=2A\sin kx\sin\omega t$ 已满足 $y(0,t)=0$，由右端条件 $y(L,t)=0$ 可知
+
+$$
+2A\sin(kL)\sin(\omega t)=0
+$$
+
+对任意 $t$ 成立。对于非零振幅的振动，必须有 $\sin(kL)=0$，即 $k_nL=n\pi$。由 $k_n=2\pi/\lambda_n$，得
+
+$$
+k_n=\frac{n\pi}{L},\qquad L=n\frac{\lambda_n}{2}.
+$$
+
+因此弦长必须容纳整数个半波长。由 $f_n=c/\lambda_n$，得
 
 $$
 \boxed{f_n=\frac{nc}{2L},\qquad n=1,2,\ldots .}
 $$
+
+最低的固有频率 $f_1=c/(2L)$ 称为基频，对应的振动称为基振动。频率为基频整数倍的振动分量称为谐波，其中频率为 $nf_1$ 的分量是第 $n$ 次谐波。高于基频的各阶固有振动依次称为第一泛音、第二泛音等。对这根理想弦，第一泛音对应第二次谐波，第二泛音对应第三次谐波。
 
 ## 色散、相速度与群速度
 

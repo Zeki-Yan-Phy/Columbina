@@ -54,22 +54,8 @@ python scripts/build-pdf-library.py --jobs 4
 
 ## 主站非生产分支的预览
 
-Cloudflare Workers Builds 的主站项目 `columbina` 使用 Quartz 生成 `public/`。如果其非生产分支使用新版 `wrangler preview` 并报缺少 `previews`，将主站 **Preview command** 改为：
+主站 Worker `columbina` 沿用原命令：构建 `npx quartz build -d content`、生产部署 `npx wrangler deploy`、非生产预览 `npx wrangler preview`。无需额外修改 Cloudflare 控制台命令。
 
-```sh
-npx wrangler preview --config scripts/site-preview.wrangler.toml
-```
+Quartz CLI 在成功构建后调用 `scripts/prepare-site-preview.mjs`。仅当 Cloudflare Workers Builds 环境变量 `WORKERS_CI=1` 且 `WORKERS_CI_BRANCH` 为明确的非 main 分支时，才从 `scripts/site-preview.wrangler.toml` 生成构建容器内的临时根目录 `wrangler.toml`（含 `[previews]` 和 `public/` 静态资源配置）。临时配置不会提交到 Git。正式 main 分支、本地构建均跳过，独立 PDF Worker 不受影响。如果曾在控制台配置额外调用辅助脚本，重复执行仅复用完全相同的临时文件；不覆盖已有不同配置。未来若更改生产分支名称，务必同步修改脚本的生产分支限制。
 
-该配置只用于主站预览，不用于正式 Deploy command；它指定 Quartz 的静态输出与空的 `previews` 块。保持原正式构建和部署命令不变，也不改变独立 PDF 资源 Worker 的配置。预览必须使用已审核的公开内容。
-
-保存 Preview command 后，请在新的非生产分支构建日志中确认 `Executing user deploy command` 显示完整的 `npx wrangler preview --config scripts/site-preview.wrangler.toml`。如果仍显示默认命令，先检查保存范围并启动一次新构建；不要将仅供预览的根目录 Wrangler 配置合并到正式分支。
-
-若 Cloudflare 已保存 Preview command 但新构建日志仍执行默认 `npx wrangler preview`，可保留默认预览命令并在主站的 **Build command** 使用以下兼容方式：
-
-```sh
-npx quartz build -d content && if [ -n "$WORKERS_CI_BRANCH" ] && [ "$WORKERS_CI_BRANCH" != main ]; then node scripts/prepare-site-preview.mjs; fi
-```
-
-该辅助脚本仅在 Workers Builds 的非 main 构建中创建临时根目录 `wrangler.toml`，不会写入 Git，也不会覆盖已有配置。正式 main 分支仍只运行原来的 Quartz 构建，正式 Deploy command 不变。执行 `node scripts/test-site-preview.mjs` 验证主分支和本地跳过、预览生成及拒绝覆盖。若主站未来更改生产分支名称，请同时调整上述条件和脚本中的生产分支限制。
-
-兼容方案生效时，新的预览构建日志应显示 `Prepared temporary preview configuration for <branch>; production is unaffected`，随后默认的 `npx wrangler preview` 即可使用临时配置。请以新提交对应的构建日志为准，不要使用修改设置前已启动的构建判断结果。
+新的预览日志应显示 `Prepared temporary preview configuration for <branch>; production is unaffected`，然后执行默认预览命令。执行 `node scripts/test-site-preview.mjs` 检查环境隔离、预览生成、重复执行及拒绝覆盖。预览必须使用已审核的公开内容。

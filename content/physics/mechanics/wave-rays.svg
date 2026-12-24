@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="440" viewBox="0 0 800 440">
+<defs><marker id="a" orient="auto" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#236da0"/></marker></defs>
+<rect width="800" height="440" fill="#f6faff" rx="20"/>
+<g fill="none" stroke-linecap="round" stroke-width="2.5" stroke="#8499ae"><path d="M36 226H759" stroke="#236da0" marker-end="url(#a)"/><path d="M374 22V410" stroke-dasharray="7 6"/>
+<path d="M155 42L374 226M374 226L593 42M374 226L472 396" stroke="#236da0" stroke-width="3.5" marker-end="url(#a)"/>
+<path d="M374 153A73 73 0 0 0 318.1 179.05M374 153A73 73 0 0 1 429.9 179.05M374 299A73 73 0 0 0 410.5 289.25" stroke="#ba762b"/>
+<path d="M0 0" stroke="none"/>
+<path d="M462.1 121.1L587 226M462.1 121.1L476.7 103.8M374 226L462.1 121.1" stroke="#15988c" stroke-dasharray="5 6"/>
+<path d="M455.7 128.8L463.4 135.2L469.8 127.5" stroke="#15988c"/><path d="M275 143L253 137L264 124Z M539 87L527 108L516 94Z M446 351L428 338L443 330Z" fill="#236da0" stroke="none"/></g><g text-anchor="middle" font-family="Cambria Math, Microsoft YaHei" font-size="21" fill="#26465e"><text x="139" y="80">入射波</text><text x="645" y="66">反射波</text><text x="526" y="372">折射波</text><text x="405" y="32">法线</text><text x="68" y="212">界面</text><text x="762" y="254">s</text><text x="356" y="253">O</text><text x="586" y="251">B</text><text x="452" y="97">H</text><text x="329" y="143">θ₁</text><text x="413" y="141">θ<tspan dy="5" font-size="15">r</tspan></text><text x="400" y="331">θ₂</text><text x="100" y="151">介质 1</text><text x="100" y="315">介质 2</text><text x="610" y="315">OB = s</text><text x="610" y="348">HB = s sin θ₁</text></g></svg>

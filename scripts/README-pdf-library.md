@@ -61,3 +61,5 @@ npx wrangler preview --config scripts/site-preview.wrangler.toml
 ```
 
 该配置只用于主站预览，不用于正式 Deploy command；它指定 Quartz 的静态输出与空的 `previews` 块。保持原正式构建和部署命令不变，也不改变独立 PDF 资源 Worker 的配置。预览必须使用已审核的公开内容。
+
+保存 Preview command 后，请在新的非生产分支构建日志中确认 `Executing user deploy command` 显示完整的 `npx wrangler preview --config scripts/site-preview.wrangler.toml`。如果仍显示默认命令，先检查保存范围并启动一次新构建；不要将仅供预览的根目录 Wrangler 配置合并到正式分支。

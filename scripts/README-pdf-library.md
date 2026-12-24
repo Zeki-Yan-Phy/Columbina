@@ -16,14 +16,14 @@ python scripts/build-pdf-library.py --jobs 4
 
 ## 发布（需一次性配置，无需开通 R2）
 
-工作流 `Build PDF export assets` 在主分支每次更新后运行（未改动章节直接复用缓存），亦可手动触发；不依赖 Quartz/Cloudflare 网站构建流程。每次生成完整可下载 artifact。默认关闭发布；现有网站 Worker 不受影响。
+工作流 `Build PDF export assets` 在主分支和审核分支 `feature/custom-pdf-export` 更新后运行（未改动章节直接复用缓存），亦可手动触发；不依赖 Quartz/Cloudflare 网站构建流程。每次生成完整可下载 artifact。默认关闭发布；现有网站 Worker 不受影响。
 
-独立资源 Worker 名为 `columbina-pdf`，配置位于 `scripts/pdf-worker.wrangler.toml`。第一次授权的主分支构建会自动部署此 Worker，并尝试绑定自定义域名 `pdf.columbina.ink`。先确认该名称和域名未被其他项目占用。它只服务公开的 PDF、索引和浏览器合并组件，不运行应用脚本，也不会调用 XeLaTeX。静态资源允许跨域读取（包括网站预览），因为发布的内容本来就是公开的；不得上传私密文件。
+独立资源 Worker 名为 `columbina-pdf`，配置位于 `scripts/pdf-worker.wrangler.toml`。第一次获准发布的构建会自动部署此 Worker，并尝试绑定自定义域名 `pdf.columbina.ink`。先确认该名称和域名未被其他项目占用。它只服务公开的 PDF、索引和浏览器合并组件，不运行应用脚本，也不会调用 XeLaTeX。静态资源允许跨域读取（包括网站预览），因为发布的内容本来就是公开的；不得上传私密文件。
 
 1. 在 Cloudflare 的 API Tokens 中选择 Edit Cloudflare Workers 模板，仅授权持有 `columbina.ink` 的账户和该 Zone。部署及自动绑定自定义域名需要 Workers Scripts 编辑权和相应 Zone 的路由权限；使用最小必要范围。不要分享 token 或放在仓库正文中。
 2. 在 GitHub 仓库 Settings > Secrets and variables > Actions > Secrets 中新增 `PDF_WORKER_API_TOKEN`（生成的 token）、`PDF_WORKER_ACCOUNT_ID`（Cloudflare Account ID）。
-3. 待审核同意上线，在 Actions 的 Variables 中新增 `PDF_WORKER_PUBLISH`，值为 `true`。没有这个显式开关时只编译和测试，不部署。
-4. 合并后由主分支构建负责首次部署，之后每次更新自动部署。同一仓库的原网站 Worker 保持原配置。如域名改用其他名称，需同步调整 Worker 路由配置及 `quartz/static/pdf-export/config.json` 中的 manifestUrl。
+3. 在 Actions 的 Variables 中新增 `PDF_WORKER_PUBLISH_REF`，首次审核部署设为 `feature/custom-pdf-export`，仅发布独立的 PDF 资源 Worker；主分支保持不变。没有指定合法分支时只编译和测试，不部署。
+4. 验证通过后、合并之前将变量值改为 `main`，之后每次主分支更新自动部署。同一仓库的原网站 Worker 保持原配置。如域名改用其他名称，需同步调整 Worker 路由配置、在线检查脚本及 `quartz/static/pdf-export/config.json` 中的 manifestUrl。
 
 发布前检查 25 MiB 单文件和 20,000 资源文件上限，超限会阻止部署而非覆盖现有发布。Worker 部署一次切换整套静态资源与 manifest，不会把半成品发布出去。已打开旧版索引的客户端遇到部署切换时，部分旧内容可能不可用，需刷新重试；已下载的 PDF 不受影响。历史 Worker 版本和缓存仍可能短期存在；曾公开的内容若变为私有，须另行检查历史版本访问及清理缓存。
 

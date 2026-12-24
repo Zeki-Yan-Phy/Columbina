@@ -13,10 +13,10 @@ import tempfile
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote
+from xml.etree import ElementTree as ET
 import fitz
 import yaml
-
-COURSES = ("mathematics/calculus", "mathematics/linear-algebra", "physics/mechanics")
+from pdf_catalog import discover_catalog, ignored_path
 A4 = (595.28, 841.89)
 HEADER = r"""
 \XeTeXlinebreaklocale "zh"
@@ -80,7 +80,10 @@ def metadata(p):
     text=p.read_text(encoding="utf-8")
     m=re.match(r"^---\s*\n(.*?)\n---\s*\n",text,re.S)
     if not m: raise ValueError(f"Missing frontmatter: {p}")
-    return yaml.safe_load(m.group(1)) or {}
+    value=yaml.safe_load(m.group(1)) or {}
+    if not isinstance(value,dict) or any(not isinstance(k,str) for k in value):
+        raise ValueError(f"Invalid frontmatter: {p}")
+    return value
 
 def public(p):
     m=metadata(p)
@@ -98,12 +101,39 @@ class Img(HTMLParser):
         if tag=="img": self.info=dict(attrs)
 
 def svg_path(p,target,root):
-    q=(p.parent/unquote(target)).resolve()
+    raw=Path(unquote(target))
+    if raw.is_absolute() or ".." in raw.parts:
+        raise ValueError(f"Unsupported image path: {p}: {target}")
+    if any(p.parent.joinpath(*raw.parts[:i]).is_symlink() for i in range(1,len(raw.parts)+1)):
+        raise ValueError(f"Symlink image: {p}: {target}")
+    q=(p.parent/raw).resolve()
     if q.suffix.lower()!=".svg" or not q.is_file() or p.parent.resolve() not in q.parents or root not in q.parents:
         raise ValueError(f"Unsupported image: {p}: {target}")
     return q
 
-def parse_chapter(p,root):
+def validate_svg(p):
+    # Inkscape must not dereference another file or a remote resource during
+    # export. Indexed diagrams are self-contained; fragment references are OK.
+    data=p.read_bytes()
+    if re.search(rb"<!DOCTYPE|<!ENTITY|<\?xml-stylesheet",data,re.I):
+        raise ValueError(f"External SVG declaration: {p}")
+    svg=ET.fromstring(data)
+    for element in svg.iter():
+        tag=element.tag.rsplit("}",1)[-1].lower()
+        if tag in ("script","foreignobject"):
+            raise ValueError(f"Unsupported SVG element {tag}: {p}")
+        for key,value in element.attrib.items():
+            if key.rsplit("}",1)[-1].lower() in ("href","src") and not value.strip().startswith("#"):
+                raise ValueError(f"External SVG reference: {p}: {value}")
+        for value in [*element.attrib.values(),element.text or ""]:
+            if re.search(r"@import",value,re.I):
+                raise ValueError(f"External SVG stylesheet: {p}")
+            for match in re.finditer(r"url\(\s*([^)]*)\)",value,re.I):
+                ref=match.group(1).strip().strip("\"'")
+                if not ref.startswith("#"):
+                    raise ValueError(f"External SVG reference: {p}: {ref}")
+
+def parse_chapter(p,root,ignore_patterns=()):
     doc=ast(p); images=set()
     def find(x):
         t=x.get("t")
@@ -116,6 +146,9 @@ def parse_chapter(p,root):
             raise ValueError(f"Unhandled HTML: {p}: {x['c'][1][:100]}")
         return x
     walk(doc["blocks"],find)
+    for image in images:
+        if ignored_path(root,image,ignore_patterns):raise ValueError(f"Excluded SVG reference: {p}: {image}")
+        validate_svg(image)
     # Split only at top-level Markdown H2. A nonempty introduction is selectable too.
     groups=[]; current=[]
     for block in doc["blocks"]:
@@ -166,15 +199,15 @@ def save_slice(d,lo,hi,path):
     out=fitz.open();out.insert_pdf(d,from_page=lo,to_page=hi-1,links=False,annots=False)
     check_pdf(out);out.save(path,garbage=4,deflate=True);n=len(out);out.close();return n
 
-def build_chapter(p,root,cache,tool_key):
-    doc, sections, images=parse_chapter(p,root)
+def build_chapter(p,root,cache,tool_key,ignore_patterns=()):
+    doc, sections, images=parse_chapter(p,root,ignore_patterns)
     chapter_id=p.relative_to(root).with_suffix("").as_posix()
     title=str(metadata(p)["title"])
-    key=digest(tool_key,p.read_bytes(),*(b for f in images for b in (str(f.relative_to(root)),f.read_bytes())))
+    key=digest(tool_key,chapter_id,p.read_bytes(),*(b for f in images for b in (str(f.relative_to(root)),f.read_bytes())))
     target=cache/key
     if (target/"chapter.json").exists():
         data=json.loads((target/"chapter.json").read_text())
-        if all((target/a["file"]).is_file() and digest((target/a["file"]).read_bytes())==a["sha256"] for a in [data["whole"],*data["sections"]]):
+        if data.get("id")==chapter_id and all((target/a["file"]).is_file() and digest((target/a["file"]).read_bytes())==a["sha256"] for a in [data["whole"],*data["sections"]]):
             print("cache",chapter_id,flush=True);return data,target
     with tempfile.TemporaryDirectory(prefix="columbina-export-") as tmp:
         w=Path(tmp);(w/"figures").mkdir()
@@ -292,24 +325,18 @@ def main():
     ap=argparse.ArgumentParser();ap.add_argument("--content",type=Path,default=Path("content"));ap.add_argument("--output",type=Path,default=Path("pdf-output"));ap.add_argument("--cache",type=Path,default=Path(".pdf-cache"));ap.add_argument("--jobs",type=int,default=2);ap.add_argument("--only",action="append",default=[],help="Local development only: chapter path suffix");ap.add_argument("--version",default=os.getenv("GITHUB_SHA","local"));args=ap.parse_args()
     root=args.content.resolve();out=args.output.resolve();cache=args.cache.resolve();cache.mkdir(parents=True,exist_ok=True)
     tool_key=digest(Path(__file__).read_bytes(),run(["pandoc","--version"]).splitlines()[0],run(["xelatex","--version"]).splitlines()[0],run(["inkscape","--version"]),fitz.__version__)
-    courses=[]; tasks=[]
-    for course in COURSES:
-        directory=root/course;idx=directory/"index.md";parent=directory.parent/"index.md"
-        if not public(idx) or not public(parent):continue
-        order=re.findall(r"^\d+\. \[[^\]]+\]\(\./([^/#]+\.md)\)",idx.read_text(),re.M)
-        if len(order)!=len(set(order)) or not order:raise ValueError(f"Invalid course index {idx}")
-        record={"id":course,"name":metadata(idx)["title"],"children":[]};courses.append((course,record))
-        for file in order:
-            p=directory/file
-            if p.resolve().parent!=directory.resolve() or not public(p):continue
-            if args.only and not any(str(p).endswith(x) for x in args.only):continue
-            tasks.append((record,p))
+    config_path=root.parent/"quartz.config.yaml"
+    config=yaml.safe_load(config_path.read_text(encoding="utf-8")) if config_path.is_file() else {}
+    ignore_patterns=(config or {}).get("configuration",{}).get("ignorePatterns",[])
+    if not isinstance(ignore_patterns,list) or any(not isinstance(x,str) for x in ignore_patterns):
+        raise ValueError("Invalid Quartz ignorePatterns")
+    tree,tasks=discover_catalog(root,metadata=metadata,is_public=public,ast=ast,only=args.only,ignore_patterns=ignore_patterns)
     if not tasks:raise ValueError("No public exportable content")
     # Build into a staging directory, publish manifest only when fully validated.
     staging=Path(tempfile.mkdtemp(prefix="pdf-output-",dir=out.parent if out.parent.exists() else None))
     try:
         with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as pool:
-            futures=[pool.submit(build_chapter,p,root,cache,tool_key) for _,p in tasks]
+            futures=[pool.submit(build_chapter,p,root,cache,tool_key,ignore_patterns) for _,p in tasks]
             for (course,p),future in zip(tasks,futures):
                 data,stored=future.result();key=data["sourceHash"]
                 target=staging/"objects"/key;target.mkdir(parents=True,exist_ok=True)
@@ -319,10 +346,6 @@ def main():
                 ch={"id":data["id"],"name":data["name"],"sourceHash":key,"whole":copy_asset(data["whole"]),"children":[]}
                 for s in data["sections"]:ch["children"].append(copy_asset(s))
                 course["children"].append(ch)
-        tree=[]
-        for group in ("mathematics","physics"):
-            children=[c for path,c in courses if path.startswith(group+"/") and c["children"]]
-            if children:tree.append({"id":group,"name":metadata(root/group/"index.md")["title"],"children":children})
         manifest={"schema":1,"revision":args.version,"tree":tree,"labels":"labels.pdf"}
         labels(manifest,staging)
         # Publish immutable labels path as well; clients never mix revisions.

@@ -120,6 +120,7 @@ export default (() => {
         <script src={joinSegments(baseDir, "static/columbina-flight.js")} defer data-persist="true"></script>
         <script src={joinSegments(baseDir, "static/columbina-toc.js?v=1100")} defer data-persist="true"></script>
         <script src={joinSegments(baseDir, "static/columbina-inline-math.js")} defer data-persist="true"></script>
+        {fileData.relativePath && <meta name="columbina-pdf-source" content={fileData.relativePath} />}
         <script src={joinSegments(baseDir, "static/pdf-export/entry.js")} defer data-persist="true" data-revision={pdfRevision}></script>
         <meta name="description" content={description} />
         <meta name="generator" content="Quartz" />

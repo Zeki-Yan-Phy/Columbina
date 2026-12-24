@@ -28,6 +28,8 @@ jobs:
           sudo apt-get install -y pandoc inkscape texlive-xetex texlive-latex-extra texlive-fonts-recommended fonts-noto-cjk
           python -m pip install 'pymupdf==1.26.6' 'PyYAML==6.0.2'
           pandoc --version | head -1
+      - name: Test dynamic public catalog and real PDF compilation
+        run: python scripts/test-pdf-catalog.py
       - name: Restore immutable chapter cache
         uses: actions/cache@v4
         with:
@@ -58,11 +60,13 @@ jobs:
           python - <<'PY'
           import fitz, os
           doc=fitz.open(os.path.join(os.environ["RUNNER_TEMP"],"pdf-test.pdf"))
-          assert len(doc)>2
-          assert len(doc.get_toc())>3
-          assert doc[0].get_links()
+          assert len(doc)>=2
+          assert len(doc.get_toc())>=4
+          links=[bool(p.get_links()) for p in doc]
+          assert links[0] and not links[-1]
+          first_body=links.index(False)
+          assert all(links[:first_body]) and not any(links[first_body:])
           assert all(abs(p.rect.width-595.28)<1 and abs(p.rect.height-841.89)<1 for p in doc)
-          assert all(not p.get_links() for p in doc[1:])
           PY
       # Static assets are public and contain only the reviewed public notes.
       # Check Free-plan limits even when publishing remains disabled.

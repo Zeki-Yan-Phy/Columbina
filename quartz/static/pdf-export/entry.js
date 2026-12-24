@@ -50,8 +50,12 @@
     const theme=document.documentElement.getAttribute("saved-theme")||document.documentElement.dataset.theme;
     if(theme==="dark")u.searchParams.set("theme","dark");
     if(revision)u.searchParams.set("revision",revision);
-    const path=location.pathname.replace(/^\/+|\/+$/g,"").replace(/\.html$/,"");
-    if(/^(mathematics\/(calculus|linear-algebra)|physics\/mechanics)\//.test(path))u.searchParams.set("chapter",path);
+    // The manifest, rather than a fixed list of courses, decides whether
+    // the current path identifies an exportable chapter.
+    const source=document.querySelector('meta[name="columbina-pdf-source"]')?.getAttribute("content");
+    let path=source?.endsWith(".md")?source.slice(0,-3):location.pathname.replace(/^\/+|\/+$/g,"").replace(/\.html$/,"");
+    if(!source?.endsWith(".md"))try{path=decodeURIComponent(path);}catch{}
+    if(path)u.searchParams.set("chapter",path);
     modal=document.createElement("dialog");modal.className="columbina-pdf-modal";modal.setAttribute("aria-label","导出 PDF");
     frame=document.createElement("iframe");frame.src=u.href;frame.title="Columbina PDF 导出";
     modal.append(frame);modal.addEventListener("cancel",e=>{e.preventDefault();close()});document.body.append(modal);

@@ -68,4 +68,13 @@ document.emit("prenav");assert.equal(document.body.querySelectorAll(".columbina-
 page(false,false,true);style.remove();document.emit("nav");assert(style.isConnected);
 const row=side.children[0];assert.equal(row.className,"columbina-tools-search-row");assert.equal(row.children[0],search);assert.equal(row.children[1].className,"columbina-tools");
 document.emit("prenav");assert.equal(side.children[0],search);assert(!row.isConnected);
+side.remove();page();location.pathname="/custom-permalink";
+const meta=document.createElement("meta");meta.setAttribute("content","new-science/new-course/中文 章节.md");
+const previousQuery=document.querySelector;document.querySelector=s=>s==='meta[name="columbina-pdf-source"]'?meta:previousQuery(s);
+document.emit("nav");host=group.children[1];toggle=host.children[0];menu=document.body.querySelector(".columbina-tools-menu");
+toggle.click();menu.children.at(-1).click();
+const newModal=document.body.querySelector(".columbina-pdf-modal");
+assert.equal(new URL(newModal.children[0].src).searchParams.get("chapter"),"new-science/new-course/中文 章节");
+document.emit("prenav");assert(!newModal.isConnected);
+
 console.log("Toolbar: original reader slot and behavior, mobile menu bounds, dismissal, modal, SPA cleanup, folder fallback passed.");

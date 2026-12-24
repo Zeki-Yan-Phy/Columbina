@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process"
 import { i18n } from "../i18n"
 import { FullSlug, getFileExtension, joinSegments, pathToRoot, simplifySlug } from "../util/path"
 import { CSSResourceToStyleElement, JSResourceToScriptElement } from "../util/resources"
@@ -5,6 +6,12 @@ import { googleFontHref, googleFontSubsetHref } from "../util/theme"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { unescapeHTML } from "../util/escape"
 import { realDate } from "../util/dates"
+
+// Build revision enables a conservative PDF asset version warning.
+const pdfRevision = (() => {
+  try { return execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim() }
+  catch { return process.env.GITHUB_SHA ?? "" }
+})()
 
 export default (() => {
   const Head: QuartzComponent = ({
@@ -113,6 +120,8 @@ export default (() => {
         <script src={joinSegments(baseDir, "static/columbina-flight.js")} defer data-persist="true"></script>
         <script src={joinSegments(baseDir, "static/columbina-toc.js?v=1100")} defer data-persist="true"></script>
         <script src={joinSegments(baseDir, "static/columbina-inline-math.js")} defer data-persist="true"></script>
+        {fileData.relativePath && <meta name="columbina-pdf-source" content={fileData.relativePath} />}
+        <script src={joinSegments(baseDir, "static/pdf-export/entry.js")} defer data-persist="true" data-revision={pdfRevision}></script>
         <meta name="description" content={description} />
         <meta name="generator" content="Quartz" />
 

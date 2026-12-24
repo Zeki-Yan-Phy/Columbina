@@ -1,0 +1,10 @@
+# Used ONLY with the main site's non-production Preview command:
+# npx wrangler preview --config scripts/site-preview.wrangler.toml
+# Do not use this file for the production deployment.
+name = "columbina"
+compatibility_date = "2026-12-24"
+
+[assets]
+directory = "../public"
+
+[previews]

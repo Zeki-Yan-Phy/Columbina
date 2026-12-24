@@ -1,0 +1,33 @@
+import fs from "node:fs/promises";
+import path from "node:path";
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+import {mergePdf,planExport} from "../quartz/static/pdf-export/merge.mjs";
+const require=createRequire(import.meta.url);
+const lib=require(process.env.PDF_LIB_PATH||"pdf-lib");
+const base=process.argv[2]||"pdf-output",output=process.argv[3]||"pdf-test.pdf";
+const manifest=JSON.parse(await fs.readFile(path.join(base,"manifest.json"),"utf8"));
+const chapters=manifest.tree.flatMap(g=>g.children.flatMap(c=>c.children.map(ch=>({ch,subject:g.id,course:c.id}))));
+assert(chapters.length,"Need at least one actual public chapter");
+// Select from the current hierarchy, never from hard-coded course or chapter IDs.
+// Prefer a small multi-section chapter and chapters from different subjects.
+const first=chapters.filter(x=>x.ch.children.length>1).sort((a,b)=>a.ch.whole.bytes-b.ch.whole.bytes)[0]||chapters[0];
+const second=chapters.find(x=>x.subject!==first.subject)||chapters.find(x=>x.course!==first.course)||chapters.find(x=>x!==first);
+const third=chapters.find(x=>x!==first&&x!==second&&x.course!==first.course&&x.course!==second?.course)||chapters.find(x=>x!==first&&x!==second);
+const order=[...(second?[second.ch.children.at(-1).id]:[]),...first.ch.children.map(c=>c.id),...(third?[third.ch.children[0].id]:[])];
+const plan=planExport(manifest,order);
+assert.equal(plan.length,1+Number(!!second)+Number(!!third));
+assert.equal(plan[second?1:0].whole,true);
+if(first.ch.children.length>1)assert(planExport(manifest,first.ch.children.map(c=>c.id).reverse()).every(c=>!c.whole));
+assert.throws(()=>planExport(manifest,[order[0],order[0]]));
+const fetchBytes=async url=>new Uint8Array(await fs.readFile(path.join(base,url)));
+const bodyPages=plan.reduce((n,c)=>n+c.asset.pages,0);
+const bytes=await mergePdf({lib,manifest,order,options:{filename:"Columbina 专题复习",toc:true,bookmarks:true,pageNumbers:true},fetchBytes});
+const doc=await lib.PDFDocument.load(bytes);
+assert(doc.getPageCount()>bodyPages,"TOC must add one or more pages");
+assert(doc.catalog.has(lib.PDFName.of("Outlines")));
+await fs.writeFile(output,bytes);
+const plain=await mergePdf({lib,manifest,order,options:{toc:false,bookmarks:false,pageNumbers:false},fetchBytes});
+assert.equal((await lib.PDFDocument.load(plain)).getPageCount(),bodyPages);
+assert(!(await lib.PDFDocument.load(plain)).catalog.has(lib.PDFName.of("Outlines")));
+console.log("PDF assembly, complete-chapter optimization, reorder, TOC and no-TOC tests passed");

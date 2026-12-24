@@ -104,6 +104,12 @@ yargs(hideBin(process.argv))
   })
   .command("build", "Build Quartz into a bundle of static HTML files", BuildArgv, async (argv) => {
     await handleBuild(argv)
+    // Workers Builds may ignore dashboard command overrides. Prepare the root
+    // Wrangler config automatically after a successful non-production build.
+    if (process.env.WORKERS_CI === "1" && !argv.serve && !argv.watch) {
+      const { prepareSitePreview } = await import("../scripts/prepare-site-preview.mjs")
+      prepareSitePreview()
+    }
   })
   .command(
     "info",

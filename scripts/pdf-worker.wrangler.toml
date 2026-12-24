@@ -1,0 +1,12 @@
+# Dedicated asset-only Worker. Do not point this configuration at the main website.
+name = "columbina-pdf"
+compatibility_date = "2026-12-24"
+workers_dev = false
+preview_urls = false
+
+[[routes]]
+pattern = "pdf.columbina.ink"
+custom_domain = true
+
+[assets]
+directory = "../pdf-output"

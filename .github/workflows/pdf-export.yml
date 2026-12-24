@@ -1,0 +1,83 @@
+name: Build PDF export assets
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: columbina-pdf-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install document tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pandoc inkscape texlive-xetex texlive-latex-extra texlive-fonts-recommended fonts-noto-cjk
+          python -m pip install 'pymupdf==1.26.6' 'PyYAML==6.0.2'
+          pandoc --version | head -1
+      - name: Restore immutable chapter cache
+        uses: actions/cache@v4
+        with:
+          path: .pdf-cache
+          key: pdf-v1-${{ runner.os }}-${{ github.sha }}
+          restore-keys: pdf-v1-${{ runner.os }}-
+      - name: Compile public chapters, sections and manifest
+        run: python scripts/build-pdf-library.py --jobs 4 --version "$GITHUB_SHA"
+      - name: Vendor browser PDF engine
+        run: |
+          npm install --ignore-scripts --no-audit --no-fund --prefix "$RUNNER_TEMP/pdf-vendor" pdf-lib@1.17.1
+          mkdir -p pdf-output/vendor
+          cp "$RUNNER_TEMP/pdf-vendor/node_modules/pdf-lib/dist/pdf-lib.min.js" pdf-output/vendor/pdf-lib-1.17.1.min.js
+          cp "$RUNNER_TEMP/pdf-vendor/node_modules/pdf-lib/LICENSE.md" pdf-output/vendor/LICENSE-pdf-lib.md
+          python - <<'PY'
+          import base64, hashlib, json, pathlib
+          p=pathlib.Path("pdf-output/manifest.json")
+          m=json.loads(p.read_text())
+          name="vendor/pdf-lib-1.17.1.min.js"
+          m["vendor"]={"url":name,"integrity":"sha384-"+base64.b64encode(hashlib.sha384((p.parent/name).read_bytes()).digest()).decode()}
+          p.write_text(json.dumps(m,ensure_ascii=False,indent=2))
+          PY
+      - name: Test genuine multi-subject assembly
+        env:
+          PDF_LIB_PATH: ${{ runner.temp }}/pdf-vendor/node_modules/pdf-lib
+        run: |
+          node scripts/test-pdf-export.mjs pdf-output "$RUNNER_TEMP/pdf-test.pdf"
+          python - <<'PY'
+          import fitz, os
+          doc=fitz.open(os.path.join(os.environ["RUNNER_TEMP"],"pdf-test.pdf"))
+          assert len(doc)>2
+          assert len(doc.get_toc())>3
+          assert doc[0].get_links()
+          assert all(abs(p.rect.width-595.28)<1 and abs(p.rect.height-841.89)<1 for p in doc)
+          assert all(not p.get_links() for p in doc[1:])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: columbina-pdf-assets
+          path: pdf-output/
+          retention-days: 14
+      # Publishing is deliberately opt-in and restricted to main. Preview branches
+      # can compile/test without credentials or touching the live asset bucket.
+      - name: Publish immutable files and then the manifest to R2
+        if: github.ref == 'refs/heads/main' && vars.PDF_R2_BUCKET != '' && vars.PDF_R2_ENDPOINT != ''
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.PDF_R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.PDF_R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ENDPOINT: ${{ vars.PDF_R2_ENDPOINT }}
+          R2_BUCKET: ${{ vars.PDF_R2_BUCKET }}
+        run: |
+          test -n "$AWS_ACCESS_KEY_ID" && test -n "$AWS_SECRET_ACCESS_KEY"
+          aws s3 sync pdf-output/ "s3://$R2_BUCKET/" --endpoint-url "$R2_ENDPOINT" --exclude manifest.json --cache-control 'public,max-age=31536000,immutable'
+          aws s3 cp pdf-output/manifest.json "s3://$R2_BUCKET/manifest.json" --endpoint-url "$R2_ENDPOINT" --content-type application/json --cache-control 'no-cache,max-age=0'

@@ -10,6 +10,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import threading
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote
@@ -18,6 +19,8 @@ import fitz
 import yaml
 from pdf_catalog import discover_catalog, ignored_path
 A4 = (595.28, 841.89)
+# Inkscape's GApplication registration is not safe across concurrent CLI exports.
+SVG_EXPORT_LOCK = threading.Lock()
 HEADER = r"""
 \XeTeXlinebreaklocale "zh"
 \XeTeXlinebreakskip=0pt plus 1pt
@@ -52,6 +55,38 @@ def run(args, cwd=None):
     if p.returncode:
         raise RuntimeError(f"{args[0]} failed:\n" + (p.stdout+p.stderr).decode(errors="replace")[-6000:])
     return p.stdout
+
+def export_svg(src, dest, chapter_id):
+    # Keep expensive chapter/TeX builds parallel, but never overlap Inkscape
+    # processes. SELF_CALL requests non-unique registration in Inkscape.
+    env = {**os.environ, "SELF_CALL": "1", "GIO_USE_VFS": "local"}
+    args = ["inkscape", str(src), "--export-type=pdf", f"--export-filename={dest}"]
+    with SVG_EXPORT_LOCK:
+        for attempt in (1, 2):
+            dest.unlink(missing_ok=True)
+            print(f"SVG {chapter_id}: {src.name} (attempt {attempt})", flush=True)
+            command = args if attempt == 1 else ["dbus-run-session", "--", *args]
+            try:
+                result = subprocess.run(command, env=env, capture_output=True, timeout=120)
+            except (OSError, subprocess.TimeoutExpired) as exc:
+                raise RuntimeError(f"Inkscape {chapter_id}: {src}: {exc}") from exc
+            stdout = result.stdout.decode(errors="replace")
+            stderr = result.stderr.decode(errors="replace")
+            if result.returncode == 0:
+                try:
+                    with fitz.open(dest) as pdf:
+                        if not pdf.is_pdf or len(pdf) == 0:
+                            raise ValueError("empty/non-PDF output")
+                except Exception as exc:
+                    raise RuntimeError(f"Inkscape {chapter_id}: {src}: invalid PDF: {exc}\n{stdout}\n{stderr}") from exc
+                return
+            message = f"Inkscape {chapter_id}: {src}: exit {result.returncode}\n{stdout}\n{stderr}"
+            print(message, flush=True)
+            if attempt == 1 and "Gio::DBus::Error" in stdout + stderr and shutil.which("dbus-run-session"):
+                print("Retrying with a private D-Bus session", flush=True)
+                continue
+            raise RuntimeError(message)
+
 
 def digest(*pieces):
     h = hashlib.sha256()
@@ -215,7 +250,7 @@ def build_chapter(p,root,cache,tool_key,ignore_patterns=()):
         paths={}
         for i,src in enumerate(images):
             dest=w/"figures"/f"{i}.pdf"
-            run(["inkscape",src,"--export-type=pdf",f"--export-filename={dest}"])
+            export_svg(src, dest, chapter_id)
             paths[src]=str(dest.relative_to(w))
         def image(src,alt,width=None):
             return node("Image",[["",[],[["width","74%" if width else "90%"]]],alt,[paths[svg_path(p,src,root)],""]])

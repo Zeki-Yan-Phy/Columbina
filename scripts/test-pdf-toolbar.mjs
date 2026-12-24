@@ -26,17 +26,18 @@ class Element {
   getBoundingClientRect(){return this.rect}
   querySelectorAll(s){const matches=x=>s==="button"?x.tagName==="button":s.startsWith(".")?x.classList.contains(s.slice(1)):x.tagName===s;return this.children.flatMap(x=>[...(matches(x)?[x]:[]),...x.querySelectorAll(s)])}
   querySelector(s){return this.querySelectorAll(s)[0]??null}
+  closest(s){return this.classList.contains(s.slice(1))?this:this.parent?.closest(s)??null}
   set innerHTML(v){this.html=v}
   close(){this.open=false}
 }
 const document={listeners:{},readyState:"complete",activeElement:null,createElement(tag){return new Element(tag,this)},addEventListener(k,f){(this.listeners[k]??=[]).push(f)},emit(k,e={}){for(const f of this.listeners[k]??[])f({preventDefault(){},...e})}};
 document.documentElement=document.createElement("html");document.head=document.createElement("head");document.body=document.createElement("body");document.documentElement.append(document.head,document.body);
 let side,group,search,reader;
-function page(hasReader=true){
-  side=document.createElement("aside");side.className="sidebar left";group=document.createElement("div");group.className="flex-component";search=document.createElement("div");search.className="search";group.append(search);
+function page(hasReader=true,wrapped=false,standalone=false){
+  side=document.createElement("aside");side.className="sidebar left";group=document.createElement("div");group.className="flex-component";search=document.createElement("div");search.className="search";if(wrapped){const slot=document.createElement("div");slot.append(search);group.append(slot)}else if(!standalone)group.append(search);
   reader=hasReader?document.createElement("button"):null;
   if(reader){reader.className="readermode";group.append(reader);reader.addEventListener("click",()=>{document.documentElement.setAttribute("reader-mode",document.documentElement.getAttribute("reader-mode")==="on"?"off":"on");document.emit("readermodechange")})}
-  side.append(group);document.body.append(side);
+  side.append(standalone?search:group);document.body.append(side);
 }
 page();
 document.querySelector=s=>s===".sidebar.left .readermode"?reader:s===".sidebar.left .search"?search:document.documentElement.querySelector(s);
@@ -58,6 +59,13 @@ toggle.click();pdf.click();const modal=document.body.querySelector(".columbina-p
 window.emit("message",{source:modal.children[0].contentWindow,origin:location.origin,data:{type:"columbina-pdf-close"}});assert(!modal.isConnected);assert.equal(document.activeElement,toggle);
 document.emit("render");assert.equal(document.body.querySelectorAll(".columbina-tools-menu").length,1);
 document.emit("prenav");assert(!host.isConnected);assert(!menu.isConnected);assert(!reader.classList.contains("columbina-tools-native-reader"));side.remove();
-page(false);document.emit("nav");host=group.children[1];toggle=host.children[0];menu=document.body.querySelector(".columbina-tools-menu");assert.equal(menu.children.length,1);toggle.click();assert(!menu.hidden);
-document.emit("prenav");assert.equal(document.body.querySelectorAll(".columbina-tools-menu").length,0);
+// Quartz SPA patches the head by removing everything without data-persist.
+const style=document.head.querySelector("style");assert.equal(style.getAttribute("data-persist"),"true");
+for(const node of [...document.head.children])if(node.getAttribute("data-persist")===null)node.remove();
+page(false,true);document.emit("nav");assert(style.isConnected);host=group.children[1];toggle=host.children[0];menu=document.body.querySelector(".columbina-tools-menu");assert.equal(menu.children.length,1);toggle.click();assert(!menu.hidden);
+document.emit("prenav");assert.equal(document.body.querySelectorAll(".columbina-tools-menu").length,0);side.remove();
+// A standalone search has no Quartz Flex wrapper; mount and unwrap it cleanly.
+page(false,false,true);style.remove();document.emit("nav");assert(style.isConnected);
+const row=side.children[0];assert.equal(row.className,"columbina-tools-search-row");assert.equal(row.children[0],search);assert.equal(row.children[1].className,"columbina-tools");
+document.emit("prenav");assert.equal(side.children[0],search);assert(!row.isConnected);
 console.log("Toolbar: original reader slot and behavior, mobile menu bounds, dismissal, modal, SPA cleanup, folder fallback passed.");

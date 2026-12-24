@@ -6,8 +6,12 @@
   const url=new URL("./index.html",script.src);
   const revision=script.dataset.revision||"";
   const style=document.createElement("style");
+  // Quartz SPA navigation replaces all non-persistent head elements.
+  style.setAttribute("data-persist","true");
   style.textContent=`
   .columbina-tools-native-reader{display:none!important}
+  .columbina-tools-search-row{display:flex;align-items:center;gap:.5rem;width:100%;min-width:0}
+  .columbina-tools-search-row>.search{flex:1 1 0;min-width:0}
   .columbina-tools{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;align-self:center;line-height:1}
   .columbina-tools-toggle{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:32px;height:34px;flex:0 0 32px;padding:5px;border:0;border-radius:7px;background:transparent;color:var(--darkgray,#47443d);cursor:pointer;font:inherit}
   .columbina-tools-toggle:hover,.columbina-tools-toggle[aria-expanded="true"]{background:var(--highlight,rgba(58,102,136,.08));color:var(--secondary,#3a6688)}
@@ -33,7 +37,7 @@
     pdf:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M12 10v7 m-3-3 3 3 3-3"/></svg>',
   };
   let modal=null,frame=null,previousFocus=null;
-  let host=null,trigger=null,menu=null,nativeReader=null,readerAction=null;
+  let host=null,trigger=null,menu=null,nativeReader=null,readerAction=null,searchRow=null;
   const close=()=>{
     if(!modal)return;
     modal.close?.();modal.remove();modal=null;frame=null;
@@ -83,9 +87,11 @@
   function unmount(){
     hideMenu();menu?.remove();host?.remove();
     nativeReader?.classList.remove("columbina-tools-native-reader");
+    if(searchRow){const original=searchRow.querySelector(".search");if(original)searchRow.before(original);searchRow.remove();searchRow=null;}
     host=trigger=menu=nativeReader=readerAction=null;
   }
   function mount(){
+    if(!style.isConnected)document.head.append(style);
     const reader=document.querySelector(".sidebar.left .readermode");
     const search=document.querySelector(".sidebar.left .search");
     if(host?.isConnected&&nativeReader===reader){syncReader();return;}
@@ -106,7 +112,17 @@
       // Replace the reader toggle's existing layout slot, but leave the native
       // element in the document so Quartz's own nav/render listeners still work.
       reader.before(host);reader.classList.add("columbina-tools-native-reader");
-    }else search.after(host);
+    }else{
+      // Quartz's Flex puts each component inside its own wrapper. Insert beside
+      // that wrapper, not beside the search element inside it. On layouts with
+      // a standalone search, create a compact row and undo it on navigation.
+      const group=search.closest(".flex-component");
+      if(group)group.append(host);
+      else{
+        searchRow=document.createElement("div");searchRow.className="columbina-tools-search-row";
+        search.before(searchRow);searchRow.append(search,host);
+      }
+    }
     menu.append(action("导出 PDF","pdf",()=>{hideMenu();open(trigger);}));
     document.body.append(menu);
     trigger.addEventListener("click",()=>menu.hidden?showMenu():hideMenu(true));

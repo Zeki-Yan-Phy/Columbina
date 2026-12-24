@@ -18,9 +18,9 @@
   .columbina-tools-toggle svg,.columbina-tools-action svg{box-sizing:border-box;display:block;width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
   .columbina-tools-toggle:focus-visible,.columbina-tools-action:focus-visible{outline:2px solid var(--secondary,#3a6688);outline-offset:2px}
   :root[reader-mode="on"] .sidebar.left:has(.columbina-tools-toggle:focus-visible){opacity:1}
-  .columbina-tools-menu{box-sizing:border-box;position:fixed;z-index:10010;width:184px;max-width:calc(100vw - 16px);padding:5px;background:var(--light,#fff);border:1px solid var(--lightgray,#e7e5df);border-radius:10px;box-shadow:0 8px 24px rgba(27,33,48,.13);color:var(--dark,#201e1a);font-family:var(--bodyFont,inherit)}
+  .columbina-tools-menu{box-sizing:border-box;position:fixed;z-index:10010;width:184px;max-width:calc(100vw - 16px);padding:5px;background:var(--light,#fff);border:1px solid var(--lightgray,#e7e5df);border-radius:10px;box-shadow:0 8px 24px rgba(27,33,48,.13);color:var(--dark,#201e1a);font-family:var(--headerFont, 'Noto Serif SC', serif)}
   .columbina-tools-menu[hidden]{display:none!important}
-  .columbina-tools-action{box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:8px 10px;border:none;border-radius:6px;text-align:left;background:transparent;color:inherit;cursor:pointer;font:inherit;font-size:14px;line-height:1.35}
+  .columbina-tools-action{box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:8px 10px;border:none;border-radius:6px;text-align:left;background:transparent;color:inherit;cursor:pointer;font:inherit;font-size:14px;font-weight:500;line-height:1.45}
   .columbina-tools-action:hover,.columbina-tools-action[aria-pressed="true"]{background:var(--highlight,rgba(58,102,136,.08));color:var(--secondary,#3a6688)}
   .columbina-tools-action+.columbina-tools-action{margin-top:2px}
   .columbina-tools-check{margin-inline-start:auto;font-size:15px;color:var(--secondary,#3a6688);visibility:hidden}

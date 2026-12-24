@@ -60,7 +60,7 @@ window.emit("message",{source:modal.children[0].contentWindow,origin:location.or
 document.emit("render");assert.equal(document.body.querySelectorAll(".columbina-tools-menu").length,1);
 document.emit("prenav");assert(!host.isConnected);assert(!menu.isConnected);assert(!reader.classList.contains("columbina-tools-native-reader"));side.remove();
 // Quartz SPA patches the head by removing everything without data-persist.
-const style=document.head.querySelector("style");assert.equal(style.getAttribute("data-persist"),"true");
+const style=document.head.querySelector("style");assert.equal(style.getAttribute("data-persist"),"true");assert(style.textContent.includes("var(--headerFont"));
 for(const node of [...document.head.children])if(node.getAttribute("data-persist")===null)node.remove();
 page(false,true);document.emit("nav");assert(style.isConnected);host=group.children[1];toggle=host.children[0];menu=document.body.querySelector(".columbina-tools-menu");assert.equal(menu.children.length,1);toggle.click();assert(!menu.hidden);
 document.emit("prenav");assert.equal(document.body.querySelectorAll(".columbina-tools-menu").length,0);side.remove();

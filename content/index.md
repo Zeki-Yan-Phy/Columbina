@@ -4,6 +4,7 @@ description: 数学与物理笔记
 links:
   - "[数学](./mathematics/index.md)"
   - "[物理](./physics/index.md)"
+  - "[PDF导出测试学科](./pdf-export-test-subject/index.md)"
 ---
 <section class="columbina-hero" aria-labelledby="columbina-title">
   <button type="button" class="columbina-emblem" aria-label="重播白鸽飞入动画">

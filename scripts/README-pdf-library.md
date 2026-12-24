@@ -71,3 +71,5 @@ npx quartz build -d content && if [ -n "$WORKERS_CI_BRANCH" ] && [ "$WORKERS_CI_
 ```
 
 该辅助脚本仅在 Workers Builds 的非 main 构建中创建临时根目录 `wrangler.toml`，不会写入 Git，也不会覆盖已有配置。正式 main 分支仍只运行原来的 Quartz 构建，正式 Deploy command 不变。执行 `node scripts/test-site-preview.mjs` 验证主分支和本地跳过、预览生成及拒绝覆盖。若主站未来更改生产分支名称，请同时调整上述条件和脚本中的生产分支限制。
+
+兼容方案生效时，新的预览构建日志应显示 `Prepared temporary preview configuration for <branch>; production is unaffected`，随后默认的 `npx wrangler preview` 即可使用临时配置。请以新提交对应的构建日志为准，不要使用修改设置前已启动的构建判断结果。

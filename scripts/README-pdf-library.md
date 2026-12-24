@@ -38,3 +38,13 @@ python scripts/build-pdf-library.py --jobs 4
 ## 验证
 
 `scripts/test-pdf-export.mjs` 使用本地已安装的 pdf-lib 1.17.1 测试真正的跨学科合并、整章优化、乱序、重复选项防护、目录/书签关闭。工作流另用 PyMuPDF 检查 A4 尺寸和 PDF 链接及书签。发布前请在实际手机/iPad Safari 和 Notability 中验证下载、目录跳转与大纲显示。
+
+## 主站非生产分支的预览
+
+Cloudflare Workers Builds 的主站项目 `columbina` 使用 Quartz 生成 `public/`。如果其非生产分支使用新版 `wrangler preview` 并报缺少 `previews`，将主站 **Preview command** 改为：
+
+```sh
+npx wrangler preview --config scripts/site-preview.wrangler.toml
+```
+
+该配置只用于主站预览，不用于正式 Deploy command；它指定 Quartz 的静态输出与空的 `previews` 块。保持原正式构建和部署命令不变，也不改变独立 PDF 资源 Worker 的配置。预览必须使用已审核的公开内容。

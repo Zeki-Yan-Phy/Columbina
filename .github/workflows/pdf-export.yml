@@ -20,6 +20,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Test unified note toolbar
+        run: node scripts/test-pdf-toolbar.mjs
       - name: Install document tools
         run: |
           sudo apt-get update

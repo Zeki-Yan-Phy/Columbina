@@ -63,3 +63,11 @@ npx wrangler preview --config scripts/site-preview.wrangler.toml
 该配置只用于主站预览，不用于正式 Deploy command；它指定 Quartz 的静态输出与空的 `previews` 块。保持原正式构建和部署命令不变，也不改变独立 PDF 资源 Worker 的配置。预览必须使用已审核的公开内容。
 
 保存 Preview command 后，请在新的非生产分支构建日志中确认 `Executing user deploy command` 显示完整的 `npx wrangler preview --config scripts/site-preview.wrangler.toml`。如果仍显示默认命令，先检查保存范围并启动一次新构建；不要将仅供预览的根目录 Wrangler 配置合并到正式分支。
+
+若 Cloudflare 已保存 Preview command 但新构建日志仍执行默认 `npx wrangler preview`，可保留默认预览命令并在主站的 **Build command** 使用以下兼容方式：
+
+```sh
+npx quartz build -d content && if [ -n "$WORKERS_CI_BRANCH" ] && [ "$WORKERS_CI_BRANCH" != main ]; then node scripts/prepare-site-preview.mjs; fi
+```
+
+该辅助脚本仅在 Workers Builds 的非 main 构建中创建临时根目录 `wrangler.toml`，不会写入 Git，也不会覆盖已有配置。正式 main 分支仍只运行原来的 Quartz 构建，正式 Deploy command 不变。执行 `node scripts/test-site-preview.mjs` 验证主分支和本地跳过、预览生成及拒绝覆盖。若主站未来更改生产分支名称，请同时调整上述条件和脚本中的生产分支限制。

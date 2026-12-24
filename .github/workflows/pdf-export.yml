@@ -62,22 +62,22 @@ jobs:
           assert all(abs(p.rect.width-595.28)<1 and abs(p.rect.height-841.89)<1 for p in doc)
           assert all(not p.get_links() for p in doc[1:])
           PY
+      # Static assets are public and contain only the reviewed public notes.
+      # Check Free-plan limits even when publishing remains disabled.
+      - name: Prepare and validate Worker static assets
+        run: |
+          cp scripts/pdf-worker.headers pdf-output/_headers
+          python scripts/check-pdf-worker-assets.py pdf-output
       - uses: actions/upload-artifact@v4
         with:
           name: columbina-pdf-assets
           path: pdf-output/
           retention-days: 14
-      # Publishing is deliberately opt-in and restricted to main. Preview branches
-      # can compile/test without credentials or touching the live asset bucket.
-      - name: Publish immutable files and then the manifest to R2
-        if: github.ref == 'refs/heads/main' && vars.PDF_R2_BUCKET != '' && vars.PDF_R2_ENDPOINT != ''
-        env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.PDF_R2_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.PDF_R2_SECRET_ACCESS_KEY }}
-          AWS_DEFAULT_REGION: auto
-          R2_ENDPOINT: ${{ vars.PDF_R2_ENDPOINT }}
-          R2_BUCKET: ${{ vars.PDF_R2_BUCKET }}
-        run: |
-          test -n "$AWS_ACCESS_KEY_ID" && test -n "$AWS_SECRET_ACCESS_KEY"
-          aws s3 sync pdf-output/ "s3://$R2_BUCKET/" --endpoint-url "$R2_ENDPOINT" --exclude manifest.json --cache-control 'public,max-age=31536000,immutable'
-          aws s3 cp pdf-output/manifest.json "s3://$R2_BUCKET/manifest.json" --endpoint-url "$R2_ENDPOINT" --content-type application/json --cache-control 'no-cache,max-age=0'
+      # Keep production publishing explicitly opt-in and main-only.
+      - name: Deploy dedicated PDF asset Worker
+        if: github.ref == 'refs/heads/main' && vars.PDF_WORKER_PUBLISH == 'true'
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.PDF_WORKER_API_TOKEN }}
+          accountId: ${{ secrets.PDF_WORKER_ACCOUNT_ID }}
+          command: deploy --config scripts/pdf-worker.wrangler.toml

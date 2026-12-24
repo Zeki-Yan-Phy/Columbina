@@ -115,6 +115,7 @@ function urlFor(path){
 }
 async function getBytes(path,signal){
  const r=await fetch(urlFor(path),{signal,credentials:'omit'});
+ if(r.status===404)throw Error('PDF 资源可能已更新，请关闭导出窗口后重新打开');
  if(!r.ok)throw Error('无法获取 PDF 资源 ('+r.status+')');
  return new Uint8Array(await r.arrayBuffer());
 }

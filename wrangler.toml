@@ -1,0 +1,9 @@
+# REVIEW BRANCH ONLY: Cloudflare's default preview command reads this file.
+# Remove this temporary root configuration before any production merge.
+name = "columbina"
+compatibility_date = "2026-12-24"
+
+[assets]
+directory = "./public"
+
+[previews]

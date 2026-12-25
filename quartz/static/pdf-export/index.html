@@ -85,6 +85,7 @@ fillIcons(document);
 let manifest=null, manifestBase=null, data=[], leaves=[], allIds=[], nodeMap=new Map();
 let order=[], expanded=new Set(), state='initializing', staleIds=new Set(), acceptedStale=false, step='select', dragId=null;
 let controller=null, progressInfo=null, errorText='', ready=false, fileUrl=null, fileBlob=null, saveNotice='';
+const androidSaveAlternatives=/Android/i.test(navigator.userAgent||'')||navigator.userAgentData?.platform==='Android';
 const params=new URLSearchParams(location.search);
 const revision=params.get('revision');
 if(params.get('theme')==='dark')document.documentElement.dataset.theme='dark';
@@ -245,14 +246,14 @@ function renderNotice(){
  else if(state==='indexError'){kind='error';title='PDF 资源暂不可用';detail=errorText;ico='warning'}
  else if(state==='loading'){kind='';title='正在加载 PDF 资源';detail='正在获取预编译文件 · '+(progressInfo?.completed||0)+' / '+(progressInfo?.total||'…');ico='clock';progress=progressInfo?Math.round(70*progressInfo.completed/progressInfo.total):5}
  else if(state==='merging'){title='正在合并 PDF';detail='正在生成目录、书签和页码';ico='clock';progress=76}
- else if(state==='success'){kind='success';title='导出完成';detail=saveNotice||'文件已生成。若浏览器下载失败，可尝试分享或打开 PDF。';ico='check'}
+ else if(state==='success'){kind='success';title='导出完成';detail=androidSaveAlternatives?(saveNotice||(canShareFile()?'文件已生成。若下载失败，可尝试分享或打开 PDF。':'文件已生成。若下载失败，可尝试打开 PDF 或换用其他浏览器。')):'文件已生成 · 点击下载 PDF 保存或分享';ico='check'}
  else if(state==='error'){kind='error';title='导出失败';detail=errorText+'。你的选择与设置已保留。';ico='warning'}
  else if(selectedStale().length){kind='warn';title='PDF 与当前网站版本不一致';detail=selectedStale().map(id=>nodeMap.get(id).name).join('、')+(acceptedStale?' · 已确认使用现有版本':' · 预编译版本与网站笔记版本不一致');ico='warning';if(!acceptedStale)action=['使用现有版本',()=>{acceptedStale=true;render()}]}
  if(!title)return;
  el.hidden=false;el.classList.add(kind||'progress');const glyph=document.createElement('span');glyph.innerHTML=icon(ico);const body=document.createElement('div');body.className='notice-body';const strong=document.createElement('strong');strong.textContent=title;const small=document.createElement('small');small.textContent=detail;body.append(strong,small);
  if(progress){const track=document.createElement('div');track.className='progress-track';track.setAttribute('role','progressbar');track.setAttribute('aria-valuenow',progress);track.innerHTML='<span style="--progress:'+progress+'%"></span>';body.append(track)}
  el.append(glyph,body);if(action){const button=newButton(action[0],action[0]);button.onclick=action[1];el.append(button)}
- if(state==='success'&&fileUrl){
+ if(androidSaveAlternatives&&state==='success'&&fileUrl){
   const actions=document.createElement('div');actions.className='save-actions';
   if(canShareFile()){const share=newButton('分享 PDF','分享 PDF');share.onclick=shareFile;actions.append(share)}
   // Native link activation is an alternative to a custom download manager.
@@ -261,21 +262,22 @@ function renderNotice(){
  }
 }
 function render(){renderTree();renderOrder();renderNotice();renderFooter()}
-function releaseFile(){if(fileUrl){URL.revokeObjectURL(fileUrl);fileUrl=null}fileBlob=null;saveNotice='';if(state==='success')state=order.length?'selected':'empty'}
+function releaseFile(){if(fileUrl){URL.revokeObjectURL(fileUrl);fileUrl=null}fileBlob=null;saveNotice='';if(state==='success'){state=order.length?'selected':'empty';if(androidSaveAlternatives)renderNotice()}}
 function filename(){return $('filename').value.trim().replace(/\.pdf$/i,'')+'.pdf'}
 function shareData(){return {files:[new File([fileBlob],filename(),{type:'application/pdf'})]}}
 function canShareFile(){
- try{return !!fileBlob&&typeof navigator.share==='function'&&typeof navigator.canShare==='function'&&navigator.canShare(shareData())}
+ try{return androidSaveAlternatives&&!!fileBlob&&typeof navigator.share==='function'&&typeof navigator.canShare==='function'&&navigator.canShare(shareData())}
  catch{return false}
 }
 async function shareFile(){
  if(!canShareFile())return;
+ const activeBlob=fileBlob;
  try{await navigator.share(shareData())}
- catch(e){if(e.name!=='AbortError'){saveNotice='系统分享不可用，请尝试打开 PDF，或使用其他浏览器下载。';renderNotice()}}
+ catch(e){if(e?.name!=='AbortError'&&state==='success'&&fileBlob===activeBlob){saveNotice='系统分享不可用，请尝试打开 PDF，或使用其他浏览器下载。';renderNotice()}}
 }
 function download(){
  if(!fileUrl)return;
- const a=document.createElement('a');a.href=fileUrl;a.download=filename();
+ const a=document.createElement('a');a.href=fileUrl;a.download=$('filename').value.trim().replace(/\.pdf$/i,'')+'.pdf';
  document.body.append(a);a.click();a.remove();
 }
 async function exportPDF(){
@@ -289,7 +291,7 @@ async function exportPDF(){
   const lib=await loadLibrary();
   const bytes=await mergePdf({lib,manifest,order:[...order],options:{filename:$('filename').value.trim(),toc:$('toc').checked,bookmarks:$('bookmarks').checked,pageNumbers:$('pageNumbers').checked},fetchBytes:getBytes,signal:job.signal,onProgress:p=>{if(controller!==job||job.signal.aborted)return;progressInfo=p;state=p.phase==='success'?'merging':p.phase;renderNotice();renderFooter()}});
   if(job.signal.aborted||controller!==job)return;
-  fileBlob=new Blob([bytes],{type:'application/pdf'});fileUrl=URL.createObjectURL(fileBlob);state='success';render();
+  const blob=new Blob([bytes],{type:'application/pdf'});fileUrl=URL.createObjectURL(blob);fileBlob=androidSaveAlternatives?blob:null;state='success';render();
   // iPad/Safari: a second deliberate tap gives the download its own user gesture.
  }catch(e){if(job.signal.aborted||controller!==job)return;errorText=e.message||String(e);state='error';render()}
 }
@@ -304,7 +306,7 @@ $('export').onclick=exportPDF;$('close-dialog').onclick=closeDialog;
 $('cancel').onclick=()=>{if(state==='loading'||state==='merging')cancelJob();else closeDialog()};
 $('overlay').addEventListener('click',e=>{if(e.target===$('overlay')&&!busy())closeDialog()});
 document.addEventListener('keydown',e=>{if($('overlay').hidden)return;if(e.key==='Escape'){closeDialog();return}
- if(e.key==='Tab'){const items=[...$('dialog').querySelectorAll('button,input,[tabindex]')].filter(x=>!x.disabled&&x.getClientRects().length&&getComputedStyle(x).visibility!=='hidden');if(!items.length)return;
+ if(e.key==='Tab'){const items=[...$('dialog').querySelectorAll('button,input,[tabindex],a[href]')].filter(x=>!x.disabled&&x.getClientRects().length&&getComputedStyle(x).visibility!=='hidden');if(!items.length)return;
  const first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
 });
 matchMedia('(max-width:600px)').addEventListener('change',renderFooter);

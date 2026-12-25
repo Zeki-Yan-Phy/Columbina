@@ -57,7 +57,7 @@
     if(!source?.endsWith(".md"))try{path=decodeURIComponent(path);}catch{}
     if(path)u.searchParams.set("chapter",path);
     modal=document.createElement("dialog");modal.className="columbina-pdf-modal";modal.setAttribute("aria-label","导出 PDF");
-    frame=document.createElement("iframe");frame.src=u.href;frame.title="Columbina PDF 导出";frame.allow="web-share";
+    frame=document.createElement("iframe");frame.src=u.href;frame.title="Columbina PDF 导出";if(/Android/i.test(navigator.userAgent||"")||navigator.userAgentData?.platform==="Android")frame.allow="web-share";
     modal.append(frame);modal.addEventListener("cancel",e=>{e.preventDefault();close()});document.body.append(modal);
     modal.showModal();frame.focus();
   }

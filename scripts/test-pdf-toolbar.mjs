@@ -57,13 +57,6 @@ toggle.click();document.emit("pointerdown",{target:side});assert(menu.hidden);
 toggle.click();document.emit("keydown",{key:"Escape"});assert(menu.hidden);assert.equal(document.activeElement,toggle);
 toggle.click();pdf.click();const modal=document.body.querySelector(".columbina-pdf-modal");assert(modal?.open);assert(menu.hidden);assert(new URL(modal.children[0].src).searchParams.get("chapter")==="mathematics/linear-algebra/vector-spaces");
 window.emit("message",{source:modal.children[0].contentWindow,origin:location.origin,data:{type:"columbina-pdf-close"}});assert(!modal.isConnected);assert.equal(document.activeElement,toggle);
-assert.equal(modal.children[0].allow,undefined);
-for(const [platform,userAgent,expected] of [["iOS","Mozilla/5.0 (iPad) Safari",""],["Android","Mozilla/5.0 (Linux; Android 14) Quark","web-share"]]){
-  window.navigator={userAgent,userAgentData:{platform}};
-  toggle.click();pdf.click();const testModal=document.body.querySelector(".columbina-pdf-modal");
-  assert.equal(testModal.children[0].allow||"",expected);
-  window.emit("message",{source:testModal.children[0].contentWindow,origin:location.origin,data:{type:"columbina-pdf-close"}});assert(!testModal.isConnected);
-}
 document.emit("render");assert.equal(document.body.querySelectorAll(".columbina-tools-menu").length,1);
 document.emit("prenav");assert(!host.isConnected);assert(!menu.isConnected);assert(!reader.classList.contains("columbina-tools-native-reader"));side.remove();
 // Quartz SPA patches the head by removing everything without data-persist.

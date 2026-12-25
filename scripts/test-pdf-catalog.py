@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 import fitz
 
@@ -91,7 +92,35 @@ class CatalogTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"External SVG reference"):
             builder.validate_svg(p)
 
+    def test_svg_export_dbus_retry_and_failure(self):
+        src = self.root/"figure.svg"
+        src.write_text('<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><rect width="40" height="40" fill="#123456"/></svg>')
+        dest = self.root/"figure.pdf"
+        calls = []
+        def simulated(args, **kwargs):
+            calls.append(args)
+            self.assertEqual(kwargs["env"]["SELF_CALL"], "1")
+            if len(calls) == 1:
+                return subprocess.CompletedProcess(args, -6, b"", b"Gio::DBus::Error")
+            self.assertEqual(args[:2], ["dbus-run-session", "--"])
+            with fitz.open() as pdf:
+                pdf.new_page()
+                pdf.save(dest)
+            return subprocess.CompletedProcess(args, 0, b"", b"")
+        with patch.object(builder.subprocess, "run", side_effect=simulated), patch.object(builder.shutil,"which",return_value="/usr/bin/dbus-run-session"):
+            builder.export_svg(src,dest,"test/chapter")
+        self.assertEqual(len(calls),2)
+        with patch.object(builder.subprocess,"run",return_value=subprocess.CompletedProcess([],1,b"",b"bad SVG")) as proc:
+            with self.assertRaisesRegex(RuntimeError, r"test/chapter: .*figure.svg: exit 1"):
+                builder.export_svg(src,dest,"test/chapter")
+            self.assertEqual(proc.call_count,1)
+
     def test_actual_compile_and_cache(self):
+        # Two different chapters contain vectors, exercising actual parallel chapter builds.
+        for rel in ("new-science/new-course", "physics/electromagnetism"):
+            (self.root/rel/"fixture.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" width="80" height="50"><rect x="5" y="5" width="70" height="40" fill="#315c79"/></svg>')
+            note = self.root/rel/"first.md"
+            note.write_text(note.read_text()+"\n![矢量图](./fixture.svg)\n")
         out = Path(self.tmp.name)/"pdf-output"
         command = [sys.executable,str(SCRIPT),"--content",str(self.root),"--output",str(out),
                    "--cache",str(Path(self.tmp.name)/"cache"),"--jobs","2"]

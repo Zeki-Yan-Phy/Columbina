@@ -22,6 +22,8 @@ jobs:
           node-version: '22'
       - name: Test unified note toolbar
         run: node scripts/test-pdf-toolbar.mjs
+      - name: Test PDF download alternatives
+        run: node scripts/test-pdf-download.mjs
       - name: Test production-safe preview configuration
         run: node scripts/test-site-preview.mjs
       - name: Install document tools

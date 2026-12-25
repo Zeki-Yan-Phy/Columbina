@@ -1,0 +1,62 @@
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import vm from "node:vm";
+const html=readFileSync(new URL("../quartz/static/pdf-export/index.html",import.meta.url),"utf8");
+const code=html.slice(html.indexOf("function releaseFile()"),html.indexOf("async function exportPDF()"));
+assert(code.includes("async function shareFile()"));
+let shared, clicked, revoked, noticeCount=0;
+const navigator={canShare:({files})=>files[0] instanceof File,share:async data=>{shared=data}};
+const ctx=vm.createContext({Blob,File,navigator,URL:{revokeObjectURL:url=>revoked=url},
+  $:()=>({value:"Columbina 笔记.pdf"}),document:{createElement:()=>({click(){clicked=this},remove(){}}),body:{append(){}}},
+  androidSaveAlternatives:true,fileUrl:"blob:fixture",fileBlob:new Blob(["%PDF-test"],{type:"application/pdf"}),state:"success",order:["chapter"],saveNotice:"",
+  renderNotice:()=>noticeCount++});
+vm.runInContext(code,ctx);
+assert.equal(vm.runInContext("canShareFile()",ctx),true);
+await vm.runInContext("shareFile()",ctx);
+assert.equal(shared.files[0].name,"Columbina 笔记.pdf");
+assert.equal(shared.files[0].type,"application/pdf");
+assert.equal(await shared.files[0].text(),"%PDF-test");
+navigator.share=async()=>{throw Object.assign(new Error("cancel"),{name:"AbortError"})};
+await vm.runInContext("shareFile()",ctx);
+assert.equal(noticeCount,0);
+navigator.share=async()=>{throw new Error("not supported")};
+await vm.runInContext("shareFile()",ctx);
+assert.equal(noticeCount,1);
+assert.match(ctx.saveNotice,/系统分享不可用/);
+navigator.canShare=()=>false;
+assert.equal(vm.runInContext("canShareFile()",ctx),false);
+vm.runInContext("download()",ctx);
+assert.equal(clicked.href,"blob:fixture");assert.equal(clicked.download,"Columbina 笔记.pdf");
+assert.match(html,/open.href=fileUrl;open.target='_blank'/);
+assert.match(html,/if\(androidSaveAlternatives&&state==='success'&&fileUrl\)/);
+ctx.androidSaveAlternatives=false;navigator.canShare=()=>true;
+assert.equal(vm.runInContext("canShareFile()",ctx),false);
+vm.runInContext("download()",ctx);assert.equal(clicked.href,"blob:fixture");
+ctx.androidSaveAlternatives=true;
+let rejectShare;navigator.share=()=>new Promise((_,reject)=>{rejectShare=reject});
+const pending=vm.runInContext("shareFile()",ctx);
+const original=ctx.fileBlob;ctx.fileBlob=new Blob(["other"]);ctx.saveNotice="";
+rejectShare(new Error("late rejection"));await pending;
+assert.equal(ctx.saveNotice,"");ctx.fileBlob=original;
+// Simulate an old Android WebView with no Web Share file capability.
+delete navigator.canShare;assert.equal(vm.runInContext("canShareFile()",ctx),false);
+vm.runInContext("releaseFile()",ctx);
+assert.equal(revoked,"blob:fixture");assert.equal(ctx.fileBlob,null);assert.equal(ctx.state,"selected");
+// Exercise the actual success notice for Android and non-Android browsers.
+const makeNode=()=>({children:[],classList:{add(){}},replaceChildren(){this.children=[]},append(...items){this.children.push(...items)},setAttribute(){}});
+const notice=makeNode();
+const ui=vm.createContext({$:()=>notice,document:{createElement:makeNode},icon:()=>"",newButton:(_label,content)=>({...makeNode(),textContent:content}),state:"success",fileUrl:"blob:test",saveNotice:"",androidSaveAlternatives:false,canShareFile:()=>true,shareFile:()=>{}});
+vm.runInContext(html.slice(html.indexOf("function renderNotice()"),html.indexOf("function render()")),ui);
+vm.runInContext("renderNotice()",ui);
+assert.equal(notice.children.length,2);
+assert.equal(notice.children[1].children[1].textContent,"文件已生成 · 点击下载 PDF 保存或分享");
+ui.androidSaveAlternatives=true;
+vm.runInContext("renderNotice()",ui);
+assert.equal(notice.children[2].children.length,2);
+assert.equal(notice.children[2].children[0].textContent,"分享 PDF");
+assert.equal(notice.children[2].children[1].href,"blob:test");
+ui.canShareFile=()=>false;
+vm.runInContext("renderNotice()",ui);
+assert.equal(notice.children[2].children.length,1);
+assert.equal(notice.children[2].children[0].textContent,"打开 PDF");
+console.log("PDF download, Android-only UI, file share, cancellation, fallback and cleanup passed");

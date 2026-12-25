@@ -4,11 +4,13 @@
 
 ## 构建
 
-依赖 Pandoc 3、Inkscape、XeLaTeX、Noto CJK SC、Python 3.12（PyMuPDF、PyYAML）。从仓库根目录执行：
+依赖 Pandoc 3、Inkscape、D-Bus（异常重试）、XeLaTeX、Noto CJK SC、Python 3.12（PyMuPDF、PyYAML）。从仓库根目录执行：
 
 ```sh
 python scripts/build-pdf-library.py --jobs 4
 ```
+
+章节并行构建，但 Inkscape SVG 转换单独串行化，避免 D-Bus 注册冲突；遇到 Gio::DBus::Error 时仅重试一次，使用独立会话。日志标记章节、文件名与退出码。
 
 各章同时生成连续排版的整章 PDF 和以 Markdown H2 为边界的小节 PDF。章首非空前言作为“导读”。学科、课程、章节顺序均来自现有目录。正文交叉引用仅保留显示文字，无跳转。所有公式由 XeLaTeX 原生排版，SVG 嵌为矢量 PDF。编译失败不会替换现有发布文件。
 

@@ -2,7 +2,7 @@ name: Build PDF export assets
 on:
   workflow_dispatch:
   push:
-    branches: [main, feature/custom-pdf-export]
+    branches: [main, feature/custom-pdf-export, 'hotfix/pdf-*']
 permissions:
   contents: read
 concurrency:
@@ -27,7 +27,7 @@ jobs:
       - name: Install document tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y pandoc inkscape texlive-xetex texlive-latex-extra texlive-fonts-recommended fonts-noto-cjk
+          sudo apt-get install -y pandoc inkscape dbus-daemon texlive-xetex texlive-latex-extra texlive-fonts-recommended fonts-noto-cjk
           python -m pip install 'pymupdf==1.26.6' 'PyYAML==6.0.2'
           pandoc --version | head -1
       - name: Test dynamic public catalog and real PDF compilation

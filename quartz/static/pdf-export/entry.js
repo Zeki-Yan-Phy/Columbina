@@ -12,9 +12,8 @@
   .columbina-tools-native-reader{display:none!important}
   .columbina-tools-search-row{display:flex;align-items:center;gap:.5rem;width:100%;min-width:0}
   .columbina-tools-search-row>.search{flex:1 1 0;min-width:0}
-  .columbina-tools{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;align-self:center;line-height:1}
-  .columbina-tools-toggle{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:32px;height:34px;flex:0 0 32px;padding:5px;border:0;border-radius:7px;background:transparent;color:var(--darkgray,#47443d);cursor:pointer;font:inherit}
-  .columbina-tools-toggle:hover,.columbina-tools-toggle[aria-expanded="true"]{background:var(--highlight,rgba(58,102,136,.08));color:var(--secondary,#3a6688)}
+  .columbina-tools{display:flex;align-items:center;justify-content:center;flex:0 0 auto;align-self:center;line-height:1}
+  .columbina-tools-toggle{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0;border:1px solid;cursor:pointer;font:inherit}
   .columbina-tools-toggle svg,.columbina-tools-action svg{box-sizing:border-box;display:block;width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
   .columbina-tools-toggle:focus-visible,.columbina-tools-action:focus-visible{outline:2px solid var(--secondary,#3a6688);outline-offset:2px}
   :root[reader-mode="on"] .sidebar.left:has(.columbina-tools-toggle:focus-visible){opacity:1}
@@ -28,7 +27,6 @@
   .columbina-pdf-modal{position:fixed;inset:0;z-index:2147483000;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;background:transparent;border:0;overflow:hidden}
   .columbina-pdf-modal::backdrop{background:transparent}
   .columbina-pdf-modal iframe{display:block;width:100%;height:100%;border:0;background:transparent}
-  @media(max-width:420px){.columbina-tools-toggle{width:32px;height:36px}}
   `;
   document.head.append(style);
   const icons={

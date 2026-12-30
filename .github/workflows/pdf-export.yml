@@ -13,11 +13,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
       - name: Test unified note toolbar
@@ -33,7 +33,7 @@ jobs:
       - name: Test dynamic public catalog and real PDF compilation
         run: python scripts/test-pdf-catalog.py
       - name: Restore immutable chapter cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .pdf-cache
           key: pdf-v1-${{ runner.os }}-${{ github.sha }}
@@ -76,7 +76,7 @@ jobs:
         run: |
           cp scripts/pdf-worker.headers pdf-output/_headers
           python scripts/check-pdf-worker-assets.py pdf-output
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: columbina-pdf-assets
           path: pdf-output/

@@ -160,6 +160,8 @@ plugins:
       globalGraph:
         showTags: false
         opacityScale: 0
+        repelForce: 0.85
+        linkDistance: 52
     layout:
       position: right
       priority: 30

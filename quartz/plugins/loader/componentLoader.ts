@@ -4,6 +4,7 @@ import { QuartzComponentConstructor } from "../../components/types"
 import { getPluginSubpathEntry, toFileUrl } from "./gitLoader"
 import { attributeComponentExport, shortPluginName } from "../../components/attribution"
 import { configureColumbinaGraph } from "../../components/scripts/columbinaGraph"
+import { withLinearAlgebraGraph } from "../../components/LinearAlgebraGraph"
 import { withColumbinaSearchRanking } from "../../components/scripts/columbinaSearch"
 
 const columbinaComponentScripts = new Map([
@@ -43,7 +44,9 @@ export async function loadComponentsFromPackage(
             if (typeof component.afterDOMLoaded === "string") {
               component.afterDOMLoaded = transformScript(component.afterDOMLoaded)
             }
-            return component
+            return pluginName === "@quartz-community/graph"
+              ? withLinearAlgebraGraph(component)
+              : component
           }) satisfies QuartzComponentConstructor
         }
         attributed.set(

@@ -5,7 +5,7 @@ export function configureColumbinaGraph(script: string): string {
   if (script.includes(graphResult)) {
     script = script.replace(
       graphResult,
-      "return{nodes:t.depth<0?s.filter(c=>a.has(c.id)):s,links:f,degree:a}",
+      "return{nodes:t.depth<0&&!t.keepIsolates?s.filter(c=>a.has(c.id)):s,links:f,degree:a}",
     )
   } else {
     console.warn("Columbina graph filtering was skipped: the Quartz Graph bundle has changed.")
@@ -34,11 +34,11 @@ export function configureColumbinaGraph(script: string): string {
   return script
     .replace(
       labelStyle,
-      'fontSize:parseFloat(explorerLabelStyle.fontSize),fontWeight:explorerLabelStyle.fontWeight,fill:Z.getPropertyValue("--darkgray").trim()||ot.color,fontFamily:et',
+      'fontSize:parseFloat(explorerLabelStyle.fontSize),fontWeight:graphLabelWeight,fill:Z.getPropertyValue("--darkgray").trim()||ot.color,fontFamily:explorerLabelStyle.fontFamily',
     )
     .replace(
       graphInit,
-      'const explorerLabelStyle=getComputedStyle(document.querySelector(".explorer-content li > a")??document.body);await document.fonts?.load(\'16px "Noto Sans SC"\').catch(()=>{});await I.init({',
+      'const explorerLabel=document.querySelector(".explorer-content li > a");const explorerLabelStyle=getComputedStyle(explorerLabel??document.body);const graphLabelWeight=explorerLabel?explorerLabelStyle.fontWeight:"600";const explorerLabelFont=graphLabelWeight+" "+explorerLabelStyle.fontSize+" "+explorerLabelStyle.fontFamily;await document.fonts?.load(explorerLabelFont,te.map(node=>node.text).join("")).catch(()=>{});await I.init({',
     )
     .replace(labelScale, "xe.scale.set(1/G)")
 }
